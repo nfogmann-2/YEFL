@@ -21,6 +21,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - Real corpus indexed: 5 files, 4 unique hashes, 1 exact duplicate group, 2 candidate prefix relationships.
 - All 4 unique images analysed and architecture reports generated.
 - Source hashes rechecked after all operations and unchanged.
+- Git repository initialized and initial commit created (`b0dfd09`).
 
 ## Current evidence
 
@@ -42,7 +43,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - Model-based simulation design.
 - Native emulation planning (blocked until architecture is verified).
 - Debugger and GUI.
-- Final Git history/initial commit.
+- Additional test coverage for any future map/simulation/debugger modules.
 
 ## Blocked
 
