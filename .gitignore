@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Generated state and reports (recreate with the CLI)
+data/
+workspace/
+
+# Large downloaded tools (not project source)
+tools/downloads/
+tools/ghidra/
+
+# Logs and editor files
+*.log
+*.tmp
+*.swp
+.DS_Store

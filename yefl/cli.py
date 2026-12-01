@@ -1,0 +1,483 @@
+"""CLI-first interface for YEFL."""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import shutil
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+from .analysis import analyze_firmware, identify_architecture
+from .binary import byte_histogram, compare_bytes, entropy, find_ascii_strings, find_utf16le_strings
+from .corpus import (
+    detect_revision_candidates,
+    find_duplicates,
+    generate_report,
+    import_file,
+    list_corpus,
+    scan_corpus,
+)
+from .db import Database
+from .environment import inspect_environment, write_environment_report
+from .formats import parse_firmware_file
+from . import ghidra as ghidra_module
+from .paths import DB_PATH, MODIFIED_DIR, PROJECT_ROOT, SOURCE_CORPUS, ensure_project_dirs
+from .util import json_dumps, sha256_file, utc_now
+
+LOG = logging.getLogger("yefl")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="yefl",
+        description="Yamaha ECU Firmware Lab - evidence-first firmware analysis (originals are immutable).",
+    )
+    parser.add_argument("--db", default=str(DB_PATH), help="SQLite database path")
+    parser.add_argument("--json", action="store_true", help="emit JSON instead of human-readable text")
+    parser.add_argument("--verbose", action="store_true", help="enable debug logging")
+    parser.add_argument("--log-file", help="append log messages to this file")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    env_parser = subparsers.add_parser("environment", help="inspect the local environment")
+    env_sub = env_parser.add_subparsers(dest="environment_command", required=True)
+    env_inspect = env_sub.add_parser("inspect", help="report OS, CPU, RAM, disk and tools")
+    env_inspect.add_argument("--write", action="store_true", help="write ENVIRONMENT_REPORT.md")
+    env_inspect.set_defaults(func=cmd_environment_inspect)
+
+    corpus_parser = subparsers.add_parser("corpus", help="firmware corpus management")
+    corpus_sub = corpus_parser.add_subparsers(dest="corpus_command", required=True)
+    corpus_scan = corpus_sub.add_parser("scan", help="index files without copying or modifying them")
+    corpus_scan.add_argument("--root", default=str(SOURCE_CORPUS), help="corpus root (read-only)")
+    corpus_scan.add_argument("--write-report", action="store_true")
+    corpus_scan.set_defaults(func=cmd_corpus_scan)
+    corpus_list = corpus_sub.add_parser("list", help="list catalogued firmware")
+    corpus_list.add_argument("--format")
+    corpus_list.set_defaults(func=cmd_corpus_list)
+    corpus_dupes = corpus_sub.add_parser("duplicates", help="show exact duplicate groups")
+    corpus_dupes.set_defaults(func=cmd_corpus_duplicates)
+    corpus_revisions = corpus_sub.add_parser("compare-revisions", help="run revision heuristics")
+    corpus_revisions.set_defaults(func=cmd_corpus_compare_revisions)
+
+    firmware_parser = subparsers.add_parser("firmware", help="firmware inspection and safe derivatives")
+    firmware_sub = firmware_parser.add_subparsers(dest="firmware_command", required=True)
+    import_cmd = firmware_sub.add_parser("import", help="catalogue a file by reference")
+    import_cmd.add_argument("path")
+    import_cmd.set_defaults(func=cmd_firmware_import)
+    inspect_cmd = firmware_sub.add_parser("inspect", help="inspect a firmware record")
+    inspect_cmd.add_argument("firmware")
+    inspect_cmd.set_defaults(func=cmd_firmware_inspect)
+    analyze_cmd = firmware_sub.add_parser("analyze", help="run read-only binary analysis")
+    analyze_cmd.add_argument("firmware")
+    analyze_cmd.set_defaults(func=cmd_firmware_analyze)
+    compare_cmd = firmware_sub.add_parser("compare", help="bytewise compare two firmware records")
+    compare_cmd.add_argument("firmware_a")
+    compare_cmd.add_argument("firmware_b")
+    compare_cmd.set_defaults(func=cmd_firmware_compare)
+    patch_cmd = firmware_sub.add_parser("patch", help="create a patched working copy (never edits original)")
+    patch_cmd.add_argument("firmware")
+    patch_cmd.add_argument("--offset", required=True, help="file offset, decimal or 0x-prefixed")
+    patch_cmd.add_argument("--bytes", required=True, help="hex bytes to write, e.g. 90 90 or 9090")
+    patch_cmd.add_argument("--output", help="output path (default: workspace/modified)")
+    patch_cmd.add_argument("--description", default="")
+    patch_cmd.add_argument("--dry-run", action="store_true")
+    patch_cmd.set_defaults(func=cmd_firmware_patch)
+    derivatives_cmd = firmware_sub.add_parser("derivatives", help="list derived working copies")
+    derivatives_cmd.add_argument("firmware", nargs="?")
+    derivatives_cmd.set_defaults(func=cmd_firmware_derivatives)
+    restore_cmd = firmware_sub.add_parser("restore", help="restore a previously saved derivative to a working copy")
+    restore_cmd.add_argument("derivative_id")
+    restore_cmd.add_argument("--output")
+    restore_cmd.set_defaults(func=cmd_firmware_restore)
+
+    arch_parser = subparsers.add_parser("architecture", help="architecture hypotheses")
+    arch_sub = arch_parser.add_subparsers(dest="architecture_command", required=True)
+    identify_cmd = arch_sub.add_parser("identify", help="report evidence and confidence, never a verified MCU claim")
+    identify_cmd.add_argument("firmware")
+    identify_cmd.set_defaults(func=cmd_architecture_identify)
+
+    ghidra_parser = subparsers.add_parser("ghidra", help="Ghidra integration (explicit processor required)")
+    ghidra_sub = ghidra_parser.add_subparsers(dest="ghidra_command", required=True)
+    ghidra_status = ghidra_sub.add_parser("status", help="inspect Ghidra installation and processor modules")
+    ghidra_status.set_defaults(func=cmd_ghidra_status)
+    ghidra_analyze = ghidra_sub.add_parser("analyze", help="run headless analysis with an explicit processor")
+    ghidra_analyze.add_argument("firmware")
+    ghidra_analyze.add_argument("--processor", required=True, help="Ghidra language ID, e.g. M32R:BE:32:default")
+    ghidra_analyze.add_argument("--base", default="0x0", help="loader base address")
+    ghidra_analyze.add_argument("--acknowledge-unverified", action="store_true",
+                                help="explicitly allow an unverified processor hypothesis")
+    ghidra_analyze.set_defaults(func=cmd_ghidra_analyze)
+    ghidra_verify = ghidra_sub.add_parser("verify-synthetic",
+                                          help="verify the headless pipeline on a documented synthetic fixture")
+    ghidra_verify.set_defaults(func=cmd_ghidra_verify_synthetic)
+
+    binary_parser = subparsers.add_parser("binary", help="generic binary utilities")
+    binary_sub = binary_parser.add_subparsers(dest="binary_command", required=True)
+    entropy_cmd = binary_sub.add_parser("entropy", help="Shannon entropy and byte histogram")
+    entropy_cmd.add_argument("path")
+    entropy_cmd.set_defaults(func=cmd_binary_entropy)
+    strings_cmd = binary_sub.add_parser("strings", help="ASCII and UTF-16LE strings with raw file offsets")
+    strings_cmd.add_argument("path")
+    strings_cmd.add_argument("--limit", type=int, default=100)
+    strings_cmd.set_defaults(func=cmd_binary_strings)
+    parse_cmd = binary_sub.add_parser("parse-format", help="parse BIN, Intel HEX or S-record")
+    parse_cmd.add_argument("path")
+    parse_cmd.add_argument("--format")
+    parse_cmd.set_defaults(func=cmd_binary_parse_format)
+
+    report_parser = subparsers.add_parser("report", help="generate reports")
+    report_sub = report_parser.add_subparsers(dest="report_command", required=True)
+    report_generate = report_sub.add_parser("generate", help="write corpus and environment reports")
+    report_generate.add_argument("--include-environment", action="store_true")
+    report_generate.set_defaults(func=cmd_report_generate)
+
+    status_cmd = subparsers.add_parser("project", help="project status")
+    status_sub = status_parser = status_cmd.add_subparsers(dest="project_command", required=True)
+    status_parser.add_parser("status", help="summarize current project state").set_defaults(func=cmd_project_status)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    ensure_project_dirs()
+    logging.basicConfig(
+        level=logging.DEBUG if args.verbose else logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
+    if args.log_file:
+        handler = logging.FileHandler(args.log_file, encoding="utf-8")
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+        LOG.addHandler(handler)
+
+    db = Database(args.db)
+    try:
+        result = args.func(args, db)
+        emit(result, args.json)
+        return 0
+    except Exception as exc:
+        LOG.exception("command failed")
+        error = {"ok": False, "error_type": type(exc).__name__, "error": str(exc)}
+        if args.json:
+            print(json_dumps(error))
+        else:
+            print(f"ERROR [{error['error_type']}]: {exc}", file=sys.stderr)
+        return 1
+    finally:
+        db.close()
+
+
+def emit(payload: Any, as_json: bool) -> None:
+    if as_json:
+        print(json_dumps(_json_safe(payload)))
+    else:
+        print_human(payload)
+
+
+def _json_safe(value: Any) -> Any:
+    if isinstance(value, Path):
+        return str(value)
+    if isinstance(value, dict):
+        return {str(key): _json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    return value
+
+
+def print_human(value: Any, *, indent: int = 0) -> None:
+    prefix = " " * indent
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if isinstance(item, (dict, list)) and item:
+                print(f"{prefix}{key}:")
+                print_human(item, indent=indent + 2)
+            elif isinstance(item, (dict, list)):
+                print(f"{prefix}{key}: []" if isinstance(item, list) else f"{prefix}{key}: {{}}")
+            else:
+                print(f"{prefix}{key}: {item}")
+    elif isinstance(value, list):
+        for index, item in enumerate(value, start=1):
+            if isinstance(item, dict):
+                print(f"{prefix}[{index}]")
+                print_human(item, indent=indent + 2)
+            else:
+                print(f"{prefix}- {item}")
+    else:
+        print(f"{prefix}{value}")
+
+
+def _resolve_firmware(db: Database, reference: str):
+    record = db.get_firmware(reference)
+    if record is not None:
+        return record
+    path = Path(reference)
+    if path.is_file():
+        digest = sha256_file(path)
+        record = db.get_firmware_by_hash(digest)
+        if record is not None:
+            return record
+    raise KeyError(f"unknown firmware reference: {reference}")
+
+
+def _read_record_bytes(record: Any) -> tuple[Path, bytes]:
+    for candidate in json.loads(record["original_paths"]):
+        path = Path(candidate)
+        if path.is_file():
+            return path, path.read_bytes()
+    raise FileNotFoundError(f"no readable original path for {record['id']}")
+
+
+def _short_analysis(record: dict[str, Any]) -> dict[str, Any]:
+    basic = record.get("analysis", {}).get("basic", {})
+    return {
+        "entropy_shannon": basic.get("entropy_shannon"),
+        "ascii_string_count": len(basic.get("ascii_strings", [])),
+        "repeated_quadgrams": basic.get("repeated_quadgrams", [])[:3],
+        "longest_run": basic.get("longest_run"),
+    }
+
+
+def cmd_environment_inspect(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    report = inspect_environment()
+    if args.write:
+        report["report_paths"] = write_environment_report(report)
+        db.log_event("INFO", "environment", "wrote environment report", report["report_paths"])
+    return report
+
+
+def cmd_corpus_scan(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    result = scan_corpus(args.root, db)
+    if args.write_report:
+        environment = inspect_environment()
+        result["report_paths"] = generate_report(db, environment)
+    return result
+
+
+def cmd_corpus_list(args: argparse.Namespace, db: Database) -> list[dict[str, Any]]:
+    return list_corpus(db) if not args.format else [
+        record for record in list_corpus(db) if record["format"] == args.format
+    ]
+
+
+def cmd_corpus_duplicates(args: argparse.Namespace, db: Database) -> list[dict[str, Any]]:
+    return find_duplicates(db)
+
+
+def cmd_corpus_compare_revisions(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    relations = detect_revision_candidates(db)
+    return {"relations": relations, "count": len(relations)}
+
+
+def cmd_firmware_import(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    return import_file(args.path, db)
+
+
+def cmd_firmware_inspect(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    record = _resolve_firmware(db, args.firmware)
+    output = dict(record)
+    output["analysis_summary"] = _short_analysis(output)
+    return output
+
+
+def cmd_firmware_analyze(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    result = analyze_firmware(args.firmware, db)
+    return {
+        "firmware_id": result["firmware_id"],
+        "source_path": result["source_path"],
+        "basic": {
+            key: value for key, value in result["basic"].items()
+            if key not in {"first_256_hexdump", "ascii_strings", "utf16le_strings"}
+        },
+        "ascii_strings_sample": result["basic"]["ascii_strings"][:5],
+        "utf16le_strings_sample": result["basic"]["utf16le_strings"][:3],
+        "vector_best": {
+            key: value for key, value in result["vector_table"]["best"].items() if key != "entries"
+        },
+        "regions_summary": result["regions_summary"],
+    }
+
+
+def cmd_firmware_compare(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    left = _resolve_firmware(db, args.firmware_a)
+    right = _resolve_firmware(db, args.firmware_b)
+    _, left_data = _read_record_bytes(left)
+    _, right_data = _read_record_bytes(right)
+    return {
+        "firmware_a": left["id"],
+        "firmware_b": right["id"],
+        "sha256_a": left["sha256"],
+        "sha256_b": right["sha256"],
+        **compare_bytes(left_data, right_data, max_regions=64),
+    }
+
+
+def cmd_firmware_patch(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    record = _resolve_firmware(db, args.firmware)
+    source_path, data = _read_record_bytes(record)
+    try:
+        offset = int(args.offset, 0)
+    except ValueError as exc:
+        raise ValueError(f"invalid --offset {args.offset!r}") from exc
+    try:
+        patch = bytes.fromhex(args.bytes.replace(" ", "").replace(",", ""))
+    except ValueError as exc:
+        raise ValueError(f"invalid --bytes {args.bytes!r}") from exc
+    if offset < 0 or offset + len(patch) > len(data):
+        raise ValueError(f"patch range {offset:#x}..{offset + len(patch):#x} exceeds file size {len(data)}")
+    modified = bytearray(data)
+    modified[offset:offset + len(patch)] = patch
+    result: dict[str, Any] = {
+        "ok": True,
+        "firmware_id": record["id"],
+        "parent_sha256": record["sha256"],
+        "source_path": str(source_path),
+        "offset": offset,
+        "patch_hex": patch.hex().upper(),
+        "dry_run": args.dry_run,
+    }
+    if args.dry_run:
+        result["resulting_sha256"] = sha256_bytes_local(bytes(modified))
+        return result
+    output = Path(args.output) if args.output else MODIFIED_DIR / f"{record['id']}_patch_{offset:X}_{int(time.time())}.bin"
+    output = output.resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_bytes(modified)
+    derived_sha = sha256_file(output)
+    history = [{"action": "patch", "offset": offset, "bytes": patch.hex().upper(), "timestamp": utc_now()}]
+    derivative_id = db.add_derivative(
+        parent_firmware_id=record["id"],
+        parent_sha256=record["sha256"],
+        derived_path=output,
+        derived_sha256=derived_sha,
+        description=args.description or f"patch at {offset:#x}",
+        history=history,
+    )
+    db.log_event("INFO", "firmware", "created patched working copy",
+                 {"derivative_id": derivative_id, "output": str(output)})
+    result.update({"derivative_id": derivative_id, "output": str(output), "derived_sha256": derived_sha})
+    return result
+
+
+def sha256_bytes_local(data: bytes) -> str:
+    import hashlib
+
+    return hashlib.sha256(data).hexdigest()
+
+
+def cmd_firmware_derivatives(args: argparse.Namespace, db: Database) -> list[dict[str, Any]]:
+    rows = db.list_derivatives(args.firmware)
+    return [{key: value for key, value in dict(row).items() if key != "history"} | {"history": json.loads(row["history"])}
+            for row in rows]
+
+
+def cmd_firmware_restore(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    derivative = db.get_derivative(args.derivative_id)
+    if derivative is None:
+        raise KeyError(f"unknown derivative id: {args.derivative_id}")
+    source = Path(derivative["derived_path"])
+    if not source.is_file():
+        raise FileNotFoundError(f"derivative file missing: {source}")
+    output = Path(args.output) if args.output else MODIFIED_DIR / f"restored_{derivative['id']}_{source.name}"
+    output = output.resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, output)
+    db.log_event("INFO", "firmware", "restored derivative to a new working copy",
+                 {"derivative_id": args.derivative_id, "output": str(output)})
+    return {
+        "ok": True,
+        "derivative_id": args.derivative_id,
+        "source": str(source),
+        "output": str(output),
+        "sha256": sha256_file(output),
+        "parent_sha256": derivative["parent_sha256"],
+    }
+
+
+def cmd_architecture_identify(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    return identify_architecture(args.firmware, db)
+
+
+def cmd_ghidra_status(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    result = ghidra_module.status()
+    db.log_event("INFO", "ghidra", "inspected local Ghidra installation",
+                 {"installed": result["installed"], "version": result.get("version")})
+    return result
+
+
+def cmd_ghidra_analyze(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    return ghidra_module.analyze_firmware(
+        args.firmware,
+        db,
+        processor=args.processor,
+        base_address=args.base,
+        acknowledge_unverified=args.acknowledge_unverified,
+    )
+
+
+def cmd_ghidra_verify_synthetic(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    result = ghidra_module.verify_synthetic()
+    db.log_event("INFO", "ghidra", "verified headless pipeline on synthetic fixture",
+                 {"pipeline_ok": result["pipeline_ok"], "output_json": result["output_json"]})
+    return result
+
+
+def cmd_binary_entropy(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    path = Path(args.path)
+    data = path.read_bytes()
+    return {
+        "path": str(path),
+        "size": len(data),
+        "sha256": sha256_file(path),
+        "entropy_shannon": round(entropy(data), 6),
+        "byte_histogram_top_16": byte_histogram(data, 16),
+    }
+
+
+def cmd_binary_strings(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    path = Path(args.path)
+    data = path.read_bytes()
+    return {
+        "path": str(path),
+        "ascii": find_ascii_strings(data, limit=args.limit),
+        "utf16le": find_utf16le_strings(data, limit=args.limit),
+    }
+
+
+def cmd_binary_parse_format(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    image = parse_firmware_file(args.path, args.format)
+    span = image.address_span
+    return {
+        "path": str(args.path),
+        "format": image.fmt,
+        "segments": len(image.segments),
+        "data_length": image.data_length,
+        "address_span": None if span is None else {"min": span[0], "max": span[1]},
+        "entrypoint": image.entrypoint,
+        "metadata": image.metadata,
+        "note": "Addresses are CPU-address candidates from the container, not raw file offsets.",
+    }
+
+
+def cmd_report_generate(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    environment = inspect_environment() if args.include_environment else None
+    paths = generate_report(db, environment)
+    return {"ok": True, "paths": paths}
+
+
+def cmd_project_status(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    firmware_rows = db.list_firmware()
+    return {
+        "project_root": str(PROJECT_ROOT),
+        "database": str(db.path),
+        "firmware_records": len(firmware_rows),
+        "analyzed": sum(1 for row in firmware_rows if row["analysis_status"] == "ANALYZED"),
+        "derivatives": len(db.list_derivatives()),
+        "relations": len(db.list_relations()),
+        "implemented_cli_groups": [
+            "environment", "corpus", "firmware", "architecture", "ghidra", "binary", "report", "project",
+        ],
+        "planned_groups": ["maps", "emulator", "simulation", "debugger"],
+        "timestamp_utc": utc_now(),
+    }

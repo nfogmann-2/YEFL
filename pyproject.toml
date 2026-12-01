@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yefl"
+version = "0.1.0"
+description = "Yamaha ECU Firmware Lab: evidence-first firmware analysis tools"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary / project use" }
+authors = [{ name = "YEFL project" }]
+dependencies = []
+
+[project.scripts]
+yefl = "yefl.cli:main"
+
+[tool.setuptools]
+packages = ["yefl"]
+
+[tool.unittest]
+start-dir = "tests"
