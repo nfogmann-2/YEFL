@@ -22,7 +22,7 @@ Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 r
 | Tests | VERIFIED (50 pass, 2026-12-02) |
 | Protected corpus hashes | VERIFIED unchanged |
 | SQLite integrity | VERIFIED (`quick_check` = ok) |
-| Git worktree | CLEAN except ignored artifacts; HEAD `177121f` |
+| Git worktree | CLEAN except ignored artifacts; HEAD `9f40ba8` |
 | Undocumented prior analysis | RECOVERED (see session record) |
 | Ghidra 12.2 download | FAILED / quarantined (corrupt 107 MB partial) |
 | Sport.MPC M32R correlation | VERIFIED (own inventory) |
@@ -46,7 +46,7 @@ A previous, undocumented session attempted to download Ghidra 12.2 (`ghidra_12.2
 
 - Decoder-extension commit (remaining instructions): `8bcda4a`.
 - Cleanup commit: `177121f` ("Add firmware-protection gitignore rules, professional README, CI workflow, and repository audit").
-- GitHub audit: `research/GITHUB_REPOSITORY_AUDIT.md`. Remote is public and exposes the 5 original firmware dumps (commit `7c2026e`); remediation requires history rewrite + explicit approval.
+- GitHub audit: `research/GITHUB_REPOSITORY_AUDIT.md` + `research/REPOSITORY_MAINTENANCE_REPORT.md`. Firmware history remediation completed (force-push to `3e180d3`); dumps purged.
 - No modified tracked files; worktree clean except ignored artifacts.
 - Added `tools/m32r_decoder_crosscheck.py`, `tools/m32r_body_compare.py`, `tests/test_decoder_crosscheck.py`, `tests/test_body_compare.py`, `research/M32R_DECODER_CROSSCHECK.md`, `research/M32R_BODY_COMPARISON.md`.
 - Git-ignored artifacts present: `data/yefl.db`, `workspace/reports/`, `workspace/analysis/`, Ghidra distribution, M32R module.
