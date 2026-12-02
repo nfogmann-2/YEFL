@@ -28,6 +28,7 @@ class NativeSession:
                  max_instructions: int = 10000, max_trace: int = 100000):
         self.image = image
         self.unknown_policy = unknown_policy
+        self.unknown_policy_name = unknown_policy
         self.reset_pc = reset_pc
         self.reset_sp = reset_sp
         self.max_instructions = max_instructions

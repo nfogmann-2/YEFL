@@ -34,11 +34,21 @@ class MemoryAccess:
 
 
 class MemoryBus:
+    POLICY_ALIASES = {
+        "STRICT_STOP": "stop",
+        "LOG_AND_STOP": "stop",
+        "EXPERIMENTAL_REGISTER": "return_configured",
+        "stop": "stop",
+        "return_zero": "return_zero",
+        "return_configured": "return_configured",
+    }
+
     def __init__(self, regions: list[MemoryRegion] | None = None,
                  unknown_policy: str = "stop",
                  experimental_values: dict[int, int] | None = None):
         self.regions = list(regions or [])
-        self.unknown_policy = unknown_policy  # stop | return_zero | return_configured
+        self.unknown_policy = self.POLICY_ALIASES.get(unknown_policy, unknown_policy)
+        self.unknown_policy_name = unknown_policy
         self.experimental_values = dict(experimental_values or {})
         self.accesses: list[MemoryAccess] = []
         self._seq = 0
