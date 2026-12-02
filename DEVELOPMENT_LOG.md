@@ -182,3 +182,10 @@
 - Added 1-D linear interpolation helper to `yefl/simulation.py`.
 - Added `tests/test_simulation_models_extra.py` (15 tests). The suite is now 103 tests, OK.
 - No firmware execution; native emulation remains blocked.
+
+## 2026-12-02 - Firmware sensor and diagnostic routine correlation
+
+- Created `research/DTC_DATABASE.md` (structured DTC inventory: common codes, year-specific codes 48/252/253, fail-safe behavior).
+- Created `research/FIRMWARE_SENSOR_PROCESSING.md` and `research/FIRMWARE_DIAGNOSTIC_CANDIDATES.md`.
+- Candidate functions 0x24BC, 0x036C, 0xD9A0, 0xA594, 0xB8D0, 0xC2F0 inspected; no sensor/actuator/pin or DTC correlation established.
+- All correlations remain `UNKNOWN`. No firmware addresses fabricated.
