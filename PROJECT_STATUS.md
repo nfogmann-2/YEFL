@@ -20,6 +20,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - `maps` hypothesis store implemented (`yefl/maps.py`, `maps` CLI group) with versioned revisions, evidence, confidence, competing hypotheses, and seed data for observed addresses.
 - Source-backed hardware interface map created (`research/HARDWARE_INTERFACE_MAP.json/.md`, `research/ECU_SIGNAL_CORRELATION.md`): 58 documented pins, 12 signals, connector mapping, 10 unresolved ambiguities preserved. No firmware correlations claimed. Added `tests/test_hardware_map.py` (9 tests).
 - Model-based simulation interface defined (`yefl/simulation.py`, `simulate` CLI group, `research/MODEL_BASED_SIMULATION_DESIGN.md`): named signals + calibration tables, no firmware execution. Added `tests/test_simulation.py` (8 tests).
+- YEFL Workbench MVP (`yefl/workbench/`, PySide6): Function Analysis vertical slice with firmware selection, function browsing, search, disassembly view, callers/callees/memory refs, properties. Core API (`yefl/core.py`) shared by CLI and GUI. Added `tests/test_core.py` (11 tests) and `tests/test_workbench.py` (3 tests). Architecture doc: `research/YEFL_WORKBENCH_ARCHITECTURE.md`.
 - Model-based simulation models implemented (`yefl/simulation_models.py`): TPS operating window, fuel-pressure range, pickup peak voltage (documented limits, VERIFIED confidence). Added `tests/test_simulation_models.py` (12 tests). CLI: `simulate list`, `simulate run`.
 - Simulation models expanded: ECT resistance, MAP input voltage, IAT resistance, fuel-pump specification (pressure + input voltage, with explicit note that pump control behavior is undocumented). Added `tests/test_simulation_models_extra.py` (15 tests) and 1-D interpolation helper. Total 103 tests.
 - Simulation models expanded again: APS voltage, cam position sensor, stator peak voltage, speed sensor pulse, ignition coil resistance, injector coil resistance, thermoswitch continuity, oil pressure switch, fuel sender resistance. Added `tests/test_simulation_models_extra2.py` (27 tests). Total 143 tests.
@@ -27,7 +28,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - Simulation models expanded again: steering sensor input voltage, slant detection switch, stator resistance. Added `tests/test_simulation_models_extra3.py` (9 tests). Total 151 tests.
 - Simulation models expanded again: buzzer input voltage, remote control receiver voltage, starter cranking limit. Added `tests/test_simulation_models_extra4.py` (7 tests). Total 158 tests.
 - Fault injection framework (`yefl/faults.py`): deterministic electrical-consequence layer (open circuit, short to ground/supply, out-of-range, stuck, drift) with `apply_fault`/`apply_faults`. CLI: `simulate fault`. Added `tests/test_faults.py` (10 tests).
-- 158 tests pass.
+- 172 tests pass.
 - Real corpus indexed: 5 files, 4 unique hashes, 1 exact duplicate group, 2 candidate prefix relationships.
 - All 4 unique images analysed and architecture reports generated.
 - Isolated community M32R SLEIGH module recorded and validated on documented synthetic instruction bytes (`ghidra verify-m32r`).

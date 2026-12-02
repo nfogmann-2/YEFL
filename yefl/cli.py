@@ -215,6 +215,10 @@ def build_parser() -> argparse.ArgumentParser:
     status_cmd = subparsers.add_parser("project", help="project status")
     status_sub = status_parser = status_cmd.add_subparsers(dest="project_command", required=True)
     status_parser.add_parser("status", help="summarize current project state").set_defaults(func=cmd_project_status)
+
+    wb_parser = subparsers.add_parser("workbench", help="launch the YEFL Workbench desktop GUI")
+    wb_parser.add_argument("db", nargs="?", help="optional database path (default: project db)")
+    wb_parser.set_defaults(func=cmd_workbench)
     return parser
 
 
@@ -671,3 +675,11 @@ def cmd_project_status(args: argparse.Namespace, db: Database) -> dict[str, Any]
         "planned_groups": ["maps", "emulator", "simulation", "debugger"],
         "timestamp_utc": utc_now(),
     }
+
+def cmd_workbench(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .workbench.main_window import main as wb_main
+    db_path = args.db if args.db else str(db.path)
+    db.close()
+    rc = wb_main([sys.argv[0], db_path])
+    return {"exit_code": rc}
+
