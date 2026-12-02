@@ -13,6 +13,13 @@ tools/downloads/
 tools/ghidra/
 tools/experiments/
 
+# Original firmware dumps (protected research input; never commit)
+DUMPS/
+*.MPC
+VX1100
+VX1100_2
+VX1100_burnt
+
 # Logs and editor files
 *.log
 *.tmp
