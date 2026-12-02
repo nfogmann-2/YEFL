@@ -19,34 +19,28 @@ Finish Phase 1 evidence work: broaden the independent decoder coverage, then sta
 | --- | --- |
 | Guarded M32R correlation, `Sport.MPC` | COMPLETED / VERIFIED (own inventory, 663 functions) |
 | Firmware identifier extraction and cross-check | COMPLETED / VERIFIED |
-| Decoder independent cross-check | COMPLETED / VERIFIED (35,022 checked rows, 0 disagreements, 35 mnemonics) |
+| Decoder independent cross-check | COMPLETED / VERIFIED (39,347 checked rows, 0 disagreements, 54 mnemonics, 98.4%) |
 | 6BU vs 6D3 code-body comparison | COMPLETED; differing 6BU bodies `IDENTIFIED` as M32R |
 | `maps` hypothesis store | NOT_STARTED |
 | 81,984-byte image interpretation | BLOCKED / UNKNOWN |
 
 ## Immediate actions
 
-1. **Broaden the decoder cross-check (remaining)**
-   - The decoder now covers 35,022 rows (87.6% of sampled rows) across 35 mnemonics.
-   - Remaining unchecked: `OR`, `AND`, `ADD`, `SUB`, `JMP`, `JL`, and the remaining condition codes.
-   - Keep instruction-boundary detection as a separate heuristic; do not fold it into the decoder claim.
-   - Record any disagreement in `KNOWN_ISSUES.md`; do not promote confidence silently.
-
-2. **Map hypotheses, not facts**
-   - Add a `maps` command group that stores versioned memory-map hypotheses with evidence and confidence.
+1. **Implement the `maps` hypothesis store (next)**
+   - Store versioned memory-map hypotheses with evidence and confidence.
    - Keep `0x3FFFA` as an ASCII identifier field with `CANDIDATE` semantics; never reinterpret it as a reset vector.
    - Label `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, and `0x808000` as observed operands until a device document or PCB confirms their roles.
 
-3. **Examine the eight low-identity shared bodies**
+2. **Examine the eight low-identity shared bodies**
    - Eight shared function entries are below 50% byte identity; the rest are ≥50% and most are identical.
    - Check whether they are model-specific routines at the same address or a boundary artefact.
 
-4. **Investigate the 81,984-byte images**
+3. **Investigate the 81,984-byte images**
    - The pair differs in 80,927 of 81,984 bytes but shares the final 489 bytes (from `0x13E57`).
    - Test container, compression, encryption, and shared-trailer hypotheses without treating entropy alone as proof.
    - Keep them separate from the 512 KiB memory-map work.
 
-5. **Plan model-based simulation**
+4. **Plan model-based simulation**
    - Define a simulation interface that consumes named signals and calibration tables, not raw firmware execution.
    - Keep it separate from native emulation and document the boundary.
 

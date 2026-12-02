@@ -111,3 +111,11 @@
 - Added pinning tests in `tests/test_decoder_crosscheck.py`; the suite is now 49 tests, OK.
 - Updated `research/M32R_DECODER_CROSSCHECK.md` with the new table, counts, and 12.4% residual coverage.
 
+## 2026-12-02 — Decoder extended to remaining ALU/memory/control instructions
+
+- Extended `tools/m32r_decoder_crosscheck.py` to `ADD`, `AND`, `OR`, `SUB`, `NOT`, `MUL`, `SLL`, `XOR`, `SUBX`, `CMPU`, `ADD3`, `OR3`, `XOR3`, `LDB`, `LDH`, `JL`, `JMP`, `RET`, `RTE`, `DIV`.
+- Coverage rose from 35,022 to 39,347 checked instructions (98.4% of 40,000 sampled rows); 0 disagreements. All 54 sampled mnemonics are now covered.
+- Fixed the ADD3 register count (Ghidra prints both operands) and LDB/LDH signed displacements.
+- Added pinning tests; the suite is now 50 tests, OK.
+- Updated `research/M32R_DECODER_CROSSCHECK.md` with the final table, counts, and 1.6% residual coverage.
+

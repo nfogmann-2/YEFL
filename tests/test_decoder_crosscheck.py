@@ -66,6 +66,26 @@ class DocumentedEncodingTests(unittest.TestCase):
         self.check(bytes.fromhex("7ffe"), 0x23E, "BRA", [], target=0x234)
         self.check(bytes.fromhex("7ed1"), 0x1AAC, "BL", [], target=0x19F0)
 
+    def test_remaining_alu_and_memory(self):
+        self.check(bytes.fromhex("02a1"), 0x38C, "ADD", [2, 1])
+        self.check(bytes.fromhex("00c1"), 0x278, "AND", [0, 1])
+        self.check(bytes.fromhex("01e0"), 0x32E, "OR", [1, 0])
+        self.check(bytes.fromhex("0320"), 0x318, "SUB", [3, 0])
+        self.check(bytes.fromhex("02b1"), 0x19F4, "NOT", [2, 1])
+        self.check(bytes.fromhex("1760"), 0x3AE, "MUL", [7, 0])
+        self.check(bytes.fromhex("114a"), 0xCFEA, "SLL", [1, 10])
+        self.check(bytes.fromhex("0112"), 0x60F4, "SUBX", [1, 2])
+        self.check(bytes.fromhex("0250"), 0x3F6, "CMPU", [2, 0])
+        self.check(bytes.fromhex("00d1"), 0x1C1A, "XOR", [0, 1])
+        self.check(bytes.fromhex("81e100e0"), 0x1190, "OR3", [1, 1], imm=0xE0)
+        self.check(bytes.fromhex("80d01000"), 0x1FD8, "XOR3", [0, 0], imm=0x1000)
+        self.check(bytes.fromhex("81add740"), 0x338, "ADD3", [1, 13])
+        self.check(bytes.fromhex("a08dc151"), 0xC2A4, "LDB", [0, 13], disp=-0x3EAF)
+        self.check(bytes.fromhex("a1adc1a2"), 0xCBDC, "LDH", [1, 13], disp=-0x3E5E)
+        self.check(bytes.fromhex("1ec1"), 0x270, "JL", [1])
+        self.check(bytes.fromhex("10d6"), 0x29C, "RTE", [])
+        self.check(bytes.fromhex("1fce"), 0x2EE, "RET", [])
+
     def test_uncovered_encoding_is_not_guessed(self):
         self.assertIsNone(crosscheck.decode(b"\x00\x00", 0x1000, 2))
 

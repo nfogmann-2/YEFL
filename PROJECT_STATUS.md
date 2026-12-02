@@ -17,7 +17,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - Headless Ghidra verified on a synthetic fixture with `YEFL_ExportInventory.java`; this proves the pipeline only, not ECU architecture.
 - Core Python modules: paths, utilities, BIN/Intel HEX/S-record parsing, binary primitives, SQLite persistence, corpus management, analysis heuristics, environment audit, reporting, Ghidra integration, M32R structural correlation, CLI.
 - CLI groups: `environment`, `corpus`, `firmware`, `architecture`, `ghidra`, `binary`, `report`, `project`.
-- 49 automated tests pass.
+- 50 automated tests pass.
 - Real corpus indexed: 5 files, 4 unique hashes, 1 exact duplicate group, 2 candidate prefix relationships.
 - All 4 unique images analysed and architecture reports generated.
 - Isolated community M32R SLEIGH module recorded and validated on documented synthetic instruction bytes (`ghidra verify-m32r`).
@@ -34,6 +34,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - Independently cross-checked the SLEIGH decoder against documented Renesas/binutils encodings: 30,726 instructions across 22 mnemonics, 0 disagreements. Two mismatches were traced to the checking code (shift sub-opcode field, register alias) and fixed; no Ghidra result changed. Added `tools/m32r_decoder_crosscheck.py` and `tests/test_decoder_crosscheck.py`.
 - Compared the 6BU and 6D3 images outside their shared `0x22E` prefix: 187 shared function entries (140 byte-identical bodies, mean identity 0.9475), 47 differing shared bodies that are complete `PUSH`…`RET` functions in both images, 816/816 (6BU) and 830/830 (6D3) `BL` targets landing on function entries, and instruction-mix cosine 0.9998. Added `tools/m32r_body_compare.py` and `tests/test_body_compare.py`.
 - Extended the independent decoder to `ADDI`, `CMP`, `CMPI`, `BEQ`, `BNE`, `SETH`, `BEQZ`, `BNEZ`, `BC`, `BNC`, `BRA`, and `BL` in both 8- and 24-bit forms: 35,022 checked instructions, 0 disagreements (up from 30,726). The two latent register bugs in the new branch forms (register in `r2`, not `r1`) were fixed before any Ghidra result changed.
+- Extended the decoder again to the remaining ALU, logic, memory, and control instructions (`ADD`, `AND`, `OR`, `SUB`, `NOT`, `MUL`, `SLL`, `XOR`, `SUBX`, `CMPU`, `ADD3`, `OR3`, `XOR3`, `LDB`, `LDH`, `JL`, `JMP`, `RET`, `RTE`, `DIV`): 39,347 checked instructions (98.4% of 40,000 sampled rows), 0 disagreements, covering all 54 mnemonics in the sample.
 
 ## Current evidence
 
@@ -50,8 +51,8 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 | `Sport.MPC` (6BU) has the same M32R-compatible vector/reset structure | IDENTIFIED |
 | The two 512 KiB images are byte-identical through `0x22D` | VERIFIED |
 | Differing 6BU code bodies are M32R machine code | IDENTIFIED | Complete `PUSH`/`RET` bodies, 816/816 `BL` targets on function entries, instruction-mix cosine 0.9998 with 6D3; see `research/M32R_BODY_COMPARISON.md` |
-| The SLEIGH decoder agrees with documented encodings for the checked subset | VERIFIED | 35,022/35,022 instructions across 35 mnemonics in both images; see `research/M32R_DECODER_CROSSCHECK.md` |
-| The full instruction stream and instruction boundaries are correct | CANDIDATE | 12.4% of sampled rows and all boundary decisions remain outside the cross-check |
+| The SLEIGH decoder agrees with documented encodings for the checked subset | VERIFIED | 39,347/39,347 instructions across all 54 sampled mnemonics (98.4%); see `research/M32R_DECODER_CROSSCHECK.md` |
+| The full instruction stream and instruction boundaries are correct | CANDIDATE | 1.6% of sampled rows and all boundary decisions remain outside the cross-check |
 | Random 512 KiB control does not reproduce the M32R structure | VERIFIED |
 | Reset target `0x0 -> BRA 0x200` and coherent startup sequence | CANDIDATE |
 | Observed high addresses `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, `0x808000` | CANDIDATE |
@@ -61,7 +62,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 
 ## Active / not yet implemented
 
-- Extend the independent decoder to the remaining unchecked instructions (`OR`, `AND`, `ADD`, `SUB`, `JMP`, `JL`, remaining condition codes) to raise coverage above 87.6%.
+- The decoder now covers 39,347 rows (98.4% of sampled rows) across all 54 sampled mnemonics.
 - Examine the eight shared bodies below 50% byte identity; they may be model-specific routines at the same address.
 - Verify whether the 81,984-byte images are containers, encrypted payloads, or another address space.
 - Memory map and calibration table identification; keep `0x3FFFA` as a calibration-number candidate only.

@@ -70,19 +70,49 @@ def decode(data: bytes, addr: int, length: int) -> dict | None:
         r2 = h & 0xF
         if h in (0x7000, 0xF000):
             return {"mnemonic": "NOP", "regs": [], "imm": None, "target": None, "disp": None}
-        if op1 == 0x0 and op2 == 0x4:  # CMP Rd,Rs
-            return {"mnemonic": "CMP", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
-        if op1 == 0x0 and op2 == 0x9:  # ADDX Rd,Rs
-            return {"mnemonic": "ADDX", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
-        if op1 == 0x1 and op2 == 0x8:  # MV Rd,Rs
-            return {"mnemonic": "MV", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
-        if op1 == 0x1 and op2 == 0xA:  # MVTC Rs,CRd
-            return {"mnemonic": "MVTC", "regs": [r2], "imm": None, "target": None, "disp": None}
-        if op1 == 0x1 and op2 == 0x9:  # MVFC Rd,CRs
-            return {"mnemonic": "MVFC", "regs": [r1], "imm": None, "target": None, "disp": None}
+        if h == 0x1FCE:  # RET
+            return {"mnemonic": "RET", "regs": [], "imm": None, "target": None, "disp": None}
+        if h == 0x10D6:  # RTE
+            return {"mnemonic": "RTE", "regs": [], "imm": None, "target": None, "disp": None}
+        if op1 == 0x0:
+            if op2 == 0x1:  # SUBX Rd,Rs
+                return {"mnemonic": "SUBX", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0x2:  # SUB Rd,Rs
+                return {"mnemonic": "SUB", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0x4:  # CMP Rd,Rs
+                return {"mnemonic": "CMP", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0x5:  # CMPU Rd,Rs
+                return {"mnemonic": "CMPU", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0x9:  # ADDX Rd,Rs
+                return {"mnemonic": "ADDX", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0xA:  # ADD Rd,Rs
+                return {"mnemonic": "ADD", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0xB:  # NOT Rd,Rs
+                return {"mnemonic": "NOT", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0xC:  # AND Rd,Rs
+                return {"mnemonic": "AND", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0xD:  # XOR Rd,Rs
+                return {"mnemonic": "XOR", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0xE:  # OR Rd,Rs
+                return {"mnemonic": "OR", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+        if op1 == 0x1:
+            if op2 == 0x4:  # SLL Rd,Rs
+                return {"mnemonic": "SLL", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0x6:  # MUL Rd,Rs
+                return {"mnemonic": "MUL", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+            if op1 == 0x1 and r1 == 0xE and op2 == 0xC:  # JL Rs
+                return {"mnemonic": "JL", "regs": [r2], "imm": None, "target": None, "disp": None}
+            if op1 == 0x1 and r1 == 0xF and op2 == 0xC:  # JMP Rs
+                return {"mnemonic": "JMP", "regs": [r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0x8:  # MV Rd,Rs
+                return {"mnemonic": "MV", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0xA:  # MVTC Rs,CRd
+                return {"mnemonic": "MVTC", "regs": [r2], "imm": None, "target": None, "disp": None}
+            if op2 == 0x9:  # MVFC Rd,CRs
+                return {"mnemonic": "MVFC", "regs": [r1], "imm": None, "target": None, "disp": None}
         if op1 == 0x4:  # ADDI Rd,#simm8
             return {"mnemonic": "ADDI", "regs": [r1], "imm": sign8(h & 0xFF), "target": None, "disp": None}
-        if op1 == 0x5:  # shift-immediate: op2 0=SRLI, 1=SRAI, 2=SLLI
+        if op1 == 0x5:  # shift-immediate
             shift = {0: "SRLI", 1: "SRAI", 2: "SLLI"}.get((h >> 5) & 0x7)
             if shift:
                 return {"mnemonic": shift, "regs": [r1], "imm": h & 0x1F, "target": None, "disp": None}
@@ -101,9 +131,9 @@ def decode(data: bytes, addr: int, length: int) -> dict | None:
             target = (addr & ~3) + (sign8(h & 0xFF) << 2)
             return {"mnemonic": "BRA", "regs": [], "imm": None, "target": target, "disp": None}
         if op1 == 0x2:
-            if op2 == 0x7 and r2 == 0xF:  # PUSH Rs (ST Rs,@-SP)
+            if op2 == 0x7 and r2 == 0xF:  # PUSH
                 return {"mnemonic": "PUSH", "regs": [r1], "imm": None, "target": None, "disp": None}
-            if op2 == 0xE and r2 == 0xF:  # POP Rd (LD Rd,@SP+)
+            if op2 == 0xE and r2 == 0xF:  # POP
                 return {"mnemonic": "POP", "regs": [r1], "imm": None, "target": None, "disp": None}
             table = {0x2: "STH", 0x0: "STB", 0xB: "LDUH", 0x9: "LDUB", 0x4: "ST", 0xC: "LD"}
             if op2 in table:
@@ -121,10 +151,18 @@ def decode(data: bytes, addr: int, length: int) -> dict | None:
             return {"mnemonic": "LDI", "regs": [r1], "imm": sign16(imm16), "target": None, "disp": None}
         if op1 == 0x8 and op2 == 0xC:  # AND3 Rd,Rs,#uimm16
             return {"mnemonic": "AND3", "regs": [r1, r2], "imm": imm16, "target": None, "disp": None}
+        if op1 == 0x8 and op2 == 0xA:  # ADD3 Rd,Rs,#simm16
+            return {"mnemonic": "ADD3", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
+        if op1 == 0x8 and op2 == 0xD:  # XOR3 Rd,Rs,#uimm16
+            return {"mnemonic": "XOR3", "regs": [r1, r2], "imm": imm16, "target": None, "disp": None}
+        if op1 == 0x8 and op2 == 0xE:  # OR3 Rd,Rs,#uimm16
+            return {"mnemonic": "OR3", "regs": [r1, r2], "imm": imm16, "target": None, "disp": None}
+        if op1 == 0x9 and op2 == 0x0 and r1 == 0:  # DIV Rd,Rs
+            return {"mnemonic": "DIV", "regs": [r1, r2], "imm": None, "target": None, "disp": None}
         if op1 == 0x8 and op2 == 0x4 and r1 == 0:  # CMPI Rs,#simm16
             return {"mnemonic": "CMPI", "regs": [r2], "imm": sign16(imm16), "target": None, "disp": None}
         if op1 == 0xA:
-            table = {0xB: "LDUH", 0x9: "LDUB", 0x2: "STH", 0x0: "STB", 0x4: "ST", 0xC: "LD"}
+            table = {0xB: "LDUH", 0x9: "LDUB", 0xA: "LDH", 0x8: "LDB", 0x2: "STH", 0x0: "STB", 0x4: "ST", 0xC: "LD"}
             if op2 in table:
                 return {"mnemonic": table[op2], "regs": [r1, r2], "imm": None, "target": None,
                         "disp": sign16(imm16)}
