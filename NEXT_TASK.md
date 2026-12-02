@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Finish Phase 1 evidence work: independently cross-check the M32R decoding and compare the 6BU/6D3 code outside their shared boot prefix. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
+Finish Phase 1 evidence work: compare the 6BU/6D3 code outside their shared boot prefix and broaden the independent decoder coverage. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
@@ -19,22 +19,22 @@ Finish Phase 1 evidence work: independently cross-check the M32R decoding and co
 | --- | --- |
 | Guarded M32R correlation, `Sport.MPC` | COMPLETED / VERIFIED (own inventory, 663 functions) |
 | Firmware identifier extraction and cross-check | COMPLETED / VERIFIED |
-| Decoder independent cross-check | NOT_STARTED (highest priority) |
-| 6BU vs 6D3 code-body comparison | NOT_STARTED |
+| Decoder independent cross-check | COMPLETED / VERIFIED for 30,726 checked rows (0 disagreements) |
+| 6BU vs 6D3 code-body comparison | NOT_STARTED (next) |
 | `maps` hypothesis store | NOT_STARTED |
 | 81,984-byte image interpretation | BLOCKED / UNKNOWN |
 
 ## Immediate actions
 
-1. **Cross-check the decoder (next)**
-   - Verify the ten most frequent decoded instructions against the Renesas/Mitsubishi manuals.
-   - Use a second independent decoder or hand-assembled fixtures for `LDI`, `MVTC`, `LD24`, `ST`, `STB`, `BL`, and `PUSH`/`POP`.
-   - Record disagreements in `KNOWN_ISSUES.md`; do not promote confidence silently.
-
-2. **Compare 6BU and 6D3 code outside the shared prefix**
+1. **Compare 6BU and 6D3 code outside the shared prefix (next)**
    - Ignore the byte-identical `0x0..0x22D` boot/vector prefix.
    - Compare function counts, prologues, call targets, and instruction mix in the differing bodies.
    - This is what can raise the 6BU differing-code result from `CANDIDATE` to `IDENTIFIED`.
+
+2. **Broaden the decoder cross-check**
+   - Add `ADDI`, `CMP`, `CMPI`, `BEQ`, `BNE`, `SETH`, and the remaining branch forms to `tools/m32r_decoder_crosscheck.py`.
+   - Keep instruction-boundary detection as a separate heuristic; do not fold it into the decoder claim.
+   - Record any disagreement in `KNOWN_ISSUES.md`; do not promote confidence silently.
 
 3. **Map hypotheses, not facts**
    - Add a `maps` command group that stores versioned memory-map hypotheses with evidence and confidence.
@@ -60,4 +60,4 @@ Finish Phase 1 evidence work: independently cross-check the M32R decoding and co
 
 ## Exit criteria for this task
 
-The M32R instruction-set finding has a second-source cross-check or a documented caveat, the 6BU/6D3 comparison has a recorded result, and memory-map claims are stored as labelled hypotheses. Native emulation remains disabled until an exact device map, peripheral model, and reset behaviour are verified.
+The 6BU/6D3 comparison has a recorded result, the decoder cross-check covers the remaining frequent instructions, and memory-map claims are stored as labelled hypotheses. Native emulation remains disabled until an exact device map, peripheral model, and reset behaviour are verified.

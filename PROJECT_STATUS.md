@@ -17,7 +17,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - Headless Ghidra verified on a synthetic fixture with `YEFL_ExportInventory.java`; this proves the pipeline only, not ECU architecture.
 - Core Python modules: paths, utilities, BIN/Intel HEX/S-record parsing, binary primitives, SQLite persistence, corpus management, analysis heuristics, environment audit, reporting, Ghidra integration, M32R structural correlation, CLI.
 - CLI groups: `environment`, `corpus`, `firmware`, `architecture`, `ghidra`, `binary`, `report`, `project`.
-- 37 automated tests pass.
+- 42 automated tests pass.
 - Real corpus indexed: 5 files, 4 unique hashes, 1 exact duplicate group, 2 candidate prefix relationships.
 - All 4 unique images analysed and architecture reports generated.
 - Isolated community M32R SLEIGH module recorded and validated on documented synthetic instruction bytes (`ghidra verify-m32r`).
@@ -31,6 +31,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - Cross-checked both strings against public Yamaha parts listings: both are VX1100 ECU assemblies (`6D3-8591A-B0` and `6BU-8591A-00`), from different model-year ranges.
 - Quarantined a corrupt partial Ghidra 12.2 download; current public Ghidra still has no core M32R module.
 - Ran the guarded correlation on `Sport.MPC` (6BU-8591A-00): own inventory (663 functions, source SHA recorded), same M32R vector/reset structure, result `IDENTIFIED` at family level. The differing 6BU code bodies remain `CANDIDATE` because the boot/vector prefix is byte-identical to the 6D3 image.
+- Independently cross-checked the SLEIGH decoder against documented Renesas/binutils encodings: 30,726 instructions across 22 mnemonics, 0 disagreements. Two mismatches were traced to the checking code (shift sub-opcode field, register alias) and fixed; no Ghidra result changed. Added `tools/m32r_decoder_crosscheck.py` and `tests/test_decoder_crosscheck.py`.
 
 ## Current evidence
 
@@ -47,6 +48,8 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 | `Sport.MPC` (6BU) has the same M32R-compatible vector/reset structure | IDENTIFIED |
 | The two 512 KiB images are byte-identical through `0x22D` | VERIFIED |
 | Differing 6BU code bodies use M32R encodings | CANDIDATE |
+| The SLEIGH decoder agrees with documented encodings for the checked subset | VERIFIED | 30,726/30,726 instructions across 22 mnemonics in both images; see `research/M32R_DECODER_CROSSCHECK.md` |
+| The full instruction stream and instruction boundaries are correct | CANDIDATE | 23% of sampled rows and all boundary decisions remain outside the cross-check |
 | Random 512 KiB control does not reproduce the M32R structure | VERIFIED |
 | Reset target `0x0 -> BRA 0x200` and coherent startup sequence | CANDIDATE |
 | Observed high addresses `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, `0x808000` | CANDIDATE |
@@ -56,7 +59,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 
 ## Active / not yet implemented
 
-- Cross-check the third-party M32R decoding with a second independent decoder or manual review.
+- Extend the independent decoder to the remaining frequent instructions (`ADDI`, `CMP`, `CMPI`, `BEQ`, `BNE`, `SETH`, other branch forms) to raise coverage above the current 76.8% of sampled rows.
 - Compare 6BU vs 6D3 function bodies outside the shared `0x22E` boot/vector prefix.
 - Verify whether the 81,984-byte images are containers, encrypted payloads, or another address space.
 - Memory map and calibration table identification; keep `0x3FFFA` as a calibration-number candidate only.

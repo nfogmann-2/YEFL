@@ -81,3 +81,14 @@
 - Established that the two 512 KiB images are byte-identical through `0x22D` (first difference at `0x22E`), so the shared boot/vector prefix cannot independently prove the differing 6BU bodies; that portion stays `CANDIDATE`.
 - Replaced a 6D3-specific evidence sentence in `analysis.py` with a neutral 6D3/6BU wording so the generated hypothesis no longer implies Sport is a 6D3 part. Tests still pass (37).
 - Added `research/M32R_SPORT_CORRELATION.md` with the comparison table, metadata checks, and confidence boundaries.
+
+## 2026-12-02 — Independent M32R decoder cross-check
+
+- Built `tools/m32r_decoder_crosscheck.py`, an independent decoder for the documented M32R encodings, sourced from the Renesas M32R Family Software Manual and the binutils/CGEN instruction table (not the SLEIGH module).
+- Compared the decoder with every Ghidra inventory row in the documented subset across both 512 KiB images: 30,726 checked (15,383 VX1100, 15,343 Sport), 0 disagreements across 22 mnemonics.
+- Verified the requested instructions explicitly: `LDI`, `MVTC`, `LD24`, `ST`, `STB`, `BL`, `PUSH`/`POP`, plus the ten most frequent decoded instructions and the shift forms.
+- The first runs found 171 shift mismatches and 768 PUSH/POP mismatches. Both were traced to the checking code, not Ghidra: the shift sub-opcode was read from the wrong bit position, and `R14` was compared against an `lr` alias. Fixed; no Ghidra result changed.
+- Added `tests/test_decoder_crosscheck.py` pinning the documented encodings and both bug classes; the suite is now 42 tests, OK.
+- Documented method, encodings, results, and the 76.8% coverage limit in `research/M32R_DECODER_CROSSCHECK.md`.
+- Confidence: decoder agreement for the checked subset is `VERIFIED`; the unchecked 23% of sampled rows and instruction-boundary detection remain `CANDIDATE`.
+
