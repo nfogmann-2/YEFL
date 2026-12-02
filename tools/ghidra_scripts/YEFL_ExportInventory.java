@@ -97,11 +97,70 @@ public class YEFL_ExportInventory extends GhidraScript {
         json.append(String.join(",\n", dataItems)).append("\n  ],\n");
 
         int instructionCount = 0;
-        for (Instruction ignored : currentProgram.getListing().getInstructions(true)) {
+        List<String> instructions = new ArrayList<>();
+        for (Instruction instruction : currentProgram.getListing().getInstructions(true)) {
             instructionCount++;
+            if (instructions.size() < MAX_ITEMS) {
+                StringBuilder item = new StringBuilder();
+                item.append("    {\"address\": ").append(quote(instruction.getAddress().toString()))
+                    .append(", \"length\": ").append(instruction.getLength())
+                    .append(", \"text\": ").append(quote(instruction.toString()))
+                    .append(", \"mnemonic\": ").append(quote(instruction.getMnemonicString()))
+                    .append("}");
+                instructions.add(item.toString());
+            }
             if (instructionCount >= MAX_ITEMS) break;
         }
+        json.append("  \"instructions_sample\": [\n")
+            .append(String.join(",\n", instructions)).append("\n  ],\n");
         json.append("  \"instruction_count_sample\": ").append(instructionCount).append(",\n");
+
+        // Optional explicit target addresses allow evidence-guided disassembly
+        // instead of relying on Ghidra's inferred entry point.
+        json.append("  \"targeted_disassembly\": [\n");
+        List<String> targeted = new ArrayList<>();
+        for (int argIndex = 1; argIndex < args.length; argIndex++) {
+            String requested = args[argIndex];
+            StringBuilder item = new StringBuilder();
+            item.append("    {\"requested\": ").append(quote(requested));
+            Address address = null;
+            try {
+                address = currentProgram.getAddressFactory().getAddress(requested);
+            } catch (Exception ignored) {
+                // Reported below as an unparseable target.
+            }
+            if (address == null || currentProgram.getMemory().getBlock(address) == null) {
+                item.append(", \"in_memory\": false, \"disassembled\": false, \"instructions\": []}");
+                targeted.add(item.toString());
+                continue;
+            }
+            boolean disassembled = false;
+            try {
+                disassembled = disassemble(address);
+            } catch (Exception ignored) {
+                // Reported below; the target may already be defined as data.
+            }
+            List<String> targetInstructions = new ArrayList<>();
+            Instruction instruction = currentProgram.getListing().getInstructionAt(address);
+            for (int count = 0; count < 8 && instruction != null; count++) {
+                StringBuilder targetItem = new StringBuilder();
+                targetItem.append("      {\"address\": ").append(quote(instruction.getAddress().toString()))
+                    .append(", \"length\": ").append(instruction.getLength())
+                    .append(", \"text\": ").append(quote(instruction.toString()))
+                    .append(", \"mnemonic\": ").append(quote(instruction.getMnemonicString()))
+                    .append("}");
+                targetInstructions.add(targetItem.toString());
+                instruction = instruction.getNext();
+            }
+            item.append(", \"in_memory\": true")
+                .append(", \"disassembled\": ").append(disassembled)
+                .append(", \"instructions\": [\n")
+                .append(String.join(",\n", targetInstructions))
+                .append("\n    ]}");
+            targeted.add(item.toString());
+        }
+        json.append(String.join(",\n", targeted)).append("\n  ],\n");
+
         json.append("  \"limitations\": [")
             .append(quote("Automated disassembly is unverified."))
             .append(", ")

@@ -1,12 +1,12 @@
 # Project Status
 
-**As of:** 2026-12-01  
+**As of:** 2026-12-02  
 **Workspace:** `C:\Users\NFogmann\Documents\YEFL`  
 **Protected corpus:** `C:\Users\NFogmann\Documents\DUMPS` (read-only)
 
 ## Overall phase
 
-YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, and guarded reverse-engineering integration. Core CLI infrastructure is working and tested. Architecture identification remains `UNKNOWN` overall.
+YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, and guarded reverse-engineering integration. Core CLI infrastructure is working and tested. The M32R-family instruction set is now `IDENTIFIED` for `VX1100.MPC` from correlated local evidence. The exact MCU part, full memory map, and startup semantics remain unverified, so native emulation is still blocked.
 
 ## Completed
 
@@ -15,13 +15,17 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - No .NET SDK, `gcc`, or `cl` is installed. .NET runtimes 8/9/10 are present.
 - Ghidra 12.1.4 downloaded to `tools/downloads/` and extracted to `tools/ghidra/ghidra_12.1.4_PUBLIC/`; both are Git-ignored.
 - Headless Ghidra verified on a synthetic fixture with `YEFL_ExportInventory.java`; this proves the pipeline only, not ECU architecture.
-- Core Python modules: paths, utilities, BIN/Intel HEX/S-record parsing, binary primitives, SQLite persistence, corpus management, analysis heuristics, environment audit, reporting, Ghidra integration, CLI.
+- Core Python modules: paths, utilities, BIN/Intel HEX/S-record parsing, binary primitives, SQLite persistence, corpus management, analysis heuristics, environment audit, reporting, Ghidra integration, M32R structural correlation, CLI.
 - CLI groups: `environment`, `corpus`, `firmware`, `architecture`, `ghidra`, `binary`, `report`, `project`.
-- 24 automated tests pass.
+- 37 automated tests pass.
 - Real corpus indexed: 5 files, 4 unique hashes, 1 exact duplicate group, 2 candidate prefix relationships.
 - All 4 unique images analysed and architecture reports generated.
+- Isolated community M32R SLEIGH module recorded and validated on documented synthetic instruction bytes (`ghidra verify-m32r`).
+- Guarded real-firmware Ghidra experiment on `FW-F1ABD4C9AC6B`; raw inventory stored as `UNKNOWN`, with architecture correlation computed separately.
+- Deterministic random 512 KiB control analysed with the same module and settings; it does not reproduce the M32R structure.
+- `architecture identify FW-F1ABD4C9AC6B` now reports `overall_confidence: IDENTIFIED`, instruction set `M32R` big-endian, `mcu: null`, memory map `CANDIDATE`.
 - Source hashes rechecked after all operations and unchanged.
-- Git repository initialized and initial commit created (`b0dfd09`).
+- Git repository initialized; initial commit `b0dfd09` created.
 
 ## Current evidence
 
@@ -31,24 +35,29 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 | `VX1100.MPC` and `VX1100_burnt` are byte-identical | VERIFIED |
 | 524,288-byte images are low-entropy with structured prefixes | VERIFIED |
 | 81,984-byte images are near-uniform high entropy with shared first 64 bytes | VERIFIED |
-| 32-bit big-endian vector-like structure at the start of 512 KiB images | POSSIBLE |
-| Mitsubishi/Renesas M32R-family ECU MCU for 6D3 | CANDIDATE |
-| Exact MCU part number, memory map, reset vector | UNKNOWN |
+| `VX1100.MPC` contains M32R-family big-endian instruction encodings | IDENTIFIED |
+| Random 512 KiB control does not reproduce the M32R structure | VERIFIED |
+| Reset target `0x0 -> BRA 0x200` and coherent startup sequence | CANDIDATE |
+| Observed high addresses `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, `0x808000` | CANDIDATE |
+| Exact MCU part number | UNKNOWN |
+| Full memory map and peripheral assignment | CANDIDATE / UNKNOWN |
+| Native emulation readiness | Blocked |
 
 ## Active / not yet implemented
 
-- Verified architecture selection and processor module.
-- Ghidra analysis of real firmware under an explicit, acknowledged hypothesis (not yet run).
-- Memory map and calibration table identification.
-- Model-based simulation design.
-- Native emulation planning (blocked until architecture is verified).
+- Cross-check the third-party M32R decoding with a second independent decoder or manual review.
+- Extend the correlation to `Sport.MPC` and compare startup/vector structure across images.
+- Verify whether the 81,984-byte images are containers, encrypted payloads, or another address space.
+- Memory map and calibration table identification; keep `0x3FFFA` as a calibration-number candidate only.
+- Model-based simulation design (separate from native emulation).
+- Native emulation planning (blocked until memory map, peripherals, and reset behaviour are verified).
 - Debugger and GUI.
 - Additional test coverage for any future map/simulation/debugger modules.
 
 ## Blocked
 
 - Exact MCU cannot be identified from public material or firmware bytes alone.
-- Ghidra 12.1.4 has no core M32R module; community SLEIGH support must be validated separately.
+- The module's generic M32R memory map is not a verified 6D3 map.
 - No physical ECU/PCB evidence is available.
 - The two 81,984-byte high-entropy images remain opaque beyond header/container-level observations.
 
@@ -59,6 +68,8 @@ python -m unittest discover -s tests -v
 python -m yefl --json project status
 python -m yefl --json ghidra status
 python -m yefl --json ghidra verify-synthetic
+python -m yefl --json ghidra verify-m32r
+python -m yefl --json architecture identify FW-F1ABD4C9AC6B
 ```
 
 See `FIRMWARE_CORPUS_REPORT.md`, `ENVIRONMENT_REPORT.md`, `NEXT_TASK.md`, and `KNOWN_ISSUES.md` for details.

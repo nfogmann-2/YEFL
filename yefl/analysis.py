@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
+from . import m32r
 from .binary import (
     byte_histogram,
     compare_bytes,
@@ -149,6 +151,20 @@ def identify_architecture(firmware_id: str, db: Database) -> dict[str, Any]:
     best_ratio = best.get("plausible_entries", 0) / max(best.get("entries_examined", 1), 1)
     hypotheses: list[dict[str, Any]] = []
 
+    # Correlate independent byte-level structure with the latest explicitly
+    # requested Ghidra inventory. This never silently promotes a hypothesis:
+    # the result is labelled and its evidence is included in the report.
+    correlation: dict[str, Any] | None = None
+    if best.get("width_bytes") == 4 and best.get("endian") == "big" and size >= 512:
+        try:
+            _, data = _read_record_bytes(record)
+        except FileNotFoundError:
+            data = b""
+        if len(data) >= 512:
+            correlation = m32r.correlate_with_ghidra(
+                data, db.latest_analysis(firmware_id, "ghidra_inventory")
+            )
+
     if best_ratio >= 0.25 and best.get("width_bytes") == 4:
         endian = best.get("endian")
         hypotheses.append(_hypothesis(
@@ -167,21 +183,37 @@ def identify_architecture(firmware_id: str, db: Database) -> dict[str, Any]:
             "Correlate decoded targets with instruction boundaries using a verified processor module in Ghidra.",
         ))
         if size == 524288 and endian == "big":
-            hypotheses.append(_hypothesis(
-                "Mitsubishi/Renesas M32R-family ECU MCU (family-level hypothesis; exact part unknown)",
-                [
-                    "public aftermarket tool catalogues list 6D3-8591A variants under Mitsubishi/Melco 512 KB Yamaha definitions",
-                    "local image size is exactly 524288 bytes, matching those published 512 KB definitions",
-                    "the image begins with 32-bit big-endian vector-like words, consistent with a 32-bit controller family",
-                ],
-                "CANDIDATE",
-                [
-                    "another Mitsubishi/Renesas 32-bit family such as SuperH or V850",
-                    "a non-Mitsubishi MCU in an ECU assembled by Mitsubishi/Melco",
-                    "a calibration/container format that merely resembles a vector table",
-                ],
-                "Locate a verified M32R SLEIGH module and test whether decoded vectors lead to plausible instruction boundaries.",
-            ))
+            if correlation is not None and correlation["confidence"] in {"CANDIDATE", "IDENTIFIED"}:
+                hypotheses.append(_hypothesis(
+                    "M32R-family big-endian executable code (instruction set identified; exact MCU unknown)",
+                    list(correlation["evidence"]) + [
+                        "public aftermarket tool catalogues list 6D3-8591A variants under Mitsubishi/Melco 512 KB Yamaha definitions",
+                        "local image size is exactly 524288 bytes, matching those published 512 KB definitions",
+                    ],
+                    correlation["confidence"],
+                    [
+                        "another Mitsubishi/Renesas 32-bit family such as SuperH or V850",
+                        "a data table that coincidentally matches BRA encodings and function-like byte patterns",
+                        "an M32R-compatible device from a different vendor or family generation",
+                    ],
+                    "Identify the exact MCU variant and validate peripheral addresses against a datasheet before emulation.",
+                ))
+            else:
+                hypotheses.append(_hypothesis(
+                    "Mitsubishi/Renesas M32R-family ECU MCU (family-level hypothesis; exact part unknown)",
+                    [
+                        "public aftermarket tool catalogues list 6D3-8591A variants under Mitsubishi/Melco 512 KB Yamaha definitions",
+                        "local image size is exactly 524288 bytes, matching those published 512 KB definitions",
+                        "the image begins with 32-bit big-endian vector-like words, consistent with a 32-bit controller family",
+                    ],
+                    "CANDIDATE",
+                    [
+                        "another Mitsubishi/Renesas 32-bit family such as SuperH or V850",
+                        "a non-Mitsubishi MCU in an ECU assembled by Mitsubishi/Melco",
+                        "a calibration/container format that merely resembles a vector table",
+                    ],
+                    "Run an explicitly labelled M32R Ghidra experiment and correlate vector targets with instruction boundaries.",
+                ))
 
     if basic.get("entropy_shannon", 0.0) > 7.9:
         hypotheses.append(_hypothesis(
@@ -215,12 +247,60 @@ def identify_architecture(firmware_id: str, db: Database) -> dict[str, Any]:
             "Gather hardware markings or a verified processor reference before emulation.",
         ))
 
+    overall = "UNKNOWN"
+    if correlation is not None and correlation["confidence"] in {"CANDIDATE", "IDENTIFIED"}:
+        overall = correlation["confidence"]
+
+    instruction_set = None
+    memory_map = None
+    if overall in {"CANDIDATE", "IDENTIFIED"}:
+        instruction_set = {
+            "name": "M32R",
+            "endian": "big",
+            "confidence": overall,
+            "statement": "Family-level instruction set only; exact MCU part is not identified.",
+        }
+        observed = sorted({
+            int(value, 16)
+            for text in (correlation or {}).get("reset_instructions", [])
+            for value in re.findall(r"0x[0-9A-Fa-f]{6,8}", text)
+        })
+        observed = [value for value in observed if value >= 0x00800000]
+        if observed:
+            memory_map = {
+                "flash_image": {
+                    "start": "0x00000000",
+                    "size": size,
+                    "confidence": "POSSIBLE",
+                    "evidence": "raw image loaded at base 0x0 for experiment",
+                },
+                "observed_high_addresses": [
+                    {"address": f"0x{value:08X}", "confidence": "POSSIBLE",
+                     "evidence": "literal operand in reset/init instructions"}
+                    for value in observed
+                ],
+                "confidence": "CANDIDATE",
+                "statement": (
+                    "Addresses observed in reset code only; the full SFR/RAM/flash map and "
+                    "exact device variant remain unverified."
+                ),
+            }
+
+    statement = (
+        "Processor family is identified from correlated local evidence, but native emulation "
+        "still requires a verified memory map, peripheral model and reset behaviour."
+        if overall in {"CANDIDATE", "IDENTIFIED"}
+        else "No processor architecture is confirmed. Native emulation must not be attempted on this evidence alone."
+    )
     return {
         "firmware_id": firmware_id,
-        "overall_confidence": "UNKNOWN",
+        "overall_confidence": overall,
         "mcu": None,
-        "instruction_set": None,
-        "memory_map": None,
+        "instruction_set": instruction_set,
+        "memory_map": memory_map,
+        "m32r_evidence": None if correlation is None else {
+            key: value for key, value in correlation.items() if key != "vector"
+        },
         "hypotheses": hypotheses,
-        "statement": "No processor architecture is confirmed. Native emulation must not be attempted on this evidence alone.",
+        "statement": statement,
     }

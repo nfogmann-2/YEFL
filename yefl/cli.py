@@ -104,14 +104,23 @@ def build_parser() -> argparse.ArgumentParser:
     ghidra_status.set_defaults(func=cmd_ghidra_status)
     ghidra_analyze = ghidra_sub.add_parser("analyze", help="run headless analysis with an explicit processor")
     ghidra_analyze.add_argument("firmware")
-    ghidra_analyze.add_argument("--processor", required=True, help="Ghidra language ID, e.g. M32R:BE:32:default")
+    ghidra_analyze.add_argument("--processor", required=True, help="Ghidra language ID, e.g. m32r:2:default")
     ghidra_analyze.add_argument("--base", default="0x0", help="loader base address")
+    ghidra_analyze.add_argument("--target", action="append", default=[], dest="targets",
+                                help="explicit address to disassemble (repeatable)")
+    ghidra_analyze.add_argument("--use-vector-targets", action="store_true",
+                                help="also disassemble plausible vector-table targets from stored analysis")
     ghidra_analyze.add_argument("--acknowledge-unverified", action="store_true",
                                 help="explicitly allow an unverified processor hypothesis")
     ghidra_analyze.set_defaults(func=cmd_ghidra_analyze)
     ghidra_verify = ghidra_sub.add_parser("verify-synthetic",
                                           help="verify the headless pipeline on a documented synthetic fixture")
     ghidra_verify.set_defaults(func=cmd_ghidra_verify_synthetic)
+    ghidra_verify_m32r = ghidra_sub.add_parser(
+        "verify-m32r",
+        help="decode documented M32R bytes with the isolated community processor module",
+    )
+    ghidra_verify_m32r.set_defaults(func=cmd_ghidra_verify_m32r)
 
     binary_parser = subparsers.add_parser("binary", help="generic binary utilities")
     binary_sub = binary_parser.add_subparsers(dest="binary_command", required=True)
@@ -413,6 +422,8 @@ def cmd_ghidra_analyze(args: argparse.Namespace, db: Database) -> dict[str, Any]
         processor=args.processor,
         base_address=args.base,
         acknowledge_unverified=args.acknowledge_unverified,
+        targets=args.targets,
+        use_vector_targets=args.use_vector_targets,
     )
 
 
@@ -420,6 +431,14 @@ def cmd_ghidra_verify_synthetic(args: argparse.Namespace, db: Database) -> dict[
     result = ghidra_module.verify_synthetic()
     db.log_event("INFO", "ghidra", "verified headless pipeline on synthetic fixture",
                  {"pipeline_ok": result["pipeline_ok"], "output_json": result["output_json"]})
+    return result
+
+
+def cmd_ghidra_verify_m32r(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    result = ghidra_module.verify_m32r_synthetic()
+    db.log_event("INFO", "ghidra", "verified isolated M32R module on synthetic fixture",
+                 {"all_expected_matched": result["all_expected_matched"],
+                  "output_json": result["output_json"]})
     return result
 
 

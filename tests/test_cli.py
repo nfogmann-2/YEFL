@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from yefl.cli import build_parser
 from yefl.paths import PROJECT_ROOT
 
 
@@ -57,6 +58,17 @@ class CliTests(unittest.TestCase):
         result = self.run_cli("architecture", "identify", row["id"])
         self.assertEqual(result["overall_confidence"], "UNKNOWN")
         self.assertIsNone(result["mcu"])
+
+    def test_ghidra_analyze_parser_accepts_targets(self) -> None:
+        args = build_parser().parse_args([
+            "ghidra", "analyze", "FW-TEST",
+            "--processor", "m32r:2:default",
+            "--target", "0x200",
+            "--target", "0x240",
+            "--use-vector-targets",
+        ])
+        self.assertEqual(args.targets, ["0x200", "0x240"])
+        self.assertTrue(args.use_vector_targets)
 
 
 if __name__ == "__main__":

@@ -15,3 +15,9 @@
 | 2026-12-01 | Verify Ghidra pipeline on synthetic fixtures only | Proves tooling works without making an architecture claim. |
 | 2026-12-01 | Ignore generated databases and reports in Git | Generated artifacts are reproducible and can contain analysis noise. |
 | 2026-12-01 | Install Git via winget | Needed for version control; installed successfully at `C:\Program Files\Git\cmd\git.exe`. |
+| 2026-12-02 | Isolate the community M32R SLEIGH module under `tools/experiments/` and junction it only for experiments | Keeps third-party tooling out of version control and avoids implying it is verified 6D3 support. |
+| 2026-12-02 | Require synthetic documented-byte verification before real-firmware decoding | Separates tooling validation from architecture evidence. |
+| 2026-12-02 | Label the M32R instruction set `IDENTIFIED` for `VX1100.MPC` only when vector structure, reset coherence, and function prologues agree | Requires multiple independent local signals; avoids promoting a lone heuristic. |
+| 2026-12-02 | Keep raw Ghidra inventories `UNKNOWN` even after correlation | The processor choice is user-supplied; architecture confidence is a separate, evidence-scored result. |
+| 2026-12-02 | Keep exact MCU and memory map unverified despite the M32R finding | Instruction encodings do not identify a device, its peripherals, or its full address map. |
+| 2026-12-02 | Treat the random 512 KiB control as specificity evidence, not cross-architecture proof | A negative control on random bytes does not establish how another architecture would decode the image. |

@@ -1,6 +1,6 @@
 # Research Index
 
-Public research only. No firmware bytes, firmware strings, or full dumps were uploaded to any external service. Access date for all sources: 2026-12-01.
+Public research only. No firmware bytes, firmware strings, or full dumps were uploaded to any external service. Public source access date: 2026-12-01; local experiment records: 2026-12-02.
 
 ## Evidence summary
 
@@ -14,7 +14,12 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | Some `6D3-8591A-10/-12/-B0` definitions are marketed as Mitsubishi 512 KB Yamaha | CANDIDATE | Aftermarket XDF seller listings |
 | `0x3FFFA` is a calibration-number address for Mitsubishi 512 KB Yamaha definitions | POSSIBLE | Aftermarket identification page; not a boot vector |
 | Core Ghidra 12.1.4 includes V850, SuperH, SuperH4, M16C but no M32R | VERIFIED | Bundled Ghidra processor directory check |
-| Community M32R SLEIGH support exists | POSSIBLE | Public GitHub repository; not validated here |
+| Community M32R SLEIGH support exists | POSSIBLE | Public GitHub repository; isolated and locally validated on synthetic bytes |
+| `VX1100.MPC` contains M32R-family big-endian instruction encodings | IDENTIFIED | Local correlation: 94/128 documented `BRA` words, reset `BRA 0x200`, coherent reset sequence, 14 `PUSH R14` targets, 6 `PUSH`/`RET` bodies |
+| Random 512 KiB control does not reproduce the M32R structure | VERIFIED | Same Ghidra module, loader base, and timeout: 16 tiny fragments, 26 instructions, vector classification `UNKNOWN` |
+| Exact MCU part number and complete memory map | UNKNOWN | No PCB/label/datasheet evidence; only literal operands observed |
+| `0x200` reset target / startup sequence | CANDIDATE | Coherent M32R disassembly; not hardware-traced or manufacturer-confirmed |
+| Observed high addresses `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, `0x808000` | CANDIDATE | Literal operands in reset/init code; SFR/RAM assignment is generic M32R context, not a verified 6D3 map |
 
 ## Source register
 
@@ -31,9 +36,12 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | MMS-Flasher documentation | https://ms-group.pl/wp-content/uploads/2023/07/MMS-Flasher.pdf | Mitsubishi M32R CPU context | Medium; family context only |
 | OldSkullTuning Mitsubishi 512 KB Yamaha Jet Ski | https://oldskulltuning.shop/collections/mitsubishi-512kb-yamaha-jet-ski | `-10`, `-12`, `-B0` XDF listings | Medium; aftermarket seller |
 | OldSkullTuning calibration identification | https://oldskulltuning.shop/pages/calibration-numbers-identification | `0x3FFFA` calibration-number claim | Medium/possible; not a vector |
-| Renesas M32R Family Software Manual | https://www.renesas.com/en/document/mas/m32r-family-software-manual | M32R register architecture | High for M32R, not for 6D3 identity |
+| Renesas M32R Family Software Manual | https://www.renesas.com/en/document/mas/m32r-family-software-manual | M32R register architecture and instruction encodings | High for M32R, not for 6D3 identity |
+| Mitsubishi M32R Family User's Manual (1996) | https://bitsavers.trailing-edge.com/components/mitsubishi/M32/M32R_Family_Users_Manual_199601.pdf | Instruction formats, parallel/alignment `NOP` (`0xF000`) | High for M32R, not for 6D3 identity |
 | Ghidra processors | https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors | Core processor module check | High, verified locally against 12.1.4 |
-| ripnet/ghidra-m32r | https://github.com/ripnet/ghidra-m32r | Community M32R SLEIGH existence | Medium; unvalidated |
+| ripnet/ghidra-m32r | https://github.com/ripnet/ghidra-m32r | Community M32R SLEIGH module | Medium; third-party, isolated, validated on synthetic documented bytes only |
+| Local M32R correlation note | `research/M32R_REAL_FIRMWARE_CORRELATION.md` | Real-firmware experiment and random control | Local tool-derived evidence; exact MCU remains `UNKNOWN` |
+| Local SLEIGH provenance | `research/M32R_SLEIGH_PROVENANCE.md` | Module hashes, language ID, caveats | Local record of the isolated module |
 
 ## Interpretation rules
 

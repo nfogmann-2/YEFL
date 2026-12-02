@@ -21,7 +21,7 @@ These rules apply to every human or automated agent working in this repository.
 - File size, SHA-256, and byte values are observations.
 - Architecture, memory map, vector tables, and calibration locations are hypotheses until independently verified.
 - Never claim an exact MCU, reset vector, or memory map from entropy or string heuristics alone.
-- Keep the current global architecture result at `UNKNOWN`; the M32R-family note is `CANDIDATE` only.
+- Record architecture findings per file and per evidence set. The `VX1100.MPC` instruction set is `IDENTIFIED` as M32R-family big-endian; the exact MCU part, full memory map, and startup semantics remain unverified.
 
 ## Emulation and simulation
 

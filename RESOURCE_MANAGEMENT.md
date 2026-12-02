@@ -12,7 +12,7 @@
 | `VX1100_2` | 81,984 B | `64B75BCF7C1C3361B96B0B4B918B98A949707639094C60E47202BB757B5D6C50` |
 | `VX1100_burnt` | 524,288 B | `F1ABD4C9AC6BBE2904F40CC0875AA76F662CAB4CD8FD21944C85234CBE6D0929` |
 
-These hashes were rechecked after all analysis; no original was modified.
+These hashes were rechecked after all analysis on 2026-12-02; no original was modified.
 
 ## Project-owned data
 
@@ -22,6 +22,17 @@ These hashes were rechecked after all analysis; no original was modified.
 - `workspace/ghidra_projects/` — temporary Ghidra project directories; headless commands use `-deleteProject`.
 - `synthetic_firmware/` — deterministic test fixtures that are safe to commit.
 - `tools/ghidra_scripts/` — project-authored Ghidra script that is safe to commit.
+- `research/M32R_SLEIGH_PROVENANCE.md` — third-party module commit and file hashes.
+- `research/M32R_REAL_FIRMWARE_CORRELATION.md` — real-firmware experiment and random-control record.
+- `workspace/reports/ghidra_FW-F1ABD4C9AC6B_*.json` — generated real-firmware inventory, Git-ignored.
+- `workspace/reports/ghidra_control_random_512k.json` — generated control inventory, Git-ignored.
+
+## Isolated third-party tooling
+
+- M32R SLEIGH module clone: `tools/experiments/ghidra-m32r/` (Git-ignored).
+- Upstream: `https://github.com/ripnet/ghidra-m32r`, commit `c11f8901196c485604ad3f53b3530d7e40e5902b`.
+- It is junctioned into the bundled Ghidra only for experiments; it is not part of the committed project.
+- Exact file hashes and caveats are in `research/M32R_SLEIGH_PROVENANCE.md`.
 
 ## Large tool assets
 

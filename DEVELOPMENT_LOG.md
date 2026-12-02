@@ -49,3 +49,15 @@
 - Installed Git 2.56.1 via winget for version control.
 - Rechecked protected source hashes after all operations; all five hashes remain unchanged.
 - Initialized the Git repository and created commit `b0dfd09` with 43 project files.
+
+## 2026-12-02 — M32R tooling validation and real-firmware correlation
+
+- Recorded full provenance for the isolated `ripnet/ghidra-m32r` module in `research/M32R_SLEIGH_PROVENANCE.md`, including commit, language ID (`m32r:2:default`), and file hashes.
+- Created a 12-byte synthetic M32R fixture from documented instruction encodings and added `ghidra verify-m32r`, which checks `NOP`, `ADD`, `ADDI`, `LD24`, and `JMP` against the Renesas manual.
+- Added `yefl/m32r.py` with an independent 32-bit `BRA` decoder, mixed BRA/pointer table classification, and correlation against stored Ghidra inventories.
+- Added `--target`, `--use-vector-targets`, and image-range filtering to the Ghidra path; targeted disassembly now forwards explicit and vector-derived addresses.
+- Ran a guarded Ghidra experiment on `FW-F1ABD4C9AC6B` (`VX1100.MPC`, 21 vector targets): 657 functions, 20,000 exported instructions, 94/128 `BRA` words, reset `0x0 -> BRA 0x200`, coherent reset/init sequence, 14 `PUSH R14` targets, and 6 complete `PUSH`/`RET` bodies.
+- Ran a deterministic 512 KiB random control with the same module and settings: 16 tiny fragments, 26 instructions, 1 `BRA`, 0 pointer candidates, no reset target. This supports decoder specificity but is not a cross-architecture proof.
+- Updated `architecture identify` to correlate vector structure with the stored `ghidra_inventory`; the instruction set is now `IDENTIFIED` as M32R big-endian, `mcu` remains `null`, the memory map remains `CANDIDATE`, and native emulation remains blocked.
+- Documented the experiment, control, confidence table, and limitations in `research/M32R_REAL_FIRMWARE_CORRELATION.md`.
+- Added regression tests for `BRA` decoding, vector classification, correlation promotion gates, random-byte rejection, Ghidra target forwarding, vector-target extraction, CLI target parsing, and synthetic M32R verification. Result: 37 tests pass.

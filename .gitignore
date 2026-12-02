@@ -8,9 +8,10 @@ __pycache__/
 data/
 workspace/
 
-# Large downloaded tools (not project source)
+# Large downloaded tools and isolated third-party experiments (not project source)
 tools/downloads/
 tools/ghidra/
+tools/experiments/
 
 # Logs and editor files
 *.log
