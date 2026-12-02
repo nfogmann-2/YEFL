@@ -71,6 +71,27 @@ CREATE TABLE IF NOT EXISTS event_log (
     message     TEXT NOT NULL,
     details     TEXT NOT NULL DEFAULT '{}'
 );
+
+CREATE TABLE IF NOT EXISTS memory_map_hypothesis (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    firmware_id   TEXT NOT NULL,
+    sha256        TEXT NOT NULL,
+    name          TEXT NOT NULL,
+    region_type   TEXT NOT NULL,
+    start_address INTEGER NOT NULL,
+    end_address   INTEGER NOT NULL,
+    confidence    TEXT NOT NULL DEFAULT 'UNKNOWN',
+    evidence      TEXT NOT NULL DEFAULT '[]',
+    competing     TEXT NOT NULL DEFAULT '[]',
+    parent_id     INTEGER,
+    revision      INTEGER NOT NULL DEFAULT 1,
+    status        TEXT NOT NULL DEFAULT 'active',
+    notes         TEXT NOT NULL DEFAULT '',
+    created_utc   TEXT NOT NULL,
+    updated_utc   TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_map_firmware ON memory_map_hypothesis(firmware_id, status);
+CREATE INDEX IF NOT EXISTS idx_map_region ON memory_map_hypothesis(region_type);
 """
 
 

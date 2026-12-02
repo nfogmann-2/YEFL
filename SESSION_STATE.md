@@ -8,18 +8,18 @@
 
 ## Current milestone
 
-Phase 0/1: corpus control and static analysis. Core CLI works (50 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian, including the differing 6BU code bodies; the independent decoder agrees on 39,347 checked rows (98.4%) across all 54 sampled mnemonics. Exact MCU and full memory map remain unverified. Native emulation stays blocked.
+Phase 0/1: corpus control and static analysis. Core CLI works (56 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian, including the differing 6BU code bodies; the independent decoder agrees on 39,347 checked rows (98.4%) across all 54 sampled mnemonics. The `maps` hypothesis store is implemented for 6D3 and 6BU. Exact MCU and full memory map remain unverified. Native emulation stays blocked.
 
 ## Current task
 
-Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), and the 6BU/6D3 body comparison are complete. Next active task: implement the versioned memory-map hypothesis store (`maps` command group).
+Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, and the `maps` hypothesis store are complete. Next active task: examine the eight low-identity shared bodies, then investigate the 81,984-byte images.
 
 ## Task status
 
 | Item | Status |
 | --- | --- |
 | Startup recovery / state reconstruction | VERIFIED |
-| Tests | VERIFIED (50 pass, 2026-12-02) |
+| Tests | VERIFIED (56 pass, 2026-12-02) |
 | Protected corpus hashes | VERIFIED unchanged |
 | SQLite integrity | VERIFIED (`quick_check` = ok) |
 | Git worktree | CLEAN except ignored artifacts; HEAD `9f40ba8` |
@@ -28,7 +28,7 @@ Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 r
 | Sport.MPC M32R correlation | VERIFIED (own inventory) |
 | Decoder independent cross-check | VERIFIED (39,347 checked rows, 0 disagreements, 54 mnemonics) |
 | 6BU vs 6D3 body comparison | VERIFIED for the comparison; differing 6BU bodies `IDENTIFIED` as M32R |
-| 81,984-byte image interpretation | BLOCKED / UNKNOWN |
+| `maps` hypothesis store | COMPLETED / VERIFIED (6 tests; seeded 10 hypotheses each for 6D3 and 6BU) |
 
 ## Last successful operation
 

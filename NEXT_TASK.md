@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Resolve the GitHub firmware-exposure hygiene problem (requires approval for history rewrite), then continue the reverse-engineering roadmap: implement the versioned memory-map hypothesis store (`maps` command group). Native emulation stays blocked.
+Continue Phase 1 evidence work: examine the eight low-identity shared bodies, then investigate the 81,984-byte images. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
@@ -24,29 +24,22 @@ Resolve the GitHub firmware-exposure hygiene problem (requires approval for hist
 | GitHub repository audit | COMPLETED (`research/GITHUB_REPOSITORY_AUDIT.md`) |
 | Non-destructive GitHub cleanup | COMPLETED (.gitignore, README, CI, metadata) |
 | Firmware history remediation | **AWAITING APPROVAL** (destructive: history rewrite + force-push) |
-| `maps` hypothesis store | NOT_STARTED |
+| `maps` hypothesis store | COMPLETED / VERIFIED (versioned, 6 tests, seeded 20 hypotheses) |
 | 81,984-byte image interpretation | BLOCKED / UNKNOWN |
 
 ## Immediate actions
 
-1. **Obtain approval for firmware history remediation (blocking)**
-   - The public repo exposes the 5 original dumps (commit `7c2026e`); they are byte-identical to the protected corpus.
-   - Remediation requires rewriting `7c2026e` and `39352fa` to purge the 5 blobs and flattening the `YEFL/` subtree to root, then force-pushing.
-   - No destructive action has been taken. See `research/GITHUB_REPOSITORY_AUDIT.md` section 10.
+1. **Examine the eight low-identity shared bodies (next)**
+   - Eight shared function entries are below 50% byte identity; the rest are >=50% and most are identical.
+   - Check whether they are model-specific routines at the same address or a boundary artefact.
 
-2. **Implement the `maps` hypothesis store (next, non-destructive)**
-   - Store versioned memory-map hypotheses with evidence and confidence.
-   - Keep `0x3FFFA` as an ASCII identifier field with `CANDIDATE` semantics; never reinterpret it as a reset vector.
-   - Label `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, and `0x808000` as observed operands until a device document or PCB confirms their roles.
-
-3. **Examine the eight low-identity shared bodies**
-   - Eight shared function entries are below 50% byte identity; the rest are ≥50% and most are identical.
-
-4. **Investigate the 81,984-byte images**
+2. **Investigate the 81,984-byte images**
    - The pair differs in 80,927 of 81,984 bytes but shares the final 489 bytes (from `0x13E57`).
+   - Test container, compression, encryption, and shared-trailer hypotheses without treating entropy alone as proof.
 
-5. **Plan model-based simulation**
+3. **Plan model-based simulation**
    - Define a simulation interface that consumes named signals and calibration tables, not raw firmware execution.
+   - Keep it separate from native emulation and document the boundary.
 
 ## Do not do yet
 

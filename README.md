@@ -62,7 +62,7 @@ python -m yefl --json ghidra analyze FW-F1ABD4C9AC6B --processor m32r:2:default 
 | `ghidra` | `status`, `verify-synthetic`, `verify-m32r`, `analyze` | Headless integration with explicit guardrails |
 | `binary` | `entropy`, `strings`, `parse-format` | General binary utilities |
 | `report` | `generate` | Markdown, JSON and CSV reports |
-| `project` | `status` | Current database/project summary |
+| `maps` | `add`, `list`, `show`, `revise`, `reject`, `seed` | Versioned memory-map hypotheses (never verified facts) |
 
 ## Tests
 

@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from .analysis import analyze_firmware, identify_architecture
+from . import maps as maps_module
 from .binary import byte_histogram, compare_bytes, entropy, find_ascii_strings, find_utf16le_strings
 from .corpus import (
     detect_revision_candidates,
@@ -97,6 +98,49 @@ def build_parser() -> argparse.ArgumentParser:
     identify_cmd = arch_sub.add_parser("identify", help="report evidence and confidence, never a verified MCU claim")
     identify_cmd.add_argument("firmware")
     identify_cmd.set_defaults(func=cmd_architecture_identify)
+
+    maps_parser = subparsers.add_parser("maps", help="versioned memory-map hypotheses (never verified facts)")
+    maps_sub = maps_parser.add_subparsers(dest="maps_command", required=True)
+    maps_add = maps_sub.add_parser("add", help="add a memory-map hypothesis")
+    maps_add.add_argument("firmware")
+    maps_add.add_argument("--name", required=True)
+    maps_add.add_argument("--type", required=True, dest="region_type",
+                          help="rom|code|vector|ram|peripheral|calibration|data|unknown")
+    maps_add.add_argument("--start", required=True, type=lambda v: int(v, 0), help="start address (decimal or 0x)")
+    maps_add.add_argument("--end", required=True, type=lambda v: int(v, 0), help="end address exclusive (decimal or 0x)")
+    maps_add.add_argument("--confidence", default="UNKNOWN")
+    maps_add.add_argument("--evidence", action="append", default=[], help="evidence string (repeatable)")
+    maps_add.add_argument("--competing", action="append", default=[], help="competing hypothesis (repeatable)")
+    maps_add.add_argument("--notes", default="")
+    maps_add.set_defaults(func=cmd_maps_add)
+    maps_list = maps_sub.add_parser("list", help="list memory-map hypotheses")
+    maps_list.add_argument("--firmware")
+    maps_list.add_argument("--type", dest="region_type")
+    maps_list.add_argument("--status")
+    maps_list.add_argument("--confidence")
+    maps_list.set_defaults(func=cmd_maps_list)
+    maps_show = maps_sub.add_parser("show", help="show one hypothesis with revision chain")
+    maps_show.add_argument("id", type=int)
+    maps_show.set_defaults(func=cmd_maps_show)
+    maps_revise = maps_sub.add_parser("revise", help="create a new revision of a hypothesis")
+    maps_revise.add_argument("id", type=int)
+    maps_revise.add_argument("--name")
+    maps_revise.add_argument("--type", dest="region_type")
+    maps_revise.add_argument("--start", type=lambda v: int(v, 0))
+    maps_revise.add_argument("--end", type=lambda v: int(v, 0))
+    maps_revise.add_argument("--confidence")
+    maps_revise.add_argument("--evidence", action="append", default=None)
+    maps_revise.add_argument("--competing", action="append", default=None)
+    maps_revise.add_argument("--notes")
+    maps_revise.add_argument("--status")
+    maps_revise.set_defaults(func=cmd_maps_revise)
+    maps_reject = maps_sub.add_parser("reject", help="mark a hypothesis as rejected")
+    maps_reject.add_argument("id", type=int)
+    maps_reject.add_argument("--reason", default="")
+    maps_reject.set_defaults(func=cmd_maps_reject)
+    maps_seed = maps_sub.add_parser("seed", help="seed observed-address hypotheses for a firmware")
+    maps_seed.add_argument("firmware")
+    maps_seed.set_defaults(func=cmd_maps_seed)
 
     ghidra_parser = subparsers.add_parser("ghidra", help="Ghidra integration (explicit processor required)")
     ghidra_sub = ghidra_parser.add_subparsers(dest="ghidra_command", required=True)
@@ -406,6 +450,56 @@ def cmd_firmware_restore(args: argparse.Namespace, db: Database) -> dict[str, An
 
 def cmd_architecture_identify(args: argparse.Namespace, db: Database) -> dict[str, Any]:
     return identify_architecture(args.firmware, db)
+
+
+def cmd_maps_add(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    hid = maps_module.add_hypothesis(
+        db, args.firmware, args.name, args.region_type, args.start, args.end,
+        confidence=args.confidence, evidence=args.evidence, competing=args.competing, notes=args.notes,
+    )
+    return maps_module.get_hypothesis(db, hid)
+
+
+def cmd_maps_list(args: argparse.Namespace, db: Database) -> list[dict[str, Any]]:
+    return maps_module.list_hypotheses(
+        db, firmware=args.firmware, region_type=args.region_type,
+        status=args.status, confidence=args.confidence,
+    )
+
+
+def cmd_maps_show(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    hyp = maps_module.get_hypothesis(db, args.id)
+    if hyp is None:
+        raise KeyError(f"unknown hypothesis id: {args.id}")
+    chain = []
+    cur = hyp
+    seen = set()
+    while cur is not None and cur["id"] not in seen:
+        seen.add(cur["id"])
+        chain.append(cur)
+        if cur["parent_id"] is None:
+            break
+        cur = maps_module.get_hypothesis(db, cur["parent_id"])
+    return {"hypothesis": hyp, "revision_chain": chain}
+
+
+def cmd_maps_revise(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    new_id = maps_module.revise_hypothesis(
+        db, args.id, name=args.name, region_type=args.region_type,
+        start=args.start, end=args.end, confidence=args.confidence,
+        evidence=args.evidence, competing=args.competing, notes=args.notes, status=args.status,
+    )
+    return maps_module.get_hypothesis(db, new_id)
+
+
+def cmd_maps_reject(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    maps_module.reject_hypothesis(db, args.id, args.reason)
+    return maps_module.get_hypothesis(db, args.id)
+
+
+def cmd_maps_seed(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    created = maps_module.seed_observed(db, args.firmware)
+    return {"firmware": args.firmware, "created": created, "count": len(created)}
 
 
 def cmd_ghidra_status(args: argparse.Namespace, db: Database) -> dict[str, Any]:

@@ -119,3 +119,12 @@
 - Added pinning tests; the suite is now 50 tests, OK.
 - Updated `research/M32R_DECODER_CROSSCHECK.md` with the final table, counts, and 1.6% residual coverage.
 
+## 2026-12-02 — Memory-map hypothesis store (`maps` command group)
+
+- Added `yefl/maps.py` with a SQLite-backed versioned hypothesis store: `add`, `list`, `show`, `revise`, `reject`, `seed`.
+- Added the `memory_map_hypothesis` table to the schema (auto-created on existing databases).
+- Added the `maps` CLI command group with all six subcommands.
+- Seeded 10 observed-address hypotheses for each of 6D3 (`VX1100.MPC`) and 6BU (`Sport.MPC`), including the shared boot prefix (`VERIFIED`), the `0x3FFFA` identifier field (`IDENTIFIED`), and the high-address operands (`CANDIDATE`).
+- Added `tests/test_maps.py` (6 tests). The suite is now 56 tests, OK.
+- Updated `README.md` command table and persistent state documents.
+
