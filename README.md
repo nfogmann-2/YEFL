@@ -4,7 +4,7 @@ YEFL is a Windows-compatible, CLI-first laboratory for evidence-based analysis o
 
 ## Status
 
-YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, and guarded reverse-engineering integration. The core CLI is working and tested.
+YEFL has progressed through Phase 20. It now includes corpus control, static analysis, an independent M32R decoder, a native M32R execution lab (experimental), auxiliary dump analysis, Workbench GUI, and firmware reverse-engineering research. The core CLI is working and tested.
 
 | Capability | Confidence | Notes |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 | 6BU/6D3 body comparison | `IDENTIFIED` | 187 shared entries, 100% `BL` landing, cosine 0.9998 |
 | Exact MCU part number | `UNKNOWN` | No public teardown or board marking found |
 | Full memory map / peripherals | `CANDIDATE` | Observed operands only; not hardware-traced |
-| Native emulation | **Blocked** | Prerequisites (exact MCU, memory map, reset behaviour) unverified |
+| Native emulation | **Experimental** | Pure-Python M32R interpreter; strict MMIO stop policy; 205 tests passing |
 
 Confidence labels used throughout: `UNKNOWN`, `POSSIBLE`, `CANDIDATE`, `IDENTIFIED`, `VERIFIED`.
 
@@ -25,7 +25,7 @@ Confidence labels used throughout: `UNKNOWN`, `POSSIBLE`, `CANDIDATE`, `IDENTIFI
 2. Imports catalogue a reference path; they do not copy firmware into the project.
 3. Modified firmware is written only under `workspace/modified/` and is recorded with its parent SHA-256 and patch history.
 4. Public research uses public material only; firmware bytes are never uploaded.
-5. Native emulation is intentionally not implemented.
+5. Native emulation is experimental (Phase 4+). See `research/NATIVE_EXECUTION_STATUS.md`.
 
 ## Quick start
 
@@ -64,6 +64,9 @@ python -m yefl --json ghidra analyze FW-F1ABD4C9AC6B --processor m32r:2:default 
 | `report` | `generate` | Markdown, JSON and CSV reports |
 | `maps` | `add`, `list`, `show`, `revise`, `reject`, `seed` | Versioned memory-map hypotheses (never verified facts) |
 | `simulate` | `describe`, `list`, `run`, `fault`, `validate` | Model-based simulation interface (no firmware execution) |
+| `native` | `info`, `run`, `validate` | Experimental native M32R execution (read-only firmware) |
+| `functions` | `classify` | Firmware function classification |
+| `auxiliary` | `info`, `compare`, `verify`, `statistics`, `regions`, `correlate`, `crypto-scan` | Auxiliary dump analysis |
 
 ## Workbench (desktop GUI)
 
@@ -87,7 +90,7 @@ See `research/YEFL_WORKBENCH_ARCHITECTURE.md` for architecture details.
 python -m unittest discover -s tests -v
 ```
 
-The suite (50 tests) covers binary primitives, format parsers, SQLite persistence, corpus scans, duplicate detection, safe patch/restore, CLI exit codes, Ghidra guards and target forwarding, independent M32R decoding (54 mnemonics), vector classification, body comparison, and architecture correlation. Generated artifacts under `data/` and `workspace/` are ignored by Git.
+The suite (205 tests) covers binary primitives, format parsers, SQLite persistence, corpus scans, duplicate detection, safe patch/restore, CLI exit codes, Ghidra guards and target forwarding, independent M32R decoding (54 mnemonics), vector classification, body comparison, architecture correlation, native execution, auxiliary memory analysis, crypto analysis, Workbench smoke tests, and Core API integration. Generated artifacts under `data/` and `workspace/` are ignored by Git.
 
 ## Repository layout
 
