@@ -3,7 +3,7 @@
 **Date:** 2026-12-02  
 **Scope:** independent verification of the third-party `ripnet/ghidra-m32r` SLEIGH decoder against documented M32R encodings.  
 **Images:** `VX1100.MPC` (6D3) and `Sport.MPC` (6BU), both 524,288 bytes.  
-**Result:** **VERIFIED for the checked subset** — 30,726 of 30,726 checked instructions agree; no Ghidra decoding error was found.
+**Result:** **VERIFIED for the checked subset** — 35,022 of 35,022 checked instructions agree; no Ghidra decoding error was found.
 
 This is a decoder check, not a CPU model and not a hardware trace. The exact MCU, memory map, and peripheral assignments remain `UNKNOWN`/`CANDIDATE`.
 
@@ -71,26 +71,39 @@ Branch targets use `(PC & ~3) + (disp << 2)` with a sign-extended displacement, 
 | `STH` | 3,209 | 3,209 | 100.00% |
 | `SLLI` | 1,804 | 1,804 | 100.00% |
 | `MV` | 1,666 | 1,666 | 100.00% |
-| `BL` | 1,550 | 1,550 | 100.00% |
+| `BL` | 1,646 | 1,646 | 100.00% |
 | `AND3` | 1,443 | 1,443 | 100.00% |
 | `STB` | 1,238 | 1,238 | 100.00% |
-| `BNC` | 1,162 | 1,162 | 100.00% |
+| `BNC` | 1,170 | 1,170 | 100.00% |
 | `LDUB` | 1,140 | 1,140 | 100.00% |
 | `ADDX` | 1,125 | 1,125 | 100.00% |
+| `ADDI` | 1,055 | 1,055 | 100.00% |
 | `PUSH` | 868 | 868 | 100.00% |
 | `POP` | 868 | 868 | 100.00% |
+| `BC` | 744 | 744 | 100.00% |
 | `LD24` | 726 | 726 | 100.00% |
 | `SRLI` | 639 | 639 | 100.00% |
+| `CMP` | 580 | 580 | 100.00% |
+| `BRA` | 506 | 506 | 100.00% |
+| `BEQZ` | 379 | 379 | 100.00% |
+| `BNEZ` | 300 | 300 | 100.00% |
+| `BNE` | 281 | 281 | 100.00% |
+| `BEQ` | 228 | 228 | 100.00% |
 | `SRAI` | 183 | 183 | 100.00% |
 | `LD` | 168 | 168 | 100.00% |
 | `MVFC` | 128 | 128 | 100.00% |
 | `ST` | 114 | 114 | 100.00% |
 | `MVTC` | 102 | 102 | 100.00% |
-| `BRA` | 75 | 75 | 100.00% |
+| `SETH` | 64 | 64 | 100.00% |
+| `BLEZ` | 44 | 44 | 100.00% |
+| `CMPI` | 37 | 37 | 100.00% |
+| `BGEZ` | 30 | 30 | 100.00% |
+| `BLTZ` | 11 | 11 | 100.00% |
+| `BGTZ` | 8 | 8 | 100.00% |
 
-- Total checked: **30,726** of 40,000 sampled rows (15,383 from `VX1100.MPC`, 15,343 from `Sport.MPC`).
+- Total checked: **35,022** of 40,000 sampled rows (17,526 from `VX1100.MPC`, 17,496 from `Sport.MPC`).
 - Disagreements: **0**.
-- The remaining rows use instructions outside this documented subset (for example `ADDI`, `CMP`, `BEQ`, `BNE`, `SETH`); they are not claimed as cross-checked here.
+- The remaining rows use instructions outside this documented subset (for example `OR`, `AND`, `ADD`, `SUB`, `JMP`, `JL`, `MVFC`-adjacent forms, and the remaining condition codes); they are not claimed as cross-checked here.
 
 ## 5. Discrepancies found and resolved
 
@@ -105,9 +118,9 @@ No case required changing a Ghidra result.
 
 | Claim | Confidence |
 | --- | --- |
-| The SLEIGH module decodes the checked instruction subset consistently with the Renesas/binutils encodings | `VERIFIED` (30,726/30,726) |
+| The SLEIGH module decodes the checked instruction subset consistently with the Renesas/binutils encodings | `VERIFIED` (35,022/35,022) |
 | The checked subset covers the most frequent instructions in both images | `VERIFIED` (counts above) |
-| The full instruction stream is decoded correctly | `CANDIDATE` — the unchecked 23% of sampled rows and all instruction-boundary decisions remain outside this check |
+| The full instruction stream is decoded correctly | `CANDIDATE` — the unchecked 12.4% of sampled rows and all instruction-boundary decisions remain outside this check |
 | Exact MCU, memory map, peripheral set | `UNKNOWN` / `CANDIDATE` — unchanged |
 
 ## 7. Reproduction
@@ -122,6 +135,6 @@ The tool writes `workspace/reports/m32r_decoder_crosscheck.json` and exits non-z
 
 ## 8. Follow-up
 
-- Extend the independent decoder to `ADDI`, `CMP`, `CMPI`, `BEQ`, `BNE`, `SETH`, and the remaining branch forms to raise coverage above 23%.
+- Extend the independent decoder to the remaining unchecked instructions (`OR`, `AND`, `ADD`, `SUB`, `JMP`, `JL`, and the remaining condition codes) to raise coverage above 87.6%.
 - Keep instruction-boundary detection as a separate, explicitly labelled heuristic; this check deliberately did not test it.
 - Do not treat decoder agreement as evidence for a specific MCU part number.

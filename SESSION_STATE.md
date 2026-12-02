@@ -8,7 +8,7 @@
 
 ## Current milestone
 
-Phase 0/1: corpus control and static analysis. Core CLI works (48 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian, including the differing 6BU code bodies; exact MCU and full memory map remain unverified. Native emulation stays blocked.
+Phase 0/1: corpus control and static analysis. Core CLI works (49 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian, including the differing 6BU code bodies; the independent decoder agrees on 35,022 checked rows. Exact MCU and full memory map remain unverified. Native emulation stays blocked.
 
 ## Current task
 
@@ -19,20 +19,20 @@ Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check, and the 
 | Item | Status |
 | --- | --- |
 | Startup recovery / state reconstruction | VERIFIED |
-| Tests | VERIFIED (48 pass, 2026-12-02) |
+| Tests | VERIFIED (49 pass, 2026-12-02) |
 | Protected corpus hashes | VERIFIED unchanged |
 | SQLite integrity | VERIFIED (`quick_check` = ok) |
 | Git worktree | CLEAN except ignored artifacts; HEAD `507fee4` |
 | Undocumented prior analysis | RECOVERED (see session record) |
 | Ghidra 12.2 download | FAILED / quarantined (corrupt 107 MB partial) |
 | Sport.MPC M32R correlation | VERIFIED (own inventory) |
-| Decoder independent cross-check | VERIFIED (subset: 30,726 rows, 0 disagreements) |
+| Decoder independent cross-check | VERIFIED (35,022 checked rows, 0 disagreements, 35 mnemonics) |
 | 6BU vs 6D3 body comparison | VERIFIED for the comparison; differing 6BU bodies `IDENTIFIED` as M32R |
 | 81,984-byte image interpretation | BLOCKED / UNKNOWN |
 
 ## Last successful operation
 
-Verified all five source SHA-256 values, ran the full test suite (48 pass), checked SQLite integrity, confirmed Ghidra 12.1.4 + isolated M32R module are provisioned, completed the guarded M32R correlation for `Sport.MPC`, the independent decoder cross-check (30,726 instructions, 0 disagreements), and the 6BU/6D3 body comparison (187 shared entries, 100% `BL` landing, cosine 0.9998).
+Verified all five source SHA-256 values, ran the full test suite (49 pass), checked SQLite integrity, confirmed Ghidra 12.1.4 + isolated M32R module are provisioned, completed the guarded M32R correlation for `Sport.MPC`, the independent decoder cross-check (35,022 instructions, 0 disagreements), and the 6BU/6D3 body comparison (187 shared entries, 100% `BL` landing, cosine 0.9998).
 
 ## Last failed operation
 
@@ -40,7 +40,7 @@ A previous, undocumented session attempted to download Ghidra 12.2 (`ghidra_12.2
 
 ## Last verified build/test result
 
-`python -m unittest discover -s tests` → 48 tests, OK. No build step (pure Python).
+`python -m unittest discover -s tests` → 49 tests, OK. No build step (pure Python).
 
 ## Repository state
 
@@ -68,19 +68,19 @@ Public parts sources confirm `6D3-8591A-*` and `6BU-8591A-*` are Yamaha VX1100 E
 
 - No exact MCU part number, full memory map, or hardware-traced reset behaviour.
 - 81,984-byte images remain opaque; shared 489-byte tail is unexplained.
-- Decoder cross-check covers 76.8% of sampled rows; instruction-boundary detection is still a heuristic.
+- Decoder cross-check covers 87.6% of sampled rows; instruction-boundary detection is still a heuristic.
 - Eight shared function bodies are below 50% byte identity; not yet explained.
 
 ## Pending experiments
 
-1. Extend the independent decoder to `ADDI`, `CMP`, `CMPI`, `BEQ`, `BNE`, `SETH`, and remaining branch forms.
+1. Extend the independent decoder to the remaining unchecked instructions (`OR`, `AND`, `ADD`, `SUB`, `JMP`, `JL`, remaining condition codes).
 2. `maps` command group for versioned memory-map hypotheses.
 3. Examine the eight shared bodies below 50% identity.
 4. Container/compression/encryption tests for the 81,984-byte pair (without claiming a result).
 
 ## Next action
 
-Broaden `tools/m32r_decoder_crosscheck.py` to `ADDI`, `CMP`, `CMPI`, `BEQ`, `BNE`, and `SETH` so the differing bodies can be checked without relying on Ghidra's instruction lengths. Record coverage and any disagreement; do not promote the instruction-boundary claim.
+Extend `tools/m32r_decoder_crosscheck.py` to the remaining unchecked instructions (`OR`, `AND`, `ADD`, `SUB`, `JMP`, `JL`, remaining condition codes) to raise coverage above 87.6%. Record coverage and any disagreement; do not promote the instruction-boundary claim.
 
 ## Recovery instructions
 

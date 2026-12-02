@@ -10,7 +10,7 @@
 6. **High-entropy images are opaque.** The 81,984-byte `VX1100`/`VX1100_2` files resist string and vector heuristics; a container, encryption, or compression layer remains possible.
 7. **Vector heuristics are assumption-bound.** Plausible BRA targets are accepted only when they fall inside the image; this depends on the chosen load base of `0x00000000`.
 8. **Pointer candidates are assumption-bound.** They depend on the image size and alignment used by the classifier.
-9. **The third-party SLEIGH module is cross-checked for a documented subset, not the whole ISA.** Synthetic verification covers `NOP`, `ADD`, `ADDI`, `LD24`, and `JMP`. A separate decoder built from Renesas/binutils encodings agrees on 30,726 instructions across 22 mnemonics in both images (0 disagreements), including the parallel/alignment `NOP` form. The remaining 23% of sampled rows and all instruction-boundary decisions are not covered. See `research/M32R_DECODER_CROSSCHECK.md`.
+9. **The third-party SLEIGH module is cross-checked for a documented subset, not the whole ISA.** Synthetic verification covers `NOP`, `ADD`, `ADDI`, `LD24`, and `JMP`. A separate decoder built from Renesas/binutils encodings agrees on 35,022 instructions across 35 mnemonics in both images (0 disagreements), including the parallel/alignment `NOP` form and the branch family. The remaining 12.4% of sampled rows and all instruction-boundary decisions are not covered. See `research/M32R_DECODER_CROSSCHECK.md`.
 10. **The random control is not a cross-architecture control.** It shows that random bytes do not reproduce the observed structure under this module; disassembling the same image as another 32-bit big-endian family remains useful future work.
 
 ## Tooling limitations
@@ -40,4 +40,4 @@
 
 ## Resolution status
 
-Items 1–10 require additional evidence: broader decoder coverage, device/PCB documentation, or hardware tracing. The decoder cross-check (item 9) is `VERIFIED` for the checked subset, the `Sport.MPC` correlation is complete, and the differing 6BU bodies are now `IDENTIFIED` as M32R (item 26). Items 11–18 are tooling or planning limitations and are tracked in `NEXT_TASK.md`. Items 19–21 are intentional design choices.
+Items 1–10 require additional evidence: broader decoder coverage, device/PCB documentation, or hardware tracing. The decoder cross-check (item 9) is `VERIFIED` for the checked subset (now 35,022 rows), the `Sport.MPC` correlation is complete, and the differing 6BU bodies are `IDENTIFIED` as M32R (item 26). Items 11–18 are tooling or planning limitations and are tracked in `NEXT_TASK.md`. Items 19–21 are intentional design choices.

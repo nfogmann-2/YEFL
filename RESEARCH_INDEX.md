@@ -25,7 +25,7 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | `Sport.MPC` (6BU) has the same M32R-compatible vector/reset structure | IDENTIFIED | Independent inventory: 663 functions, own source SHA, same 94/128 `BRA` layout and reset sequence |
 | The two 512 KiB images are byte-identical through `0x22D` | VERIFIED | First differing byte at `0x22E` |
 | Differing 6BU code bodies are M32R | IDENTIFIED | Complete `PUSH`/`RET` bodies, 816/816 `BL` targets on function entries, instruction-mix cosine 0.9998 with 6D3; see `research/M32R_BODY_COMPARISON.md` |
-| The SLEIGH decoder matches documented encodings for 30,726 checked instructions | VERIFIED | Independent decoder from Renesas/binutils encodings; 0 disagreements across 22 mnemonics in both images |
+| The SLEIGH decoder matches documented encodings for 35,022 checked instructions | VERIFIED | Independent decoder from Renesas/binutils encodings; 0 disagreements across 35 mnemonics in both images |
 | Random 512 KiB control does not reproduce the M32R structure | VERIFIED | Same Ghidra module, loader base, and timeout: 16 tiny fragments, 26 instructions, vector classification `UNKNOWN` |
 | Exact MCU part number and complete memory map | UNKNOWN | No PCB/label/datasheet evidence; only literal operands observed |
 | `0x200` reset target / startup sequence | CANDIDATE | Coherent M32R disassembly; not hardware-traced or manufacturer-confirmed |
@@ -54,7 +54,7 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | Renesas M32R Family Software Manual | https://www.renesas.com/en/document/mas/m32r-family-software-manual | M32R register architecture and instruction encodings | High for M32R, not for 6D3 identity |
 | Mitsubishi M32R Family User's Manual (1996) | https://bitsavers.trailing-edge.com/components/mitsubishi/M32/M32R_Family_Users_Manual_199601.pdf | Instruction formats, parallel/alignment `NOP` (`0xF000`) | High for M32R, not for 6D3 identity |
 | Ghidra processors | https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors | Core processor module check | High; verified locally against 12.1.4 and rechecked on 2026-12-02: no core M32R directory |
-| ripnet/ghidra-m32r | https://github.com/ripnet/ghidra-m32r | Community M32R SLEIGH module | Medium; third-party, isolated, validated on synthetic bytes and cross-checked on 30,726 real instructions |
+| ripnet/ghidra-m32r | https://github.com/ripnet/ghidra-m32r | Community M32R SLEIGH module | Medium; third-party, isolated, validated on synthetic bytes and cross-checked on 35,022 real instructions |
 | binutils/CGEN M32R instruction table | https://sourceware.org/cgen/gen-doc/m32r-insn.html | Independent bit-level encodings for the cross-check | High for the documented M32R subset; generated from GNU opcode definitions |
 | Local decoder cross-check | `research/M32R_DECODER_CROSSCHECK.md` | Method, encodings, 30,726-instruction result, resolved discrepancies | Local tool-derived evidence; subset coverage only |
 | Local M32R correlation note | `research/M32R_REAL_FIRMWARE_CORRELATION.md` | Real-firmware experiment and random control | Local tool-derived evidence; exact MCU remains `UNKNOWN` |

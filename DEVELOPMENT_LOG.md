@@ -103,3 +103,11 @@
 - Added `tests/test_body_compare.py`; the suite is now 48 tests, OK.
 - Documented method, results, and limits in `research/M32R_BODY_COMPARISON.md`; updated the Sport correlation note's caveat.
 
+## 2026-12-02 — Decoder extended to ADDI/CMP/CMPI/branch family
+
+- Extended `tools/m32r_decoder_crosscheck.py` to `ADDI`, `CMP`, `CMPI`, `BEQ`, `BNE`, `SETH`, `BEQZ`, `BNEZ`, `BC`, `BNC`, `BRA`, `BL` (8- and 24-bit forms), `BGEZ`, `BGTZ`, `BLEZ`, `BLTZ`.
+- Coverage rose from 30,726 to 35,022 checked instructions (87.6% of 40,000 sampled rows); 0 disagreements.
+- Found and fixed two latent bugs in the new branch forms: the register operand lives in `r2` (not `r1`), and `LDI` simm16 uses op1 `0x9` (not `0x8`). Both were fixed before any Ghidra result changed; no Ghidra result changed.
+- Added pinning tests in `tests/test_decoder_crosscheck.py`; the suite is now 49 tests, OK.
+- Updated `research/M32R_DECODER_CROSSCHECK.md` with the new table, counts, and 12.4% residual coverage.
+

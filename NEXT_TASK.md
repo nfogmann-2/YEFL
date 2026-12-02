@@ -19,15 +19,16 @@ Finish Phase 1 evidence work: broaden the independent decoder coverage, then sta
 | --- | --- |
 | Guarded M32R correlation, `Sport.MPC` | COMPLETED / VERIFIED (own inventory, 663 functions) |
 | Firmware identifier extraction and cross-check | COMPLETED / VERIFIED |
-| Decoder independent cross-check | COMPLETED / VERIFIED for 30,726 checked rows (0 disagreements) |
+| Decoder independent cross-check | COMPLETED / VERIFIED (35,022 checked rows, 0 disagreements, 35 mnemonics) |
 | 6BU vs 6D3 code-body comparison | COMPLETED; differing 6BU bodies `IDENTIFIED` as M32R |
 | `maps` hypothesis store | NOT_STARTED |
 | 81,984-byte image interpretation | BLOCKED / UNKNOWN |
 
 ## Immediate actions
 
-1. **Broaden the decoder cross-check (next)**
-   - Add `ADDI`, `CMP`, `CMPI`, `BEQ`, `BNE`, `SETH`, and the remaining branch forms to `tools/m32r_decoder_crosscheck.py`.
+1. **Broaden the decoder cross-check (remaining)**
+   - The decoder now covers 35,022 rows (87.6% of sampled rows) across 35 mnemonics.
+   - Remaining unchecked: `OR`, `AND`, `ADD`, `SUB`, `JMP`, `JL`, and the remaining condition codes.
    - Keep instruction-boundary detection as a separate heuristic; do not fold it into the decoder claim.
    - Record any disagreement in `KNOWN_ISSUES.md`; do not promote confidence silently.
 

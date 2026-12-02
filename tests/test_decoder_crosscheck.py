@@ -53,6 +53,19 @@ class DocumentedEncodingTests(unittest.TestCase):
         self.check(bytes.fromhex("5228"), 0xEFE, "SRAI", [2], imm=0x8)
         self.check(bytes.fromhex("f000"), 0x206, "NOP", [])
 
+    def test_branches_and_compare(self):
+        self.check(bytes.fromhex("42fc"), 0x2E4, "ADDI", [2], imm=-4)
+        self.check(bytes.fromhex("0243"), 0x342, "CMP", [2, 3])
+        self.check(bytes.fromhex("80414000"), 0xDFC, "CMPI", [1], imm=0x4000)
+        self.check(bytes.fromhex("b0010005"), 0xEA4, "BEQ", [0, 1], target=0xEB8)
+        self.check(bytes.fromhex("b0140002"), 0x324, "BNE", [0, 4], target=0x32C)
+        self.check(bytes.fromhex("b0800004"), 0x408, "BEQZ", [0], target=0x418)
+        self.check(bytes.fromhex("b093012c"), 0x394, "BNEZ", [3], target=0x844)
+        self.check(bytes.fromhex("d4c00004"), 0x350, "SETH", [4], imm=4)
+        self.check(bytes.fromhex("7c08"), 0x3EC, "BC", [], target=0x40C)
+        self.check(bytes.fromhex("7ffe"), 0x23E, "BRA", [], target=0x234)
+        self.check(bytes.fromhex("7ed1"), 0x1AAC, "BL", [], target=0x19F0)
+
     def test_uncovered_encoding_is_not_guessed(self):
         self.assertIsNone(crosscheck.decode(b"\x00\x00", 0x1000, 2))
 
