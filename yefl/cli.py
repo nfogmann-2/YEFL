@@ -261,6 +261,11 @@ def build_parser() -> argparse.ArgumentParser:
     aux_region.add_argument("start", type=lambda x: int(x, 0))
     aux_region.add_argument("end", type=lambda x: int(x, 0))
     aux_region.set_defaults(func=cmd_aux_region)
+    aux_crypto = aux_sub.add_parser("crypto-scan", help="experimental transformation scan")
+    aux_crypto.add_argument("path")
+    aux_crypto.add_argument("start", type=lambda x: int(x, 0))
+    aux_crypto.add_argument("end", type=lambda x: int(x, 0))
+    aux_crypto.set_defaults(func=cmd_aux_crypto)
     aux_series = aux_sub.add_parser("compare-series", help="stability across multiple acquisitions")
     aux_series.add_argument("paths", nargs="+")
     aux_series.add_argument("--block-size", type=int, default=256)
@@ -830,6 +835,19 @@ def cmd_aux_region(args: argparse.Namespace, db: Database) -> dict[str, Any]:
     from .auxiliary import load, characterize_region
     a = load(args.path)
     return {"path": a["path"], "region": characterize_region(a["data"], args.start, args.end)}
+
+
+def cmd_aux_crypto(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .auxiliary import load
+    from .crypto_analysis import xor_single_byte, try_transformations
+    a = load(args.path)
+    chunk = a["data"][args.start:args.end+1]
+    return {
+        "path": a["path"],
+        "region": [args.start, args.end],
+        "xor_single_byte_top": xor_single_byte(chunk)[:5],
+        "transformations": try_transformations(chunk),
+    }
 
 
 def cmd_aux_compare_series(args: argparse.Namespace, db: Database) -> dict[str, Any]:
