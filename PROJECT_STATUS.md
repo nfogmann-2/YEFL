@@ -25,8 +25,9 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - Simulation models expanded again: APS voltage, cam position sensor, stator peak voltage, speed sensor pulse, ignition coil resistance, injector coil resistance, thermoswitch continuity, oil pressure switch, fuel sender resistance. Added `tests/test_simulation_models_extra2.py` (27 tests). Total 143 tests.
 - Fault injection framework (`yefl/faults.py`): deterministic electrical-consequence layer. Added `tests/test_faults.py` (10 tests).
 - Simulation models expanded again: steering sensor input voltage, slant detection switch, stator resistance. Added `tests/test_simulation_models_extra3.py` (9 tests). Total 151 tests.
+- Simulation models expanded again: buzzer input voltage, remote control receiver voltage, starter cranking limit. Added `tests/test_simulation_models_extra4.py` (7 tests). Total 158 tests.
 - Fault injection framework (`yefl/faults.py`): deterministic electrical-consequence layer (open circuit, short to ground/supply, out-of-range, stuck, drift) with `apply_fault`/`apply_faults`. CLI: `simulate fault`. Added `tests/test_faults.py` (10 tests).
-- 151 tests pass.
+- 158 tests pass.
 - Real corpus indexed: 5 files, 4 unique hashes, 1 exact duplicate group, 2 candidate prefix relationships.
 - All 4 unique images analysed and architecture reports generated.
 - Isolated community M32R SLEIGH module recorded and validated on documented synthetic instruction bytes (`ghidra verify-m32r`).

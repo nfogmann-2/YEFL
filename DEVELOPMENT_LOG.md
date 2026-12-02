@@ -217,3 +217,9 @@
 - Added `SteeringSensorInputVoltageModel` (2010 only, 4.75-5.25 V), `SlantDetectionSwitchModel` (2005 only, 4.18-5.10 V), `StatorResistanceModel` (0.23-0.29 ohm, both years).
 - Added `tests/test_simulation_models_extra3.py` (9 tests). The suite is now 151 tests, OK.
 - No firmware execution; native emulation remains blocked.
+
+## 2026-12-02 - Simulation models expanded (buzzer, remote receiver, starter cranking)
+
+- Added `BuzzerInputVoltageModel` (11.0-12.0 V), `RemoteControlReceiverModel` (11-13 V 2005 / 11-12 V 2010), `StarterCrankingLimitModel` (30 s limit).
+- Added `tests/test_simulation_models_extra4.py` (7 tests). The suite is now 158 tests, OK.
+- No firmware execution; native emulation remains blocked.

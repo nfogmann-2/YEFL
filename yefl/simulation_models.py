@@ -634,3 +634,81 @@ class StatorResistanceModel(SimulationModel):
 MODEL_REGISTRY["steering_sensor_input_voltage"] = SteeringSensorInputVoltageModel()
 MODEL_REGISTRY["slant_detection_switch"] = SlantDetectionSwitchModel()
 MODEL_REGISTRY["stator_resistance"] = StatorResistanceModel()
+
+
+# ---------------------------------------------------------------------------
+# Buzzer input voltage — both years (11.0-12.0 V).
+# ---------------------------------------------------------------------------
+BUZZER_INPUT_V = (11.0, 12.0)
+
+
+class BuzzerInputVoltageModel(SimulationModel):
+    model_id = "buzzer_input_voltage"
+    description = "Check a buzzer input voltage against the documented range (11.0-12.0 V)."
+    required_signals = ("buzzer_input_v",)
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        v = inp.get_signal("buzzer_input_v").value
+        lo, hi = BUZZER_INPUT_V
+        ok = lo <= v <= hi
+        warnings = [] if ok else [f"Buzzer input voltage {v} V outside documented range {lo}-{hi} V"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"buzzer_input_in_spec": Signal(name="buzzer_input_in_spec", value=1.0 if ok else 0.0, unit="bool", source="ACTUATOR_SPECIFICATIONS.md sec. (AC-010)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# ---------------------------------------------------------------------------
+# Remote control receiver output voltage.
+# ---------------------------------------------------------------------------
+REMOTE_RECEIVER_OUTPUT_V_2005 = (11.0, 13.0)
+REMOTE_RECEIVER_OUTPUT_V_2010 = (11.0, 12.0)
+
+
+class RemoteControlReceiverModel(SimulationModel):
+    model_id = "remote_control_receiver_voltage"
+    description = "Check a remote control receiver output voltage against documented range per year."
+    required_signals = ("receiver_output_v", "year")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        v = inp.get_signal("receiver_output_v").value
+        year = str(int(inp.get_signal("year").value))
+        lo, hi = (REMOTE_RECEIVER_OUTPUT_V_2005 if year == "2005" else REMOTE_RECEIVER_OUTPUT_V_2010)
+        ok = lo <= v <= hi
+        warnings = [] if ok else [f"Remote receiver output {v} V outside documented range {lo}-{hi} V for {year}"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"remote_receiver_in_spec": Signal(name="remote_receiver_in_spec", value=1.0 if ok else 0.0, unit="bool", source="ACTUATOR_SPECIFICATIONS.md sec. (AC-011)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# ---------------------------------------------------------------------------
+# Starter motor cranking limit (duration).
+# ---------------------------------------------------------------------------
+STARTER_CRANKING_LIMIT_S = 30.0
+
+
+class StarterCrankingLimitModel(SimulationModel):
+    model_id = "starter_cranking_limit"
+    description = "Check a starter cranking duration against the documented 30 s limit."
+    required_signals = ("cranking_duration_s",)
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        d = inp.get_signal("cranking_duration_s").value
+        ok = d <= STARTER_CRANKING_LIMIT_S
+        warnings = [] if ok else [f"Cranking duration {d} s exceeds documented limit {STARTER_CRANKING_LIMIT_S} s"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"starter_cranking_in_spec": Signal(name="starter_cranking_in_spec", value=1.0 if ok else 0.0, unit="bool", source="ACTUATOR_SPECIFICATIONS.md sec.4 (AC-005)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+MODEL_REGISTRY["buzzer_input_voltage"] = BuzzerInputVoltageModel()
+MODEL_REGISTRY["remote_control_receiver_voltage"] = RemoteControlReceiverModel()
+MODEL_REGISTRY["starter_cranking_limit"] = StarterCrankingLimitModel()
