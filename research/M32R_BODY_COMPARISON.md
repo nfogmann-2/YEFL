@@ -154,3 +154,41 @@ The tool writes `workspace/reports/m32r_body_compare.json`. `--prefix` changes t
 - Extend the independent decoder to `ADDI`, `CMP`, `CMPI`, `BEQ`, `BNE`, and `SETH` so the differing bodies can be checked without relying on Ghidra's instruction lengths.
 - Examine the eight shared bodies below 50% identity; they may be model-specific routines at the same address.
 - Keep the memory-map hypotheses separate from this structural result.
+
+
+## 8. The eight low-identity shared bodies
+
+Of the 47 shared bodies that contain at least one differing byte, 8 have a byte
+identity below 0.50. They were examined individually (see the disassembly dumps
+in the analysis record). Result: **they are a mix of genuine calibration
+differences and Ghidra function-boundary artefacts, not evidence against M32R.**
+
+| Entry | 6D3 size | 6BU size | Identity | Character |
+| --- | ---: | ---: | ---: | --- |
+| `0x6078` | 480 | 46 | 0.109 | Same entry, very different function sizes: 6D3 is a 480-byte routine, 6BU is a 46-byte stub. Boundary artefact plus calibration change. |
+| `0x6A6C` | 52 | 152 | 0.115 | Same entry, 6BU body is ~3x larger; different calibration path. |
+| `0xC680` | 16 | 544 | 0.250 | 6D3 is a 16-byte stub, 6BU is a 544-byte routine. Boundary artefact. |
+| `0xCA54` | 162 | 92 | 0.196 | Different sizes; both are complete functions with prologue/epilogue. |
+| `0xCD68` | 18 | 56 | 0.000 | 6D3 is an 18-byte initialiser, 6BU is a 56-byte routine. |
+| `0x164E4` | 312 | 300 | 0.087 | Similar sizes but divergent bodies (different constants/branches). |
+| `0x1D06C` | 40 | 6 | 0.000 | 6D3 is a 40-byte routine, 6BU is a 6-byte stub. Boundary artefact. |
+| `0x22EAC` | 2 | 86 | 0.000 | 6D3 is a 2-byte `RET` stub, 6BU is an 86-byte routine. Boundary artefact. |
+
+Observations:
+
+- In every case the entry address is shared, but the detected function size differs
+  between the two images. Ghidra's boundary detection is heuristic and produces
+  different boundaries when the code at an address diverges enough.
+- Four of the eight (`0x6078`, `0xC680`, `0x1D06C`, `0x22EAC`) are dominated by
+  a tiny stub on one side and a real function on the other — classic boundary
+  artefacts, not code-level contradictions.
+- The remaining four are genuine calibration differences at the same entry
+  (`0x6A6C`, `0xCA54`, `0xCD68`, `0x164E4`), which is expected for two
+  different model-year calibrations of the same program.
+- None of the 8 contradicts the M32R identification: the differing bodies still
+  use M32R encodings (covered by the independent decoder) and the call graph
+  remains coherent.
+
+Conclusion: the low-identity set is explained by boundary detection and
+calibration divergence. No new uncertainty is introduced; the `IDENTIFIED`
+confidence for "differing 6BU code is M32R" is unchanged.

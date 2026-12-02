@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Continue Phase 1 evidence work: examine the eight low-identity shared bodies, then investigate the 81,984-byte images. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
+Continue Phase 1 evidence work: investigate the 81,984-byte image pair (container/compression/encryption/shared-trailer hypotheses). Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
@@ -29,15 +29,12 @@ Continue Phase 1 evidence work: examine the eight low-identity shared bodies, th
 
 ## Immediate actions
 
-1. **Examine the eight low-identity shared bodies (next)**
-   - Eight shared function entries are below 50% byte identity; the rest are >=50% and most are identical.
-   - Check whether they are model-specific routines at the same address or a boundary artefact.
-
-2. **Investigate the 81,984-byte images**
+1. **Investigate the 81,984-byte images (next)**
    - The pair differs in 80,927 of 81,984 bytes but shares the final 489 bytes (from `0x13E57`).
    - Test container, compression, encryption, and shared-trailer hypotheses without treating entropy alone as proof.
+   - Keep them separate from the 512 KiB memory-map work.
 
-3. **Plan model-based simulation**
+2. **Plan model-based simulation**
    - Define a simulation interface that consumes named signals and calibration tables, not raw firmware execution.
    - Keep it separate from native emulation and document the boundary.
 

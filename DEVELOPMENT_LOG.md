@@ -119,6 +119,7 @@
 - Added pinning tests; the suite is now 50 tests, OK.
 - Updated `research/M32R_DECODER_CROSSCHECK.md` with the final table, counts, and 1.6% residual coverage.
 - Integrated the verified Yamaha VX1100 service-manual research (1,052 pages, 2005 + 2010) under `reference/manuals/processed/`: ECU pinouts, sensor/actuator specs, DTCs, wiring diagrams, model differences, `technical_facts.json` (67 facts, 18 DTCs, source SHA-256). All documented ambiguities preserved as `UNKNOWN`.
+- Examined the eight low-identity shared function bodies (see `research/M32R_BODY_COMPARISON.md` §8): mix of Ghidra boundary artefacts (tiny stub vs real function at the same entry) and genuine calibration differences. No contradiction with the M32R `IDENTIFIED` result.
 
 ## 2026-12-02 — Memory-map hypothesis store (`maps` command group)
 
