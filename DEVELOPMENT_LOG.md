@@ -168,3 +168,9 @@
 - Created `research/FIRMWARE_PERIPHERAL_ACCESS.md` documenting the reset/init high-address operands (0x800004, 0x807F54, 0x807FF4, 0x807FF8, 0x808000) and the ~104 functions that reference 0x80xxxx addresses.
 - No pin-to-firmware-address correlations claimed; all remain `CANDIDATE`/`UNKNOWN`.
 - Updated `research/ECU_SIGNAL_CORRELATION.md` and `research/HARDWARE_INTERFACE_MAP.json`.
+
+## 2026-12-02 - Firmware function candidate inspection
+
+- Created `research/FIRMWARE_FUNCTION_CANDIDATES.md` inspecting the top high-address-access functions (0x24BC, 0x036C, 0xD9A0, 0xA594, 0xB8D0, 0xC2F0).
+- 0x24BC: configuration/flag initialisation; 0x036C: calibration table lookup; 0xD9A0: large control routine; others: table iteration.
+- No function mapped to a documented sensor/actuator/pin. All correlations remain `UNKNOWN`.

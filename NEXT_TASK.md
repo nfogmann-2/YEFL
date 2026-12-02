@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Continue Phase 1 evidence work: identify candidate firmware functions that consume sensor-like values and attempt correlation with documented pins (without fabricating addresses). Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
+Continue Phase 1 evidence work: implement additional model-based simulation models (ECT, MAP/IAT, fuel-pump) and expand the hardware interface map as evidence allows. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
@@ -27,19 +27,19 @@ Continue Phase 1 evidence work: identify candidate firmware functions that consu
 | `maps` hypothesis store | COMPLETED / VERIFIED (versioned, 6 tests, seeded 20 hypotheses) |
 | Model-based simulation models | COMPLETED / VERIFIED (3 models, 12 tests) |
 | Hardware interface map | COMPLETED / VERIFIED (52 pins, 12 signals, 10 unresolved; no firmware correlations) |
+| Firmware function candidates | COMPLETED / VERIFIED (6 functions inspected; no pin mapping) |
 | Model-based simulation interface | COMPLETED / VERIFIED (design + `yefl/simulation.py` + 8 tests) |
 | 81,984-byte image interpretation | BLOCKED / UNKNOWN |
 
 ## Immediate actions
 
-1. **Identify candidate sensor-consuming functions in firmware (next)**
-   - Search the M32R disassembly for functions reading high-address operands or ADC-like values.
-   - Map to documented pins only when independently verified by color/function match.
-   - Do not invent ECU memory addresses or peripheral mappings.
+1. **Implement additional simulation models (next)**
+   - ECT, MAP/IAT, fuel-pump duty models using documented limits from `technical_facts.json`.
+   - Use `HARDWARE_INTERFACE_MAP.json` for signal definitions.
 
-2. **Implement additional simulation models**
-   - ECT, MAP/IAT, fuel-pump duty models using documented limits.
-   - Use `technical_facts.json` and `HARDWARE_INTERFACE_MAP.json`.
+2. **Expand hardware interface map as evidence emerges**
+   - Add candidate firmware functions only when independently verified.
+   - Do not invent ECU memory addresses or peripheral mappings.
 
 ## Do not do yet
 

@@ -12,7 +12,7 @@ Phase 0/1: corpus control and static analysis. Core CLI works (85 tests pass). B
 
 ## Current task
 
-Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, the 81,984-byte image analysis, and the hardware interface map are complete. Next active task: identify candidate firmware functions consuming sensor-like values (without fabricating addresses).
+Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, the 81,984-byte image analysis, and the hardware interface map are complete. Next active task: implement additional simulation models (ECT, MAP/IAT, fuel-pump) and expand the hardware interface map as evidence allows.
 
 ## Task status
 
@@ -77,8 +77,8 @@ Public parts sources confirm `6D3-8591A-*` and `6BU-8591A-*` are Yamaha VX1100 E
 
 ## Pending experiments
 
-1. Correlate documented sensors/actuators to firmware behavior.
-2. Implement additional simulation models as evidence allows.
+1. Implement additional simulation models (ECT, MAP/IAT, fuel-pump).
+2. Expand hardware interface map as new evidence emerges.
 3. Investigate the 81,984-byte images further (optional).
 
 ## Next action
