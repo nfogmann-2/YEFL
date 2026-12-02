@@ -223,3 +223,8 @@
 - Added `BuzzerInputVoltageModel` (11.0-12.0 V), `RemoteControlReceiverModel` (11-13 V 2005 / 11-12 V 2010), `StarterCrankingLimitModel` (30 s limit).
 - Added `tests/test_simulation_models_extra4.py` (7 tests). The suite is now 158 tests, OK.
 - No firmware execution; native emulation remains blocked.
+
+## 2026-12-02 - Candidate function cross-variant comparison
+
+- Created `research/CANDIDATE_FUNCTION_CROSS_VARIANT.md`: 0x036C and 0x24BC have identical instruction counts and constant sets in both variants; 0xD9A0 not sampled in 6BU (sampling gap). No sensor correlation established.
+- Updated `research/FIRMWARE_FUNCTION_CANDIDATES.md` section 9 with body inspection of 0x036C, 0xD9A0, 0x24BC.
