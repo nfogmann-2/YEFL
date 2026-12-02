@@ -14,7 +14,7 @@ The GitHub repository is **public** and contains the five original firmware dump
 
 The remote project tree is also nested under `YEFL/` (a git-subtree artifact) rather than at the repository root, and the remote is two commits behind the local `master` branch. There are no issues, pull requests, tags, or releases.
 
-The local working copy is on `master` at `58e7e88` with a clean worktree. No remote was configured locally until this audit; `origin` now points to the GitHub repository and `origin/main` (`39352fa`) has been fetched.
+The local working copy was on `master` at `58e7e88` with a clean worktree during this audit; it was subsequently renamed to `main` to align with the remote default branch. No remote was configured locally until this audit; `origin` now points to the GitHub repository and `origin/main` (`39352fa`) was fetched.
 
 ---
 
@@ -196,7 +196,7 @@ Flatten the remote `YEFL/` subtree to the repository root so the remote matches 
 
 ### Phase 4 — Synchronization
 
-- Reconcile local `master` and remote `main` (rename local branch to `main` or align naming).
+- Reconcile local and remote branches (completed: local `master` renamed to `main`, tracking `origin/main`).
 - Fast-forward / merge the local-only commits.
 - Push the cleaned history (force-push only with approval).
 
