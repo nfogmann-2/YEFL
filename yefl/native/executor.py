@@ -219,23 +219,34 @@ def _mem_op(state, bus, ins, m):
     rs = regs[1] if len(regs) > 1 else regs[0]
     base = state.get_reg(rs)
     disp = ins.disp if ins.disp is not None else 0
-    addr = (base + disp) & 0xFFFFFFFF
+    width = 1 if m in ("STB", "LDB", "LDUB") else (2 if m in ("STH", "LDH", "LDUH") else 4)
     if m.startswith("ST"):
         val = state.get_reg(rd)
-        width = 1 if m == "STB" else (2 if m == "STH" else 4)
+        if ins.update == "preinc":
+            addr = (base + width) & 0xFFFFFFFF
+            state.set_reg(rs, addr)
+        elif ins.update == "predec":
+            addr = (base - width) & 0xFFFFFFFF
+            state.set_reg(rs, addr)
+        else:
+            addr = (base + disp) & 0xFFFFFFFF
         bus.write(state.pc, addr, width, val)
     else:
-        width = 1 if m in ("LDB", "LDUB") else (2 if m in ("LDH", "LDUH") else 4)
+        if ins.update == "postinc":
+            addr = base & 0xFFFFFFFF
+        else:
+            addr = (base + disp) & 0xFFFFFFFF
         v = bus.read(state.pc, addr, width)
         if m in ("LDB", "LDH"):
-            # sign extend
             if m == "LDB":
                 if v & 0x80: v -= 0x100
             else:
                 if v & 0x8000: v -= 0x10000
-        if m in ("LDUB", "LDUH"):
+        if m in ("LDUB", "LDUH", "LD"):
             v = v & ((1 << (width * 8)) - 1)
         state.set_reg(rd, v)
+        if ins.update == "postinc":
+            state.set_reg(rs, (base + width) & 0xFFFFFFFF)
 
 
 def _cond_branch(state, ins, m):

@@ -21,6 +21,7 @@ class Decoded:
     target: int | None = None
     cr: int | None = None  # control register index for MVTC/MVFC
     disp: int | None = None
+    update: str | None = None  # preinc/predec/postinc for compound load/store
 
 
 def _sign8(v): return v - 0x100 if v & 0x80 else v
@@ -158,11 +159,17 @@ def _decode16(h, addr):
         if op2 == 0xE and r2 == 0xF:
             return Decoded(addr, 2, h, "POP", [r1])
         table = {0x2: "STH", 0x0: "STB", 0xB: "LDUH", 0x9: "LDUB",
-                 0x4: "ST", 0xC: "LD"}
-        # these are 16-bit load/store with no displacement (register indirect)
+                 0x4: "ST", 0xC: "LD", 0x6: "ST", 0x7: "ST", 0xE: "LD"}
         if op2 in table:
-            # r2 is base register index? In 16-bit ST Rd,@Rs: Rd=r1, Rs=r2
-            return Decoded(addr, 2, h, table[op2], [r1, r2])
+            mn = table[op2]
+            upd = None
+            if op2 == 0x6:
+                upd = "preinc"
+            elif op2 == 0x7:
+                upd = "predec"
+            elif op2 == 0xE:
+                upd = "postinc"
+            return Decoded(addr, 2, h, mn, [r1, r2], update=upd)
     # STB/STH/LD/LDUB/LDUH with displacement? 16-bit forms are reg-indirect only.
     return None
 

@@ -44,10 +44,23 @@ class NativeSession:
         self.instructions_executed = 0
         self.stop_reason: str | None = None
         self.error: str | None = None
+        self.breakpoints: set[int] = set()
+        self._id = None
+
+    def add_breakpoint(self, addr: int) -> None:
+        self.breakpoints.add(addr & 0xFFFFFFFF)
+
+    def remove_breakpoint(self, addr: int) -> None:
+        self.breakpoints.discard(addr & 0xFFFFFFFF)
 
     def step(self) -> dict:
         if self.state.halted:
             return {"halted": True, "reason": self.state.stop_reason}
+        if self.state.pc in self.breakpoints:
+            self.state.halted = True
+            self.state.stop_reason = f"breakpoint at 0x{self.state.pc:08X}"
+            self.stop_reason = self.state.stop_reason
+            return {"halted": True, "reason": self.stop_reason}
         pc = self.state.pc
         # read instruction bytes (4 max)
         try:
@@ -110,6 +123,41 @@ class NativeSession:
             if r.get("halted"):
                 break
         return self.report()
+
+    def run_for(self, n: int) -> dict:
+        target = self.instructions_executed + n
+        while (not self.state.halted and self.instructions_executed < self.max_instructions
+               and self.instructions_executed < target):
+            r = self.step()
+            if r.get("halted"):
+                break
+        return self.report()
+
+    def run_until(self, addr: int) -> dict:
+        while not self.state.halted and self.instructions_executed < self.max_instructions:
+            if self.state.pc == (addr & 0xFFFFFFFF):
+                break
+            r = self.step()
+            if r.get("halted"):
+                break
+        return self.report()
+
+    def reset(self) -> None:
+        self.state = CPUState()
+        self.state.pc = self.reset_pc & 0xFFFFFFFF
+        self.state.psw = 0
+        self.state.set_cr(2, self.reset_sp)
+        self.state.set_cr(3, self.reset_sp)
+        self.state.set_reg(15, self.reset_sp)
+        self.bus = MemoryBus(regions=default_memory_map(self.image.variant),
+                             unknown_policy=self.unknown_policy)
+        self.bus.attach_rom(self.image.data, 0)
+        self.trace = Trace(max_events=self.trace.max_events)
+        self.instructions_executed = 0
+        self.stop_reason = None
+        self.error = None
+        self.state.halted = False
+        self.state.stop_reason = None
 
     def report(self) -> dict:
         return {

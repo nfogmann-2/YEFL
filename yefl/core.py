@@ -21,6 +21,8 @@ class Project:
         self.db = Database(self.db_path)
         self._callgraph: dict[str, Any] | None = None
         self._callgraph_path: Path | None = None
+        self._native_sessions: dict[str, Any] = {}
+        self._native_counter = 0
 
     def close(self) -> None:
         self.db.close()
@@ -147,6 +149,79 @@ class Project:
         from . import simulation_models as sm
         return [{"model_id": m.model_id, "description": m.description,
                  "required_signals": list(m.required_signals)} for m in sm.MODEL_REGISTRY.values()]
+
+    # ---- native execution (experimental) ----
+    def native_info(self) -> dict[str, Any]:
+        from . import native
+        return {
+            "component": "Native Execution Lab",
+            "status": "experimental",
+            "cpu": "M32R (IDENTIFIED family; exact MCU UNKNOWN)",
+            "modules": list(native.__all__),
+        }
+
+    def native_create_session(self, firmware_path: str | Path, *,
+                              limit: int = 1000, policy: str = "stop",
+                              reset_pc: int = 0, reset_sp: int = 0x100) -> str:
+        from .native.loader import load_firmware
+        from .native.session import NativeSession
+        img = load_firmware(firmware_path)
+        sess = NativeSession(img, unknown_policy=policy,
+                            reset_pc=reset_pc, reset_sp=reset_sp,
+                            max_instructions=limit)
+        self._native_counter += 1
+        sid = f"NSESS-{self._native_counter}"
+        self._native_sessions[sid] = sess
+        return sid
+
+    def native_get_session(self, session_id: str):
+        if session_id not in self._native_sessions:
+            raise KeyError(session_id)
+        return self._native_sessions[session_id]
+
+    def native_step(self, session_id: str) -> dict[str, Any]:
+        return self.native_get_session(session_id).step()
+
+    def native_run_for(self, session_id: str, n: int) -> dict[str, Any]:
+        return self.native_get_session(session_id).run_for(n)
+
+    def native_run_until(self, session_id: str, addr: int) -> dict[str, Any]:
+        return self.native_get_session(session_id).run_until(addr)
+
+    def native_reset(self, session_id: str) -> None:
+        self.native_get_session(session_id).reset()
+
+    def native_state(self, session_id: str) -> dict[str, Any]:
+        return self.native_get_session(session_id).state.snapshot()
+
+    def native_report(self, session_id: str) -> dict[str, Any]:
+        return self.native_get_session(session_id).report()
+
+    def native_trace(self, session_id: str, offset: int = 0, limit: int = 200) -> list[dict]:
+        evs = self.native_get_session(session_id).trace.to_list()
+        return evs[offset:offset + limit]
+
+    def native_memory_accesses(self, session_id: str, offset: int = 0, limit: int = 200) -> list[dict]:
+        sess = self.native_get_session(session_id)
+        accs = [a.__dict__ for a in sess.bus.accesses]
+        return accs[offset:offset + limit]
+
+    def native_add_breakpoint(self, session_id: str, addr: int) -> None:
+        self.native_get_session(session_id).add_breakpoint(addr)
+
+    def native_remove_breakpoint(self, session_id: str, addr: int) -> None:
+        self.native_get_session(session_id).remove_breakpoint(addr)
+
+    def native_run_startup(self, firmware_path: str | Path, *,
+                           limit: int = 200, policy: str = "stop",
+                           reset_pc: int = 0, reset_sp: int = 0x100) -> dict[str, Any]:
+        from .native.loader import load_firmware
+        from .native.session import NativeSession
+        img = load_firmware(firmware_path)
+        sess = NativeSession(img, unknown_policy=policy,
+                            reset_pc=reset_pc, reset_sp=reset_sp,
+                            max_instructions=limit)
+        return sess.run()
 
 
 def _norm_addr(address: str | int) -> str:
