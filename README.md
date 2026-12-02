@@ -65,6 +65,22 @@ python -m yefl --json ghidra analyze FW-F1ABD4C9AC6B --processor m32r:2:default 
 | `maps` | `add`, `list`, `show`, `revise`, `reject`, `seed` | Versioned memory-map hypotheses (never verified facts) |
 | `simulate` | `describe`, `list`, `run`, `fault`, `validate` | Model-based simulation interface (no firmware execution) |
 
+## Workbench (desktop GUI)
+
+YEFL includes a PySide6 desktop application for navigating firmware analysis results.
+
+```powershell
+python -m yefl.workbench
+# or
+python -m yefl workbench
+# optional: specify database path
+python -m yefl workbench path\to\yefl.db
+```
+
+The current MVP provides a **Function Analysis** view: firmware variant selection, function browsing, address/name search, disassembly listing, callers/callees, memory references, and properties. It uses real repository data (no fake or hardcoded results).
+
+See `research/YEFL_WORKBENCH_ARCHITECTURE.md` for architecture details.
+
 ## Tests
 
 ```powershell
