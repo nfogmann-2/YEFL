@@ -69,6 +69,19 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | Local 6BU/6D3 body comparison | `research/M32R_BODY_COMPARISON.md` | Shared/unique entries, body identity, completeness, call-graph coherence | Local tool-derived evidence; instruction boundaries remain `CANDIDATE` |
 | Local SLEIGH provenance | `research/M32R_SLEIGH_PROVENANCE.md` | Module hashes, language ID, caveats | Local record of the isolated module |
 
+| Firmware peripheral access | `research/FIRMWARE_PERIPHERAL_ACCESS.md` | Reset/init high-address operands; ~104 functions with 0x80xxxx refs | CANDIDATE; no pin-to-address mapping |
+| Firmware function candidates | `research/FIRMWARE_FUNCTION_CANDIDATES.md` | Top high-address-access functions inspected; utility functions 0x2D4/0x2F0 | CANDIDATE access patterns; UNKNOWN identity |
+| Firmware memory map | `research/FIRMWARE_MEMORY_MAP.md` | Observed memory regions, 4 KB clusters, top addresses | CANDIDATE/UNKNOWN |
+| Firmware peripheral register candidates | `research/FIRMWARE_PERIPHERAL_REGISTER_CANDIDATES.md` | Candidate addresses, read/write behavior | CANDIDATE/UNKNOWN |
+| Firmware I/O access chains | `research/FIRMWARE_IO_ACCESS_CHAINS.md` | Reconstructed access chains I1-I4 | CANDIDATE/UNKNOWN |
+| Firmware initialization sequence | `research/FIRMWARE_INITIALIZATION_SEQUENCE.md` | Reset entry, startup sequence 0x200-0x230 | VERIFIED reset / CANDIDATE init |
+| Firmware hardware correlation | `research/FIRMWARE_HARDWARE_CORRELATION.md` | Candidate firmware addresses vs documented pins; no correlations | UNKNOWN |
+| Firmware peripheral variant comparison | `research/FIRMWARE_PERIPHERAL_VARIANT_COMPARISON.md` | 6D3 vs 6BU memory regions, access patterns, init | CANDIDATE/UNKNOWN |
+| Firmware data flow | `research/FIRMWARE_DATA_FLOW.md` | Memory access index, top addresses, limitations | CANDIDATE access patterns |
+| Firmware signal chains | `research/FIRMWARE_SIGNAL_CHAINS.md` | Candidate chains S1-S4 with evidence and unknowns | CANDIDATE/UNKNOWN |
+| Firmware subsystem analysis | `research/FIRMWARE_SUBSYSTEM_ANALYSIS.md` | Sensor/control/actuator/diagnostic/init sections | CANDIDATE/UNKNOWN |
+| Firmware variant comparison | `research/FIRMWARE_VARIANT_COMPARISON.md` | 6D3 vs 6BU call graph and data flow comparison | CANDIDATE/UNKNOWN |
+
 ## Interpretation rules
 
 - A source that describes a *family* cannot identify an exact chip inside a 6D3 ECU.
