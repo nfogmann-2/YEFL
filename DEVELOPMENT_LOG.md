@@ -196,3 +196,12 @@
 - Added CLI `simulate fault` and `tests/test_faults.py` (10 tests). The suite is now 113 tests, OK.
 - Fault injection preserves the separation between physical fault, electrical consequence, sensor output, and DTC interpretation.
 - No stochastic behavior; no firmware execution.
+
+## 2026-12-02 - Utility function identification (interrupt context save/restore)
+
+- Identified `0x0002D4` (28 bytes, fan-in 83) as an interrupt-disable + context-save routine operating on a software stack at `0x80BFF8`.
+- Identified `0x0002F0` (24 bytes, fan-in 83) as the paired context-restore routine.
+- `0x0019F0` (18 bytes, fan-in 10) is a bit-field helper (candidate utility).
+- `0x003F000` (18 bytes, fan-in 51) is an unknown utility (not in sampled region).
+- Added `0x80BFF8` software-stack hypothesis to the `maps` store for both 6D3 and 6BU.
+- Updated `research/FIRMWARE_FUNCTION_CANDIDATES.md` §6.

@@ -60,3 +60,62 @@ The firmware contains routines that access a region of memory (`0x804xxx`–`0x8
 1. Compare the 6BU versions of these functions for calibration differences.
 2. Look for ADC-read or timer-capture idioms in the disassembly.
 3. Do not invent addresses or peripheral assignments.
+
+
+## 6. Utility functions identified (high fan-in)
+
+### `0x0002D4` (28 bytes, fan-in 83) — interrupt context save
+
+Disassembly (independently decoded):
+
+```
+0x02D4  MVFC  R0,PSW
+0x02D6  LDI   R1,#-0x41
+0x02D8  MVFC  R2,PSW
+0x02DA  AND   R2,R1
+0x02DC  MVTC  R2,PSW          ; mask interrupts
+0x02DE  NOP
+0x02E0  LD    R2,@fp(0x80BFF8)
+0x02E4  ADDI  R2,#-0x4
+0x02E6  NOP
+0x02E8  ST    R2,@fp(0x80BFF8)
+0x02EC  ST    R0,@R2          ; save PSW to software stack
+0x02EE  RET
+```
+
+This is an interrupt-disable + context-save routine operating on a software stack at
+`0x80BFF8`. Called by 83 functions. Confidence: `FIRMWARE_CORRELATED` (direct
+instruction evidence).
+
+### `0x0002F0` (24 bytes, fan-in 83) — interrupt context restore
+
+```
+0x02F0  LD    R0,@fp(0x80BFF8)
+0x02F4  LD    R1,@R0
+0x02F6  NOP
+0x02F8  LD    R0,@fp(0x80BFF8)
+0x02FC  ADDI  R0,#0x4
+0x02FE  NOP
+0x0300  ST    R0,@fp(0x80BFF8)
+0x0304  MVTC  R1,PSW          ; restore PSW
+0x0306  RET
+```
+
+Paired restore routine. `0x80BFF8` is a candidate software stack/context-save
+area (`CANDIDATE`, not verified as RAM).
+
+### `0x0019F0` (18 bytes, fan-in 10) — bit-field helper
+
+Shifts, `NOT`, `OR` — assembles a bit field from two inputs. Candidate utility;
+semantics `CANDIDATE`.
+
+### `0x003F000` (18 bytes, fan-in 51) — unknown utility
+
+Too small to disassemble from the sampled region (not targeted). Called by 51
+functions. Semantics `UNKNOWN`.
+
+## 7. Evidence update
+
+- `0x80BFF8` is a candidate software stack/context-save area (newly identified).
+- `0x0002D4`/`0x0002F0` are interrupt context save/restore (`FIRMWARE_CORRELATED`).
+- No sensor/actuator/pin correlation was established.

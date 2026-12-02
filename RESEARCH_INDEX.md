@@ -27,7 +27,7 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | Differing 6BU code bodies are M32R | IDENTIFIED | Complete `PUSH`/`RET` bodies, 816/816 `BL` targets on function entries, instruction-mix cosine 0.9998 with 6D3; see `research/M32R_BODY_COMPARISON.md` |
 | The SLEIGH decoder matches documented encodings for 39,347 checked instructions | VERIFIED | Independent decoder from Renesas/binutils encodings; 0 disagreements across all 54 sampled mnemonics in both images |
 | 81,984-byte image pair analysed | VERIFIED (measurements) / UNKNOWN (interpretation) | Shared 10-byte prefix, 59-byte run, 489-byte suffix; 80,927 differing bytes; no standard magic, no zlib, no periodicity; see `research/EIGHTY_ONE_KB_IMAGES.md` |
-| Hardware interface map | `research/HARDWARE_INTERFACE_MAP.json` | 52 documented pins, 12 signals, connector mapping, unresolved list | Source-backed; no firmware correlations claimed |
+| Hardware interface map | `research/HARDWARE_INTERFACE_MAP.json` | 58 documented pins, 12 signals, connector mapping, unresolved list | Source-backed; no firmware correlations claimed |
 | 2005 and 2010 Yamaha VX service manuals processed (1,052 pages) | IDENTIFIED | Secondary vision model: 100% page-marker verification, SHA-256 recorded, ECU pinouts, sensor/actuator specs, DTCs, wiring diagrams; see `reference/manuals/processed/PRIMARY_MODEL_HANDOFF.md` |
 | `0x200` reset target / startup sequence | CANDIDATE | Coherent M32R disassembly; not hardware-traced or manufacturer-confirmed |
 | Observed high addresses `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, `0x808000` | CANDIDATE | Literal operands in reset/init code; SFR/RAM assignment is generic M32R context, not a verified 6D3 map |
@@ -58,9 +58,7 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | ripnet/ghidra-m32r | https://github.com/ripnet/ghidra-m32r | Community M32R SLEIGH module | Medium; third-party, isolated, validated on synthetic bytes and cross-checked on 35,022 real instructions |
 | binutils/CGEN M32R instruction table | https://sourceware.org/cgen/gen-doc/m32r-insn.html | Independent bit-level encodings for the cross-check | High for the documented M32R subset; generated from GNU opcode definitions |
 | Local decoder cross-check | `research/M32R_DECODER_CROSSCHECK.md` | Method, encodings, 30,726-instruction result, resolved discrepancies | Local tool-derived evidence; subset coverage only |
-| Firmware function candidates | `research/FIRMWARE_FUNCTION_CANDIDATES.md` | Top high-address-access functions inspected; no pin/sensor mapping | `CANDIDATE` access patterns; `UNKNOWN` identity |
-| Firmware diagnostic candidates | `research/FIRMWARE_DIAGNOSTIC_CANDIDATES.md` | DTC inventory + candidate diagnostic patterns; no correlations | `UNKNOWN` |
-| Firmware sensor processing | `research/FIRMWARE_SENSOR_PROCESSING.md` | Candidate sensor-processing functions; no pin mapping | `UNKNOWN` |
+| Firmware call graph | `research/FIRMWARE_CALL_GRAPH.md` | Call graph from BL edges: 626/620 edges, 0 unresolved, utility functions 0x2D4/0x2F0 | `FIRMWARE_CORRELATED` for direct edges |
 | DTC database | `research/DTC_DATABASE.md` | Structured DTC inventory (common + year-specific codes) | `DOCUMENTED` |
 | Firmware diagnostic candidates | `research/FIRMWARE_DIAGNOSTIC_CANDIDATES.md` | DTC inventory + candidate diagnostic patterns; no correlations | `UNKNOWN` |
 | Firmware sensor processing | `research/FIRMWARE_SENSOR_PROCESSING.md` | Candidate sensor-processing functions; no pin mapping | `UNKNOWN` |
