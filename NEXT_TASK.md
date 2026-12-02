@@ -4,27 +4,37 @@
 
 ## Primary objective
 
-Finish Phase 1 evidence work: give `Sport.MPC` its own guarded M32R correlation, cross-check the third-party decoder, and keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
+Finish Phase 1 evidence work: independently cross-check the M32R decoding and compare the 6BU/6D3 code outside their shared boot prefix. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
 
-## Corpus identity (new, verified)
+## Corpus identity (verified)
 
 | File | Embedded identifier | Public match | Consequence |
 | --- | --- | --- | --- |
 | `VX1100.MPC` / `VX1100_burnt` | `6D38591AB0` @ `0x3FF64` | `6D3-8591A-B0` | Earlier VX1100 ECU |
-| `Sport.MPC` | `6BU8591A00` @ `0x3FF64` | `6BU-8591A-00` | Later VX1100 ECU; different part number, so do **not** inherit the 6D3 memory map or architecture result |
+| `Sport.MPC` | `6BU8591A00` @ `0x3FF64` | `6BU-8591A-00` | Later VX1100 ECU; separate part number |
+
+## Task status
+
+| Task | Status |
+| --- | --- |
+| Guarded M32R correlation, `Sport.MPC` | COMPLETED / VERIFIED (own inventory, 663 functions) |
+| Firmware identifier extraction and cross-check | COMPLETED / VERIFIED |
+| Decoder independent cross-check | NOT_STARTED (highest priority) |
+| 6BU vs 6D3 code-body comparison | NOT_STARTED |
+| `maps` hypothesis store | NOT_STARTED |
+| 81,984-byte image interpretation | BLOCKED / UNKNOWN |
 
 ## Immediate actions
 
-1. **Correlate `Sport.MPC` (next)**
-   - Run `ghidra analyze` on `FW-5675CD818B25` with explicit and vector-derived targets, keeping raw output `UNKNOWN`.
-   - Compare vector density, reset target, function prologues, and high operands with `FW-F1ABD4C9AC6B`.
-   - Treat shared structure as family-level evidence only; a different part number does not imply an identical memory map.
-   - Record the result in `research/` and update `PROJECT_STATUS.md` / `KNOWN_ISSUES.md`.
-
-2. **Cross-check the decoder**
-   - Re-check the ten most frequent decoded instructions against the Renesas/Mitsubishi manuals.
+1. **Cross-check the decoder (next)**
+   - Verify the ten most frequent decoded instructions against the Renesas/Mitsubishi manuals.
    - Use a second independent decoder or hand-assembled fixtures for `LDI`, `MVTC`, `LD24`, `ST`, `STB`, `BL`, and `PUSH`/`POP`.
    - Record disagreements in `KNOWN_ISSUES.md`; do not promote confidence silently.
+
+2. **Compare 6BU and 6D3 code outside the shared prefix**
+   - Ignore the byte-identical `0x0..0x22D` boot/vector prefix.
+   - Compare function counts, prologues, call targets, and instruction mix in the differing bodies.
+   - This is what can raise the 6BU differing-code result from `CANDIDATE` to `IDENTIFIED`.
 
 3. **Map hypotheses, not facts**
    - Add a `maps` command group that stores versioned memory-map hypotheses with evidence and confidence.
@@ -50,4 +60,4 @@ Finish Phase 1 evidence work: give `Sport.MPC` its own guarded M32R correlation,
 
 ## Exit criteria for this task
 
-`Sport.MPC` has a comparable correlation record that respects its separate part number, the M32R instruction-set finding has a second-source cross-check or a documented caveat, and memory-map claims are stored as labelled hypotheses. Native emulation remains disabled until an exact device map, peripheral model, and reset behaviour are verified.
+The M32R instruction-set finding has a second-source cross-check or a documented caveat, the 6BU/6D3 comparison has a recorded result, and memory-map claims are stored as labelled hypotheses. Native emulation remains disabled until an exact device map, peripheral model, and reset behaviour are verified.

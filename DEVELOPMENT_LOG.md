@@ -72,3 +72,12 @@
 - Found an invalid 107,769,856-byte Ghidra 12.2 download left by the interrupted session; renamed it `*.zip.partial` and recorded the failure. Current public Ghidra still has no core M32R module, so 12.1.4 remains in use.
 - Created the missing persistent-state files (`SESSION_STATE.md`, `FIRMWARE_MODIFICATION_LOG.md`), the `history/` tree, and `research/FIRMWARE_IDENTIFIERS.md`.
 - Verification: 37 tests pass, SQLite `quick_check` ok, all five source hashes unchanged.
+
+## 2026-12-02 — Guarded M32R correlation for `Sport.MPC` (6BU)
+
+- Ran `ghidra analyze FW-5675CD818B25` with `m32r:2:default`, 21 vector-derived targets, and `--acknowledge-unverified`. Result: 663 functions, 20,000 exported instructions, 21 targeted disassemblies, raw inventory confidence `UNKNOWN`.
+- Verified the inventory metadata records the Sport SHA-256 (`5675cd81…`) and its own timestamp; instruction totals differ from the 6D3 run (663 vs 657 functions, 191 vs 192 `PUSH R14`, 358 vs 353 `RET`), so the payload was not reused.
+- `architecture identify` now reports `IDENTIFIED` M32R big-endian for Sport, with the same 94/128 `BRA` layout, `0x0 -> BRA 0x200`, 14 `PUSH R14` targets, and 6 complete `PUSH`/`RET` bodies.
+- Established that the two 512 KiB images are byte-identical through `0x22D` (first difference at `0x22E`), so the shared boot/vector prefix cannot independently prove the differing 6BU bodies; that portion stays `CANDIDATE`.
+- Replaced a 6D3-specific evidence sentence in `analysis.py` with a neutral 6D3/6BU wording so the generated hypothesis no longer implies Sport is a 6D3 part. Tests still pass (37).
+- Added `research/M32R_SPORT_CORRELATION.md` with the comparison table, metadata checks, and confidence boundaries.

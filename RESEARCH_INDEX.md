@@ -22,6 +22,9 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | Core Ghidra 12.1.4 includes V850, SuperH, SuperH4, M16C but no M32R | VERIFIED | Bundled Ghidra processor directory check |
 | Community M32R SLEIGH support exists | POSSIBLE | Public GitHub repository; isolated and locally validated on synthetic bytes |
 | `VX1100.MPC` contains M32R-family big-endian instruction encodings | IDENTIFIED | Local correlation: 94/128 documented `BRA` words, reset `BRA 0x200`, coherent reset sequence, 14 `PUSH R14` targets, 6 `PUSH`/`RET` bodies |
+| `Sport.MPC` (6BU) has the same M32R-compatible vector/reset structure | IDENTIFIED | Independent inventory: 663 functions, own source SHA, same 94/128 `BRA` layout and reset sequence |
+| The two 512 KiB images are byte-identical through `0x22D` | VERIFIED | First differing byte at `0x22E` |
+| Differing 6BU code bodies are M32R | CANDIDATE | Supported by the 6BU inventory; the shared prefix alone cannot prove it |
 | Random 512 KiB control does not reproduce the M32R structure | VERIFIED | Same Ghidra module, loader base, and timeout: 16 tiny fragments, 26 instructions, vector classification `UNKNOWN` |
 | Exact MCU part number and complete memory map | UNKNOWN | No PCB/label/datasheet evidence; only literal operands observed |
 | `0x200` reset target / startup sequence | CANDIDATE | Coherent M32R disassembly; not hardware-traced or manufacturer-confirmed |
@@ -52,6 +55,7 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | Ghidra processors | https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors | Core processor module check | High; verified locally against 12.1.4 and rechecked on 2026-12-02: no core M32R directory |
 | ripnet/ghidra-m32r | https://github.com/ripnet/ghidra-m32r | Community M32R SLEIGH module | Medium; third-party, isolated, validated on synthetic documented bytes only |
 | Local M32R correlation note | `research/M32R_REAL_FIRMWARE_CORRELATION.md` | Real-firmware experiment and random control | Local tool-derived evidence; exact MCU remains `UNKNOWN` |
+| Local Sport.MPC correlation note | `research/M32R_SPORT_CORRELATION.md` | 6BU image experiment, prefix caveat, comparison table | Local tool-derived evidence; differing-code confidence `CANDIDATE` |
 | Local SLEIGH provenance | `research/M32R_SLEIGH_PROVENANCE.md` | Module hashes, language ID, caveats | Local record of the isolated module |
 
 ## Interpretation rules

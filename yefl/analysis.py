@@ -187,7 +187,7 @@ def identify_architecture(firmware_id: str, db: Database) -> dict[str, Any]:
                 hypotheses.append(_hypothesis(
                     "M32R-family big-endian executable code (instruction set identified; exact MCU unknown)",
                     list(correlation["evidence"]) + [
-                        "public aftermarket tool catalogues list 6D3-8591A variants under Mitsubishi/Melco 512 KB Yamaha definitions",
+                        "public aftermarket tool catalogues list 512 KB Mitsubishi/Melco Yamaha ECU definitions across several 6D3/6BU part numbers",
                         "local image size is exactly 524288 bytes, matching those published 512 KB definitions",
                     ],
                     correlation["confidence"],
@@ -202,7 +202,7 @@ def identify_architecture(firmware_id: str, db: Database) -> dict[str, Any]:
                 hypotheses.append(_hypothesis(
                     "Mitsubishi/Renesas M32R-family ECU MCU (family-level hypothesis; exact part unknown)",
                     [
-                        "public aftermarket tool catalogues list 6D3-8591A variants under Mitsubishi/Melco 512 KB Yamaha definitions",
+                        "public aftermarket tool catalogues list 512 KB Mitsubishi/Melco Yamaha ECU definitions across several 6D3/6BU part numbers",
                         "local image size is exactly 524288 bytes, matching those published 512 KB definitions",
                         "the image begins with 32-bit big-endian vector-like words, consistent with a 32-bit controller family",
                     ],

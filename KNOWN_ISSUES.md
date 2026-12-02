@@ -2,7 +2,7 @@
 
 ## Evidence limitations
 
-1. **Instruction-set confidence is file-specific.** `VX1100.MPC` is `IDENTIFIED` as M32R-family big-endian from correlated local evidence. `Sport.MPC` has not yet been through the same correlation, and the 81,984-byte images remain `UNKNOWN`. `Sport.MPC` embeds the different part identifier `6BU-8591A-00`, so the 6D3 result cannot be inherited by assumption.
+1. **Instruction-set confidence is file-specific but correlated for both 512 KiB images.** `VX1100.MPC` and `Sport.MPC` each have their own Ghidra inventory and both reach `IDENTIFIED` as M32R-family big-endian. The two images are byte-identical through `0x22D`, so the 6BU image's *differing* code bodies are only `CANDIDATE`; the shared boot/vector layout is `VERIFIED`. The 81,984-byte images remain `UNKNOWN`.
 2. **No exact MCU part number.** Public sources identify Mitsubishi/Melco context but not a specific chip on a 6D3 PCB. `architecture identify` therefore keeps `mcu: null`.
 3. **No verified full memory map.** Observed operands such as `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, and `0x808000` are labelled `CANDIDATE`. SFR/RAM assignment comes from the module's generic M32R context, not a 6D3 map.
 4. **Reset/startup semantics are not hardware-traced.** `0x0 -> BRA 0x200` and the init sequence are coherent disassembly, not verified reset behaviour.
@@ -36,6 +36,7 @@
 23. **`0x3FF64` identity strings are image labels, not integrity proof.** They show which part an image claims to be; they do not prove the image is stock or unmodified.
 24. **The 81,984-byte pair shares a 489-byte tail.** The two images differ in 80,927 bytes yet are byte-identical from `0x13E57` to the end. A shared trailer, a fixed-keystream cipher over identical plaintext, and coincidence are all still possible; resolution is `UNKNOWN`.
 25. **A prior Ghidra 12.2 download was invalid.** The 107,769,856-byte archive was truncated; it is quarantined as `*.zip.partial`. Current public Ghidra has no core M32R module, so 12.1.4 remains the working tool.
+26. **The 6BU/6D3 correlation shares a prefix.** The first difference between `Sport.MPC` and `VX1100.MPC` is at `0x22E`. The identical vector table and reset code therefore cannot independently prove that the differing 6BU code is M32R; that part is supported by the separate 6BU inventory and remains `CANDIDATE`.
 
 ## Resolution status
 

@@ -12,7 +12,7 @@ Phase 0/1: corpus control and static analysis. Core CLI works (37 tests pass). `
 
 ## Current task
 
-Recovery and reconciliation complete. Next active task: extend the guarded M32R correlation to `Sport.MPC` (now identified by embedded string as `6BU-8591A-00`, a later VX1100 ECU assembly), and cross-check the decoder independently.
+Recovery and reconciliation complete. `Sport.MPC` guarded correlation complete (6BU, M32R family-level `IDENTIFIED`). Next active task: independent decoder cross-check, then a 6BU/6D3 comparison outside the shared `0x22E` boot prefix.
 
 ## Task status
 
@@ -25,13 +25,13 @@ Recovery and reconciliation complete. Next active task: extend the guarded M32R 
 | Git worktree | CLEAN except ignored artifacts; HEAD `7412509` |
 | Undocumented prior analysis | RECOVERED (see session record) |
 | Ghidra 12.2 download | FAILED / quarantined (corrupt 107 MB partial) |
-| Sport.MPC M32R correlation | NOT_STARTED (next) |
-| Decoder independent cross-check | NOT_STARTED |
+| Sport.MPC M32R correlation | VERIFIED (own inventory; shared-prefix caveat) |
+| Decoder independent cross-check | NOT_STARTED (next) |
 | 81,984-byte image interpretation | BLOCKED / UNKNOWN |
 
 ## Last successful operation
 
-Verified all five source SHA-256 values, ran the full test suite (37 pass), checked SQLite integrity, and confirmed Ghidra 12.1.4 + isolated M32R module are still provisioned.
+Verified all five source SHA-256 values, ran the full test suite (37 pass), checked SQLite integrity, confirmed Ghidra 12.1.4 + isolated M32R module are provisioned, and completed the guarded M32R correlation for `Sport.MPC` (663 functions, own source SHA recorded, `IDENTIFIED` family-level).
 
 ## Last failed operation
 
@@ -53,7 +53,7 @@ A previous, undocumented session attempted to download Ghidra 12.2 (`ghidra_12.2
 | Firmware | Size | Identifier string | Architecture |
 | --- | ---: | --- | --- |
 | `VX1100.MPC` / `VX1100_burnt` | 524,288 | `6D38591AB0` @ `0x3FF64`, `HAD124` @ `0x3FFFA` | M32R big-endian `IDENTIFIED` |
-| `Sport.MPC` | 524,288 | `6BU8591A00` @ `0x3FF64`, `HAD187` @ `0x3FFFA` | M32R not yet correlated |
+| `Sport.MPC` | 524,288 | `6BU8591A00` @ `0x3FF64`, `HAD187` @ `0x3FFFA` | M32R big-endian `IDENTIFIED` (family); differing bodies `CANDIDATE` |
 | `VX1100` | 81,984 | none | `UNKNOWN` |
 | `VX1100_2` | 81,984 | none | `UNKNOWN` |
 
@@ -70,14 +70,14 @@ Public parts sources confirm `6D3-8591A-*` and `6BU-8591A-*` are Yamaha VX1100 E
 
 ## Pending experiments
 
-1. Guarded Ghidra M32R correlation on `Sport.MPC` (explicit + vector targets), compare with `VX1100.MPC`.
-2. Independent decoder cross-check of the ten most frequent instructions.
+1. Independent decoder cross-check of the ten most frequent instructions.
+2. Compare 6BU and 6D3 code outside the shared `0x22E` boot/vector prefix.
 3. `maps` command group for versioned memory-map hypotheses.
 4. Container/compression/encryption tests for the 81,984-byte pair (without claiming a result).
 
 ## Next action
 
-Run the guarded correlation on `Sport.MPC` (`FW-5675CD818B25`) using the existing `ghidra analyze` path, then compare vector density, reset target, prologues, and high operands against `FW-F1ABD4C9AC6B`. Record results as `UNKNOWN` raw evidence with separately scored correlation.
+Cross-check the M32R decoder independently. Start with a small second decoder or hand-assembled fixtures for `LDI`, `MVTC`, `LD24`, `ST`, `STB`, `BL`, and `PUSH`/`POP`, comparing output with the SLEIGH module on documented bytes. Record any disagreement.
 
 ## Recovery instructions
 
