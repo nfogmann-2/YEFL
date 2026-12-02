@@ -42,11 +42,19 @@ See `research/HARDWARE_INTERFACE_MAP.json → pins` for the full per-terminal ta
 
 ## 4. Firmware correlation
 
-**Status: NOT ATTEMPTED.** No firmware offset, register, or peripheral assignment has been correlated with these documented pins. Correlation requires independent evidence from the firmware images and is future work.
+**Status: NOT ATTEMPTED for pin-to-address mapping.** No firmware offset, register, or peripheral assignment has been correlated with a documented pin.
 
-Candidate firmware images: `FW-F1ABD4C9AC6B` (VX1100.MPC, 6D3), `FW-5675CD818B25` (Sport.MPC, 6BU).
+However, the firmware reset/init sequence (shared by 6D3 and 6BU through `0x22D`) uses high-address operands that are recorded as `CANDIDATE` (see `research/ECU_SIGNAL_CORRELATION.md` §2):
 
-Firmware-side observations that remain `CANDIDATE` (not mapped to any pin): high-address operands `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, `0x808000`; `0x3FFFA` is an ASCII identifier field.
+| Address | Inferred role | Evidence |
+| --- | --- | --- |
+| `0x800004` | byte register/status (written 0 at reset) | `STB R0,@R1` |
+| `0x807F54` | initial stack pointer (SPI) | `MVTC R2,SPI` |
+| `0x807FF4` | pointer target | stored to `0x807FF8` |
+| `0x807FF8` | pointer slot | `ST R3,@R0` |
+| `0x808000` | frame pointer base / RAM base | `LD24 FP,#0x808000` |
+
+These are firmware-side observations, not pin mappings. Confidence: `CANDIDATE` (not verified against a datasheet).
 
 ## 5. Unresolved (preserved, not resolved)
 

@@ -12,7 +12,7 @@ Phase 0/1: corpus control and static analysis. Core CLI works (85 tests pass). B
 
 ## Current task
 
-Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, the 81,984-byte image analysis, and the hardware interface map are complete. Next active task: correlate documented sensors/actuators to firmware behavior (hardware interface map follow-up).
+Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, the 81,984-byte image analysis, and the hardware interface map are complete. Next active task: identify candidate firmware functions consuming sensor-like values (without fabricating addresses).
 
 ## Task status
 

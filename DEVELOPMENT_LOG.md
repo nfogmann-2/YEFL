@@ -156,3 +156,9 @@
 - Added CLI `simulate list` and `simulate run`; updated `simulate describe` to list models.
 - Added `tests/test_simulation_models.py` (12 tests). The suite is now 85 tests, OK.
 - No firmware execution; native emulation remains blocked.
+
+## 2026-12-02 - Firmware signal correlation (no new correlations)
+
+- Updated `research/ECU_SIGNAL_CORRELATION.md` with the firmware-side reset/init sequence (0x200-0x22E): high-address operands 0x800004, 0x807F54, 0x807FF4, 0x807FF8, 0x808000 with inferred roles (stack pointer, frame pointer base, register) at CANDIDATE confidence.
+- Updated `research/HARDWARE_INTERFACE_MAP.json` firmware_correlation section with the reset/init sequence; status remains NOT_ATTEMPTED for pin-to-address mapping.
+- No pin-to-firmware-address correlations claimed. All service-manual ambiguities preserved.

@@ -765,7 +765,7 @@
   ],
   "firmware_correlation": {
     "status": "NOT_ATTEMPTED",
-    "note": "No firmware offset, register, or peripheral assignment has been correlated with these documented pins. Correlation requires independent evidence from the firmware images (6D3/6BU) and is future work. Do not invent addresses.",
+    "note": "No firmware offset, register, or peripheral assignment has been correlated with a documented pin. The reset/init sequence (shared by 6D3 and 6BU through 0x22D) uses high-address operands as stack pointer, frame pointer base, and a register; these are CANDIDATE observations, not verified mappings and not pin correlations. See firmware_reset_init_sequence.",
     "candidate_firmware_images": [
       "FW-F1ABD4C9AC6B (VX1100.MPC, 6D3)",
       "FW-5675CD818B25 (Sport.MPC, 6BU)"
@@ -795,5 +795,23 @@
     "reference/manuals/processed/ELECTRICAL_SYSTEMS.md",
     "reference/manuals/processed/MODEL_DIFFERENCES.md",
     "research/ECU_SIGNAL_CORRELATION.md"
-  ]
+  ],
+  "firmware_reset_init_sequence": {
+    "addresses": [
+      "0x800004",
+      "0x807F54",
+      "0x807FF4",
+      "0x807FF8",
+      "0x808000"
+    ],
+    "inferred_roles": {
+      "0x800004": "byte register/status (written 0 at reset)",
+      "0x807F54": "initial stack pointer (SPI)",
+      "0x807FF4": "pointer target",
+      "0x807FF8": "pointer slot",
+      "0x808000": "frame pointer base / RAM base"
+    },
+    "confidence": "CANDIDATE",
+    "source": "Ghidra inventory, reset/init sequence at 0x200-0x22E (shared prefix)"
+  }
 }

@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Continue Phase 1 evidence work: correlate documented sensors/actuators to firmware behavior using the hardware interface map. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
+Continue Phase 1 evidence work: identify candidate firmware functions that consume sensor-like values and attempt correlation with documented pins (without fabricating addresses). Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
@@ -32,14 +32,14 @@ Continue Phase 1 evidence work: correlate documented sensors/actuators to firmwa
 
 ## Immediate actions
 
-1. **Correlate documented sensors/actuators to firmware behavior (next)**
-   - Identify candidate firmware functions consuming sensor-like values.
-   - Map to documented pins only when independently verified.
+1. **Identify candidate sensor-consuming functions in firmware (next)**
+   - Search the M32R disassembly for functions reading high-address operands or ADC-like values.
+   - Map to documented pins only when independently verified by color/function match.
    - Do not invent ECU memory addresses or peripheral mappings.
 
-2. **Plan model-based simulation models (completed)**
-   - TPS/fuel-pressure/pickup models implemented using documented limits.
-   - No firmware execution; native emulation remains blocked.
+2. **Implement additional simulation models**
+   - ECT, MAP/IAT, fuel-pump duty models using documented limits.
+   - Use `technical_facts.json` and `HARDWARE_INTERFACE_MAP.json`.
 
 ## Do not do yet
 
