@@ -14,6 +14,7 @@ from PySide6.QtCore import Qt
 
 from ..core import Project
 from ..paths import DB_PATH, PROJECT_ROOT
+from .native_panel import NativeExecutionPanel
 
 
 class FunctionAnalysisPanel(QWidget):
@@ -145,8 +146,10 @@ class MainWindow(QMainWindow):
         self.project = project
         self.setWindowTitle("YEFL Workbench — Function Analysis")
         self.resize(1100, 700)
-        panel = FunctionAnalysisPanel(project)
-        self.setCentralWidget(panel)
+        tabs = QTabWidget()
+        tabs.addTab(FunctionAnalysisPanel(project), "Function Analysis")
+        tabs.addTab(NativeExecutionPanel(project), "Native Execution (experimental)")
+        self.setCentralWidget(tabs)
         sb = QStatusBar()
         self.setStatusBar(sb)
         sb.showMessage(f"Project: {project.db_path} | YEFL Workbench MVP")
