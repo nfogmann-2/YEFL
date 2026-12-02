@@ -90,6 +90,34 @@ class TestAuxiliary(unittest.TestCase):
         self.assertEqual(r["unique_bytes"], 1)
         self.assertEqual(r["entropy"], 0.0)
 
+    def test_compare_series_stable(self):
+        from yefl.auxiliary import compare_series
+        data = bytes([1, 2, 3, 4])
+        acqs = [{"path": "a", "sha256": "x", "data": data},
+                {"path": "b", "sha256": "y", "data": data}]
+        r = compare_series(acqs, block_size=2)
+        self.assertEqual(r["acquisition_count"], 2)
+        self.assertEqual(r["offset_counts"].get("CHANGES_BETWEEN_READS", 0), 0)
+        self.assertTrue(all(b["stable"] for b in r["blocks"]))
+
+    def test_compare_series_changes(self):
+        from yefl.auxiliary import compare_series
+        a = bytes([1, 2, 3, 4])
+        b = bytes([1, 9, 3, 4])
+        acqs = [{"path": "a", "sha256": "x", "data": a},
+                {"path": "b", "sha256": "y", "data": b}]
+        r = compare_series(acqs, block_size=4)
+        self.assertEqual(r["offset_counts"].get("CHANGES_BETWEEN_READS", 0), 1)
+
+    def test_region_history(self):
+        from yefl.auxiliary import region_history
+        data = bytes([1, 2, 3, 4])
+        acqs = [{"path": "a", "sha256": "x", "data": data},
+                {"path": "b", "sha256": "y", "data": data}]
+        r = region_history(acqs, 0, 3)
+        self.assertTrue(r["stable_across_all"])
+        self.assertEqual(len(r["acquisitions"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -261,6 +261,15 @@ def build_parser() -> argparse.ArgumentParser:
     aux_region.add_argument("start", type=lambda x: int(x, 0))
     aux_region.add_argument("end", type=lambda x: int(x, 0))
     aux_region.set_defaults(func=cmd_aux_region)
+    aux_series = aux_sub.add_parser("compare-series", help="stability across multiple acquisitions")
+    aux_series.add_argument("paths", nargs="+")
+    aux_series.add_argument("--block-size", type=int, default=256)
+    aux_series.set_defaults(func=cmd_aux_compare_series)
+    aux_rh = aux_sub.add_parser("region-history", help="region behavior across acquisitions")
+    aux_rh.add_argument("paths", nargs="+")
+    aux_rh.add_argument("start", type=lambda x: int(x, 0))
+    aux_rh.add_argument("end", type=lambda x: int(x, 0))
+    aux_rh.set_defaults(func=cmd_aux_region_history)
 
     wb_parser = subparsers.add_parser("workbench", help="launch the YEFL Workbench desktop GUI")
     wb_parser.add_argument("db", nargs="?", help="optional database path (default: project db)")
@@ -821,4 +830,22 @@ def cmd_aux_region(args: argparse.Namespace, db: Database) -> dict[str, Any]:
     from .auxiliary import load, characterize_region
     a = load(args.path)
     return {"path": a["path"], "region": characterize_region(a["data"], args.start, args.end)}
+
+
+def cmd_aux_compare_series(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .auxiliary import load, compare_series
+    acqs = []
+    for p in args.paths:
+        a = load(p)
+        acqs.append({"path": a["path"], "sha256": a["sha256"], "data": a["data"]})
+    return compare_series(acqs, block_size=args.block_size)
+
+
+def cmd_aux_region_history(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .auxiliary import load, region_history
+    acqs = []
+    for p in args.paths:
+        a = load(p)
+        acqs.append({"path": a["path"], "sha256": a["sha256"], "data": a["data"]})
+    return region_history(acqs, args.start, args.end)
 

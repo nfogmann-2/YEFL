@@ -183,6 +183,91 @@ def characterize_region(data: bytes, start: int, end: int) -> dict[str, Any]:
     }
 
 
+def register_acquisition(path: str | Path, metadata: dict[str, Any] | None = None) -> dict[str, Any]:
+    a = load(path)
+    md = dict(metadata or {})
+    md.setdefault("ecu_model", "UNKNOWN")
+    md.setdefault("ecu_variant", "UNKNOWN")
+    md.setdefault("physical_ecu", "UNKNOWN")
+    md.setdefault("power_cycled", "UNKNOWN")
+    md.setdefault("acquisition_session", "UNKNOWN")
+    return {
+        "acquisition_id": None,
+        "path": a["path"],
+        "size": a["size"],
+        "sha256": a["sha256"],
+        "metadata": md,
+        "data": a["data"],
+    }
+
+
+def classify_stability(values: list[bytes | int]) -> str:
+    # values: list of per-acquisition values for one offset/block
+    if not values:
+        return "UNKNOWN"
+    if len(set(v if not isinstance(v, (bytes, bytearray)) else bytes(v) for v in values)) == 1:
+        # all same
+        if len(values) == 1:
+            return "CONSTANT_SINGLE"
+        return "CONSTANT_ACROSS_ALL"
+    # changes
+    if len(set(type(v).__name__ for v in values)) > 1:
+        return "UNKNOWN"
+    return "CHANGES_BETWEEN_READS"
+
+
+def compare_series(acquisitions: list[dict[str, Any]], block_size: int = 1) -> dict[str, Any]:
+    if not acquisitions:
+        return {"acquisitions": 0, "blocks": []}
+    n = len(acquisitions)
+    data_list = [a["data"] for a in acquisitions]
+    length = min(len(d) for d in data_list)
+    # per-offset classification
+    offset_classes = {}
+    counts = {}
+    for i in range(length):
+        vals = [d[i] for d in data_list]
+        c = "CONSTANT_ACROSS_ALL" if len(set(vals)) == 1 else "CHANGES_BETWEEN_READS"
+        offset_classes[i] = c
+        counts[c] = counts.get(c, 0) + 1
+    # block-level
+    blocks = []
+    if block_size > 1:
+        nb = length // block_size
+        for bi in range(nb):
+            off = bi * block_size
+            chunks = [d[off:off+block_size] for d in data_list]
+            stable = all(chunks[0] == c for c in chunks[1:])
+            blocks.append({"offset": off, "length": block_size,
+                           "stable": stable,
+                           "classification": "CONSTANT_ACROSS_ALL" if stable else "CHANGES_BETWEEN_READS"})
+    return {
+        "acquisition_count": n,
+        "compared_length": length,
+        "offset_counts": counts,
+        "block_size": block_size,
+        "blocks": blocks,
+    }
+
+
+def region_history(acquisitions: list[dict[str, Any]], start: int, end: int) -> dict[str, Any]:
+    out = []
+    for a in acquisitions:
+        d = a["data"]
+        chunk = d[start:end+1]
+        out.append({
+            "path": a.get("path", a.get("acquisition_id")),
+            "sha256": a.get("sha256"),
+            "region_entropy": round(entropy(chunk), 4),
+            "region_hex_prefix": chunk[:16].hex(),
+        })
+    # stability
+    chunks = [a["data"][start:end+1] for a in acquisitions]
+    stable = all(chunks[0] == c for c in chunks[1:]) if len(chunks) > 1 else None
+    return {"start": start, "end": end, "length": end - start + 1,
+            "stable_across_all": stable, "acquisitions": out}
+
+
 def correlate(firmware: bytes, auxiliary: bytes, min_len: int = 16) -> list[dict]:
     """Find exact byte sequences from auxiliary present in firmware."""
     out = []
