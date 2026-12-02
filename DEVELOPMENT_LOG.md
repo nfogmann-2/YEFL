@@ -92,3 +92,14 @@
 - Documented method, encodings, results, and the 76.8% coverage limit in `research/M32R_DECODER_CROSSCHECK.md`.
 - Confidence: decoder agreement for the checked subset is `VERIFIED`; the unchecked 23% of sampled rows and instruction-boundary detection remain `CANDIDATE`.
 
+## 2026-12-02 — 6BU/6D3 body comparison
+
+- Added `tools/m32r_body_compare.py`, which compares the two 512 KiB images outside their shared `0x22E` prefix using the stored Ghidra inventories and the raw bytes.
+- Result: 657/663 function entries, 187 shared entries, 140 byte-identical shared bodies, mean shared-body identity 0.9475.
+- 47 shared bodies differ; 43 (6D3) and 42 (6BU) are complete `PUSH` … `RET` functions, and 46 of 47 contain a `RET` in both images.
+- Every `BL` target lands on a discovered function entry: 830/830 in 6D3, 816/816 in 6BU.
+- Instruction mix over 19,948 rows after the prefix has cosine similarity 0.9998 between the images.
+- Raised "differing 6BU code is M32R" from `CANDIDATE` to `IDENTIFIED`. Instruction boundaries remain `CANDIDATE` because they still come from the SLEIGH module.
+- Added `tests/test_body_compare.py`; the suite is now 48 tests, OK.
+- Documented method, results, and limits in `research/M32R_BODY_COMPARISON.md`; updated the Sport correlation note's caveat.
+

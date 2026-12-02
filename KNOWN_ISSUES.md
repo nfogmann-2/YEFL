@@ -2,7 +2,7 @@
 
 ## Evidence limitations
 
-1. **Instruction-set confidence is file-specific but correlated for both 512 KiB images.** `VX1100.MPC` and `Sport.MPC` each have their own Ghidra inventory and both reach `IDENTIFIED` as M32R-family big-endian. The two images are byte-identical through `0x22D`, so the 6BU image's *differing* code bodies are only `CANDIDATE`; the shared boot/vector layout is `VERIFIED`. The 81,984-byte images remain `UNKNOWN`.
+1. **Instruction-set confidence is file-specific but correlated for both 512 KiB images.** `VX1100.MPC` and `Sport.MPC` each have their own Ghidra inventory and both reach `IDENTIFIED` as M32R-family big-endian. The two images are byte-identical through `0x22D`; the differing 6BU bodies were separately compared and are `IDENTIFIED` as M32R (complete `PUSH`/`RET` functions, 816/816 `BL` targets on entries, instruction-mix cosine 0.9998). The 81,984-byte images remain `UNKNOWN`.
 2. **No exact MCU part number.** Public sources identify Mitsubishi/Melco context but not a specific chip on a 6D3 PCB. `architecture identify` therefore keeps `mcu: null`.
 3. **No verified full memory map.** Observed operands such as `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, and `0x808000` are labelled `CANDIDATE`. SFR/RAM assignment comes from the module's generic M32R context, not a 6D3 map.
 4. **Reset/startup semantics are not hardware-traced.** `0x0 -> BRA 0x200` and the init sequence are coherent disassembly, not verified reset behaviour.
@@ -36,8 +36,8 @@
 23. **`0x3FF64` identity strings are image labels, not integrity proof.** They show which part an image claims to be; they do not prove the image is stock or unmodified.
 24. **The 81,984-byte pair shares a 489-byte tail.** The two images differ in 80,927 bytes yet are byte-identical from `0x13E57` to the end. A shared trailer, a fixed-keystream cipher over identical plaintext, and coincidence are all still possible; resolution is `UNKNOWN`.
 25. **A prior Ghidra 12.2 download was invalid.** The 107,769,856-byte archive was truncated; it is quarantined as `*.zip.partial`. Current public Ghidra has no core M32R module, so 12.1.4 remains the working tool.
-26. **The 6BU/6D3 correlation shares a prefix.** The first difference between `Sport.MPC` and `VX1100.MPC` is at `0x22E`. The identical vector table and reset code therefore cannot independently prove that the differing 6BU code is M32R; that part is supported by the separate 6BU inventory and remains `CANDIDATE`.
+26. **The 6BU/6D3 correlation shares a prefix, but the differing bodies were compared separately.** The first difference between `Sport.MPC` and `VX1100.MPC` is at `0x22E`. The identical vector table and reset code cannot by themselves prove the differing 6BU code; the separate body comparison does (see `research/M32R_BODY_COMPARISON.md`), raising it to `IDENTIFIED`. Instruction boundaries still come from the SLEIGH module and remain `CANDIDATE`.
 
 ## Resolution status
 
-Items 1–10 require additional evidence: broader decoder coverage, a 6BU/6D3 body comparison, device/PCB documentation, or hardware tracing. The decoder cross-check (item 9) is `VERIFIED` for the checked subset and the `Sport.MPC` correlation is complete. Items 11–18 are tooling or planning limitations and are tracked in `NEXT_TASK.md`. Items 19–21 are intentional design choices.
+Items 1–10 require additional evidence: broader decoder coverage, device/PCB documentation, or hardware tracing. The decoder cross-check (item 9) is `VERIFIED` for the checked subset, the `Sport.MPC` correlation is complete, and the differing 6BU bodies are now `IDENTIFIED` as M32R (item 26). Items 11–18 are tooling or planning limitations and are tracked in `NEXT_TASK.md`. Items 19–21 are intentional design choices.

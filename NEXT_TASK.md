@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Finish Phase 1 evidence work: compare the 6BU/6D3 code outside their shared boot prefix and broaden the independent decoder coverage. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
+Finish Phase 1 evidence work: broaden the independent decoder coverage, then start a versioned memory-map hypothesis store. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
@@ -20,26 +20,25 @@ Finish Phase 1 evidence work: compare the 6BU/6D3 code outside their shared boot
 | Guarded M32R correlation, `Sport.MPC` | COMPLETED / VERIFIED (own inventory, 663 functions) |
 | Firmware identifier extraction and cross-check | COMPLETED / VERIFIED |
 | Decoder independent cross-check | COMPLETED / VERIFIED for 30,726 checked rows (0 disagreements) |
-| 6BU vs 6D3 code-body comparison | NOT_STARTED (next) |
+| 6BU vs 6D3 code-body comparison | COMPLETED; differing 6BU bodies `IDENTIFIED` as M32R |
 | `maps` hypothesis store | NOT_STARTED |
 | 81,984-byte image interpretation | BLOCKED / UNKNOWN |
 
 ## Immediate actions
 
-1. **Compare 6BU and 6D3 code outside the shared prefix (next)**
-   - Ignore the byte-identical `0x0..0x22D` boot/vector prefix.
-   - Compare function counts, prologues, call targets, and instruction mix in the differing bodies.
-   - This is what can raise the 6BU differing-code result from `CANDIDATE` to `IDENTIFIED`.
-
-2. **Broaden the decoder cross-check**
+1. **Broaden the decoder cross-check (next)**
    - Add `ADDI`, `CMP`, `CMPI`, `BEQ`, `BNE`, `SETH`, and the remaining branch forms to `tools/m32r_decoder_crosscheck.py`.
    - Keep instruction-boundary detection as a separate heuristic; do not fold it into the decoder claim.
    - Record any disagreement in `KNOWN_ISSUES.md`; do not promote confidence silently.
 
-3. **Map hypotheses, not facts**
+2. **Map hypotheses, not facts**
    - Add a `maps` command group that stores versioned memory-map hypotheses with evidence and confidence.
    - Keep `0x3FFFA` as an ASCII identifier field with `CANDIDATE` semantics; never reinterpret it as a reset vector.
    - Label `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, and `0x808000` as observed operands until a device document or PCB confirms their roles.
+
+3. **Examine the eight low-identity shared bodies**
+   - Eight shared function entries are below 50% byte identity; the rest are ≥50% and most are identical.
+   - Check whether they are model-specific routines at the same address or a boundary artefact.
 
 4. **Investigate the 81,984-byte images**
    - The pair differs in 80,927 of 81,984 bytes but shares the final 489 bytes (from `0x13E57`).
@@ -60,4 +59,4 @@ Finish Phase 1 evidence work: compare the 6BU/6D3 code outside their shared boot
 
 ## Exit criteria for this task
 
-The 6BU/6D3 comparison has a recorded result, the decoder cross-check covers the remaining frequent instructions, and memory-map claims are stored as labelled hypotheses. Native emulation remains disabled until an exact device map, peripheral model, and reset behaviour are verified.
+The decoder cross-check covers the remaining frequent instructions, the memory-map claims are stored as labelled hypotheses, and the 6BU/6D3 comparison is recorded with its confidence boundary. Native emulation remains disabled until an exact device map, peripheral model, and reset behaviour are verified.

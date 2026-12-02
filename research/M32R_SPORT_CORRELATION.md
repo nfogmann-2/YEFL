@@ -60,7 +60,7 @@ The first `0x22E` bytes of the two images are byte-identical; the first differen
 - its own Ghidra inventory, built from its own bytes, produces 663 functions and the same prologue/call patterns in the analysed targets;
 - family-level M32R support is consistent across the two part numbers.
 
-The exact MCU, full memory map, and peripheral assignment remain `UNKNOWN`/`CANDIDATE`.
+The exact MCU, full memory map, and peripheral assignment remain `UNKNOWN`/`CANDIDATE`. This caveat was resolved on 2026-12-02 by `research/M32R_BODY_COMPARISON.md`, which compares the differing bodies directly and raises their confidence to `IDENTIFIED`.
 
 ## Confidence
 
@@ -69,7 +69,7 @@ The exact MCU, full memory map, and peripheral assignment remain `UNKNOWN`/`CAND
 | `Sport.MPC` uses M32R-family big-endian instruction encodings | `IDENTIFIED` |
 | `Sport.MPC` is a 6BU-8591A-00 VX1100 ECU image | `IDENTIFIED` (embedded string + public catalogue match) |
 | The 6BU and 6D3 images share the boot/vector prefix | `VERIFIED` (byte-identical through `0x22D`) |
-| The differing 6BU code is M32R | `CANDIDATE` (supported by its own inventory, not by the shared prefix alone) |
+| The differing 6BU code is M32R | `IDENTIFIED` — the shared prefix is not the evidence; the body comparison in `research/M32R_BODY_COMPARISON.md` is |
 | Exact MCU and memory map | `UNKNOWN` / `CANDIDATE` |
 
 ## Reproduction
