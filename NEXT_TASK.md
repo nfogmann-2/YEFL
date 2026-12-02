@@ -35,15 +35,15 @@ Phase 1 evidence work is substantially complete (see `research/PHASE1_COMPLETION
 
 ## Immediate actions
 
-1. **Phase 2: deeper firmware analysis (next)**
-   - Inspect candidate function bodies (0x036C, 0xD9A0, 0x24BC) for ADC/sensor idioms.
-   - Map to documented pins only when independently verified. Do not fabricate addresses.
+1. **Await new evidence** (evidence-gated)
+   - No new documented or firmware evidence is currently available.
+   - Expand the hardware interface map and simulation models only when new evidence supports an entry.
+   - Do not fabricate peripheral assignments or transfer functions.
 
-2. **Expand hardware interface map as evidence emerges**
-   - Add entries only when new documented evidence supports them.
-
-3. **Implement additional simulation models as evidence allows**
-   - Only when documented specs exist. Do not invent transfer functions.
+2. **Phase 2 decision point**
+   - Deeper firmware analysis (0x036C, 0xD9A0, 0x24BC) requires new evidence or a decision to proceed speculatively.
+   - Hardware tracing on a real ECU would upgrade confidence from `CANDIDATE` to `VERIFIED`.
+   - Native emulation remains blocked until MCU, memory map, and reset behavior are verified.
 
 ## Do not do yet
 
