@@ -22,7 +22,7 @@ Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 r
 | Tests | VERIFIED (56 pass, 2026-12-02) |
 | Protected corpus hashes | VERIFIED unchanged |
 | SQLite integrity | VERIFIED (`quick_check` = ok) |
-| Git worktree | CLEAN except ignored artifacts; HEAD `4ee53b8` |
+| Git worktree | CLEAN except ignored artifacts; HEAD `49cf917` |
 | Undocumented prior analysis | RECOVERED (see session record) |
 | Ghidra 12.2 download | FAILED / quarantined (corrupt 107 MB partial) |
 | Sport.MPC M32R correlation | VERIFIED (own inventory) |
