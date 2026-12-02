@@ -119,3 +119,39 @@ functions. Semantics `UNKNOWN`.
 - `0x80BFF8` is a candidate software stack/context-save area (newly identified).
 - `0x0002D4`/`0x0002F0` are interrupt context save/restore (`FIRMWARE_CORRELATED`).
 - No sensor/actuator/pin correlation was established.
+
+
+## 8. Candidate function ranking (by high-addr + CMP + branch score)
+
+Ranked from the Ghidra inventory (functions with body_size >= 100). This is a
+triage aid, not a semantic assignment.
+
+| Rank | 6D3 entry | Size | High refs | CMP | Branches | Score | Candidate interpretation |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | `0xD9A0` | 3186 | 17 | 36 | 102 | 155 | Large control routine (counters, thresholds, sub-calls) |
+| 2 | `0xE614` | 2394 | 9 | 39 | 71 | 119 | Large control routine |
+| 3 | `0x116F8` | 1440 | 0 | 23 | 44 | 67 | Control/branch-heavy routine |
+| 4 | `0x4914`/`0x4EC8` | 1460 | 4 | 8 | 54 | 66 | Control/branch-heavy (duplicate bodies) |
+| 5 | `0xFF6C` | 1106 | 4 | 20 | 40 | 64 | Control/branch-heavy |
+| 6 | `0x036C` | 1252 | 20 | 6 | 34 | 60 | Calibration table lookup |
+| 7 | `0x24BC` | 762 | 29 | 0 | 29 | 58 | Configuration/flag initialisation |
+| 8 | `0x1F6C` | 976 | 9 | 0 | 37 | 46 | Table-driven routine |
+| 9 | `0xC030` | 428 | 0 | 17 | 29 | 46 | Control/branch-heavy |
+| 10 | `0xB5F8` | 564 | 4 | 7 | 27 | 38 | Mixed |
+| 11 | `0xA594` | 554 | 18 | 0 | 15 | 33 | Table iteration |
+| 12 | `0xC2F0` | 514 | 15 | 0 | 0 | 15 | Table/flag access |
+
+6BU equivalents are shifted by a consistent offset (e.g. `0xD9A0` -> `0xDD4C`) and have nearly identical scores.
+
+### Interpretation
+
+- The highest-scoring functions (`0xD9A0`, `0xE614`) are the best candidates for a main control loop, but their semantics are unverified.
+- `0x036C` is the best candidate for a calibration-table lookup, but the table's meaning and the input source are unknown.
+- `0x24BC` is the best candidate for configuration/flag initialisation.
+- None of these functions has been mapped to a documented sensor, actuator, or pin. All correlations remain `UNKNOWN`.
+
+### Next steps
+
+1. Inspect the bodies of `0x036C` and `0xD9A0` for ADC-like or sensor-like idioms (shifts, masks, comparisons against documented thresholds).
+2. Compare the 6BU versions for calibration differences.
+3. Do not assign semantic names without independent evidence.

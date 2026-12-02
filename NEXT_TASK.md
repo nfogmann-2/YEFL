@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Continue Phase 1 evidence work: implement additional model-based simulation models (ECT, MAP/IAT, fuel-pump) and expand the hardware interface map as evidence allows. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
+Continue Phase 1 evidence work: inspect candidate firmware functions (0x036C, 0xD9A0, 0x24BC) for sensor/actuator idioms and expand the hardware interface map as evidence allows. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
