@@ -189,3 +189,10 @@
 - Created `research/FIRMWARE_SENSOR_PROCESSING.md` and `research/FIRMWARE_DIAGNOSTIC_CANDIDATES.md`.
 - Candidate functions 0x24BC, 0x036C, 0xD9A0, 0xA594, 0xB8D0, 0xC2F0 inspected; no sensor/actuator/pin or DTC correlation established.
 - All correlations remain `UNKNOWN`. No firmware addresses fabricated.
+
+## 2026-12-02 - Fault injection framework
+
+- Added `yefl/faults.py`: deterministic electrical-consequence layer (open circuit, short to ground/supply, out-of-range, stuck, drift) with `Fault`, `FaultResult`, `apply_fault`, `apply_faults`.
+- Added CLI `simulate fault` and `tests/test_faults.py` (10 tests). The suite is now 113 tests, OK.
+- Fault injection preserves the separation between physical fault, electrical consequence, sensor output, and DTC interpretation.
+- No stochastic behavior; no firmware execution.

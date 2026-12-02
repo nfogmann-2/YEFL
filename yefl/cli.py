@@ -14,6 +14,7 @@ from .analysis import analyze_firmware, identify_architecture
 from . import maps as maps_module
 from . import simulation as simulation_module
 from . import simulation_models as simulation_models_module
+from . import faults as faults_module
 from .binary import byte_histogram, compare_bytes, entropy, find_ascii_strings, find_utf16le_strings
 from .corpus import (
     detect_revision_candidates,
@@ -155,6 +156,13 @@ def build_parser() -> argparse.ArgumentParser:
     simulate_run.add_argument("input")
     simulate_run.add_argument("--output", help="write output JSON to this path")
     simulate_run.set_defaults(func=cmd_simulate_run)
+    simulate_fault = simulate_sub.add_parser("fault", help="apply a deterministic fault to a value")
+    simulate_fault.add_argument("--type", required=True, dest="fault_type")
+    simulate_fault.add_argument("--target", default="signal")
+    simulate_fault.add_argument("--value", type=float, required=True)
+    simulate_fault.add_argument("--unit", default="")
+    simulate_fault.add_argument("--param", action="append", default=[], help="key=value parameter (repeatable)")
+    simulate_fault.set_defaults(func=cmd_simulate_fault)
     simulate_validate = simulate_sub.add_parser("validate", help="validate a simulation input JSON against a model")
     simulate_validate.add_argument("model", help="model id")
     simulate_validate.add_argument("input", help="path to simulation input JSON")
@@ -548,6 +556,19 @@ def cmd_simulate_run(args: argparse.Namespace, db: Database) -> dict[str, Any]:
     if args.output:
         Path(args.output).write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
+
+
+def cmd_simulate_fault(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    params = {}
+    for kv in args.param:
+        key, _, value = kv.partition("=")
+        try:
+            params[key] = float(value)
+        except ValueError:
+            params[key] = value
+    fault = faults_module.Fault(faults_module.FaultType(args.fault_type), args.target, params)
+    result = faults_module.apply_fault(fault, args.value, args.unit)
+    return result.to_dict()
 
 
 def cmd_simulate_validate(args: argparse.Namespace, db: Database) -> dict[str, Any]:

@@ -140,6 +140,30 @@
   "pins": [
     {
       "connector": "2010 unified (T1-86)",
+      "pin_2010": 1,
+      "color_2005": null,
+      "color_2010": "B/O",
+      "function": "2010 only: ground-bus block (B/O)",
+      "category": "power",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 2,
+      "color_2005": null,
+      "color_2010": "B/O",
+      "function": "2010 only",
+      "category": "power",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
       "pin_2010": 3,
       "color_2005": "G/O",
       "color_2010": null,
@@ -147,6 +171,18 @@
       "category": "unknown",
       "confidence": "UNKNOWN",
       "source": "ECU_PINOUTS.md \u00a72 (2005 PDF 472-474; 2010 PDF 344)",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 4,
+      "color_2005": null,
+      "color_2010": "B/O",
+      "function": "2010 only",
+      "category": "power",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
       "firmware_correlation": "UNKNOWN",
       "notes": ""
     },
@@ -272,12 +308,36 @@
     },
     {
       "connector": "2010 unified (T1-86)",
+      "pin_2010": 22,
+      "color_2005": null,
+      "color_2010": null,
+      "function": "unused both years",
+      "category": "unknown",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
       "pin_2010": 23,
       "color_2005": "B/Y (Sport) / R/Y (Deluxe)",
       "color_2010": null,
       "function": "2010 prints no color",
       "category": "unknown",
       "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 24,
+      "color_2005": null,
+      "color_2010": null,
+      "function": "unused both years",
+      "category": "unknown",
+      "confidence": "DOCUMENTED",
       "source": "ECU_PINOUTS.md \u00a72",
       "firmware_correlation": "UNKNOWN",
       "notes": ""
@@ -312,6 +372,18 @@
       "color_2005": "R/Y",
       "color_2010": "R/Y",
       "function": "cruiser/deluxe only on 2010 sheet",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 28,
+      "color_2005": "W (Deluxe)",
+      "color_2010": "W (cruiser only)",
+      "function": "Deluxe/cruiser correspondence",
       "category": "unknown",
       "confidence": "VISUALLY_IDENTIFIED",
       "source": "ECU_PINOUTS.md \u00a73",
