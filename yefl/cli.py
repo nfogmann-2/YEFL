@@ -12,6 +12,7 @@ from typing import Any
 
 from .analysis import analyze_firmware, identify_architecture
 from . import maps as maps_module
+from . import simulation as simulation_module
 from .binary import byte_histogram, compare_bytes, entropy, find_ascii_strings, find_utf16le_strings
 from .corpus import (
     detect_revision_candidates,
@@ -141,6 +142,15 @@ def build_parser() -> argparse.ArgumentParser:
     maps_seed = maps_sub.add_parser("seed", help="seed observed-address hypotheses for a firmware")
     maps_seed.add_argument("firmware")
     maps_seed.set_defaults(func=cmd_maps_seed)
+
+    simulate_parser = subparsers.add_parser("simulate", help="model-based simulation interface (no firmware execution)")
+    simulate_sub = simulate_parser.add_subparsers(dest="simulate_command", required=True)
+    simulate_describe = simulate_sub.add_parser("describe", help="print the simulation interface contract")
+    simulate_describe.set_defaults(func=cmd_simulate_describe)
+    simulate_validate = simulate_sub.add_parser("validate", help="validate a simulation input JSON against a model")
+    simulate_validate.add_argument("model", help="model id")
+    simulate_validate.add_argument("input", help="path to simulation input JSON")
+    simulate_validate.set_defaults(func=cmd_simulate_validate)
 
     ghidra_parser = subparsers.add_parser("ghidra", help="Ghidra integration (explicit processor required)")
     ghidra_sub = ghidra_parser.add_subparsers(dest="ghidra_command", required=True)
@@ -500,6 +510,22 @@ def cmd_maps_reject(args: argparse.Namespace, db: Database) -> dict[str, Any]:
 def cmd_maps_seed(args: argparse.Namespace, db: Database) -> dict[str, Any]:
     created = maps_module.seed_observed(db, args.firmware)
     return {"firmware": args.firmware, "created": created, "count": len(created)}
+
+
+def cmd_simulate_describe(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    return {
+        "boundary": simulation_module.BOUNDARY_STATEMENT,
+        "models": [],
+        "note": "No firmware is executed. Models consume named signals and calibration tables only.",
+    }
+
+
+def cmd_simulate_validate(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    inp = simulation_module.load_input(args.input)
+    # Minimal built-in model registry: only the interface is defined here.
+    model = simulation_module.SimulationModel()
+    model.model_id = args.model
+    return simulation_module.validate_input(model, inp)
 
 
 def cmd_ghidra_status(args: argparse.Namespace, db: Database) -> dict[str, Any]:

@@ -18,7 +18,8 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - Core Python modules: paths, utilities, BIN/Intel HEX/S-record parsing, binary primitives, SQLite persistence, corpus management, analysis heuristics, environment audit, reporting, Ghidra integration, M32R structural correlation, CLI.
 - CLI groups: `environment`, `corpus`, `firmware`, `architecture`, `ghidra`, `binary`, `report`, `project`.
 - `maps` hypothesis store implemented (`yefl/maps.py`, `maps` CLI group) with versioned revisions, evidence, confidence, competing hypotheses, and seed data for observed addresses.
-- 56 tests pass.
+- Model-based simulation interface defined (`yefl/simulation.py`, `simulate` CLI group, `research/MODEL_BASED_SIMULATION_DESIGN.md`): named signals + calibration tables, no firmware execution. Added `tests/test_simulation.py` (8 tests).
+- 64 tests pass.
 - Real corpus indexed: 5 files, 4 unique hashes, 1 exact duplicate group, 2 candidate prefix relationships.
 - All 4 unique images analysed and architecture reports generated.
 - Isolated community M32R SLEIGH module recorded and validated on documented synthetic instruction bytes (`ghidra verify-m32r`).
@@ -66,6 +67,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 
 - The decoder covers 39,347 rows (98.4% of sampled rows) across all 54 sampled mnemonics.
 - `maps` hypothesis store implemented for 6D3 and 6BU (versioned, evidence-linked).
+- Model-based simulation interface defined (design doc + `yefl/simulation.py`); no firmware execution. Native emulation remains blocked.
 - Examine the eight shared bodies below 50% byte identity: resolved as a mix of boundary artefacts and calibration differences. See `research/M32R_BODY_COMPARISON.md` §8.
 - Verify whether the 81,984-byte images are containers, encrypted payloads, or another address space: analysed — high-entropy, no standard magic, no zlib, no periodicity; interpretation `UNKNOWN`. See `research/EIGHTY_ONE_KB_IMAGES.md`.
 - Memory map and calibration table identification; keep `0x3FFFA` as a calibration-number candidate only.

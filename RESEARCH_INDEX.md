@@ -61,6 +61,7 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | Yamaha VX110 Sport/Deluxe Service Manual (2005) | `reference/manuals/vx110_sport_deluxe_2005.pdf` (local only) | 704 pages; ECU pinout, sensor/actuator specs, DTCs, wiring diagrams | SHA-256 `be34e7b6...0b96`; not committed (protected input) |
 | Yamaha VX Sport/Cruiser/Deluxe Service Manual (2010) | `reference/manuals/vx110_sport_deluxe_cruiser_2010.pdf` (local only) | 348 pages; ECU pinout, sensor/actuator specs, DTCs, wiring diagrams | SHA-256 `64ad0c10...08a5`; not committed (protected input) |
 | Local Sport.MPC correlation note | `research/M32R_SPORT_CORRELATION.md` | 6BU image experiment, prefix caveat, comparison table | Local tool-derived evidence; differing-code confidence now `IDENTIFIED` via the body comparison |
+| Model-based simulation design | `research/MODEL_BASED_SIMULATION_DESIGN.md` | Interface definition, boundary statement, planned models | Planning only; no firmware execution |
 | Local 6BU/6D3 body comparison | `research/M32R_BODY_COMPARISON.md` | Shared/unique entries, body identity, completeness, call-graph coherence | Local tool-derived evidence; instruction boundaries remain `CANDIDATE` |
 | Local SLEIGH provenance | `research/M32R_SLEIGH_PROVENANCE.md` | Module hashes, language ID, caveats | Local record of the isolated module |
 

@@ -136,4 +136,9 @@
 - Seeded 10 observed-address hypotheses for each of 6D3 (`VX1100.MPC`) and 6BU (`Sport.MPC`), including the shared boot prefix (`VERIFIED`), the `0x3FFFA` identifier field (`IDENTIFIED`), and the high-address operands (`CANDIDATE`).
 - Added `tests/test_maps.py` (6 tests). The suite is now 56 tests, OK.
 - Updated `README.md` command table and persistent state documents.
+## 2026-12-02 - Model-based simulation interface
 
+- Added `yefl/simulation.py` defining `Signal`, `CalibrationTable`, `SimulationInput`, `SimulationOutput`, `SimulationModel`, plus `load_input`/`validate_input` and a `BOUNDARY_STATEMENT`.
+- Added `simulate` CLI group (`describe`, `validate`) and `research/MODEL_BASED_SIMULATION_DESIGN.md`.
+- Added `tests/test_simulation.py` (8 tests). The suite is now 64 tests, OK.
+- The interface consumes named signals and calibration tables only; it does not execute firmware. Native emulation remains blocked.

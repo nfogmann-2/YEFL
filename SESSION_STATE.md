@@ -8,18 +8,18 @@
 
 ## Current milestone
 
-Phase 0/1: corpus control and static analysis. Core CLI works (56 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian, including the differing 6BU code bodies; the independent decoder agrees on 39,347 checked rows (98.4%) across all 54 sampled mnemonics. The `maps` hypothesis store is implemented for 6D3 and 6BU. Exact MCU and full memory map remain unverified. Native emulation stays blocked.
+Phase 0/1: corpus control and static analysis. Core CLI works (64 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian, including the differing 6BU code bodies; the independent decoder agrees on 39,347 checked rows (98.4%) across all 54 sampled mnemonics. The `maps` hypothesis store is implemented for 6D3 and 6BU. Exact MCU and full memory map remain unverified. Native emulation stays blocked.
 
 ## Current task
 
-Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, and the 81,984-byte image analysis are complete. Next active task: plan model-based simulation (separate from native emulation).
+Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, and the 81,984-byte image analysis are complete. Next active task: correlate documented ECU pinouts with firmware research (hardware interface map).
 
 ## Task status
 
 | Item | Status |
 | --- | --- |
 | Startup recovery / state reconstruction | VERIFIED |
-| Tests | VERIFIED (56 pass, 2026-12-02) |
+| Tests | VERIFIED (64 pass, 2026-12-02) |
 | Protected corpus hashes | VERIFIED unchanged |
 | SQLite integrity | VERIFIED (`quick_check` = ok) |
 | Git worktree | CLEAN except ignored artifacts; HEAD `49cf917` |
@@ -29,6 +29,7 @@ Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 r
 | Decoder independent cross-check | VERIFIED (39,347 checked rows, 0 disagreements, 54 mnemonics) |
 | 6BU vs 6D3 body comparison | VERIFIED for the comparison; differing 6BU bodies `IDENTIFIED` as M32R |
 | `maps` hypothesis store | COMPLETED / VERIFIED (6 tests; seeded 10 hypotheses each for 6D3 and 6BU) |
+| Model-based simulation interface | COMPLETED / VERIFIED (design + `yefl/simulation.py` + 8 tests) |
 
 ## Last successful operation
 
@@ -74,9 +75,9 @@ Public parts sources confirm `6D3-8591A-*` and `6BU-8591A-*` are Yamaha VX1100 E
 
 ## Pending experiments
 
-1. Plan model-based simulation (separate from native emulation).
-2. Correlate documented ECU pinouts with firmware research (hardware interface map).
-3. Identify which documented sensors/actuators map to firmware behavior.
+1. Correlate documented ECU pinouts with firmware research (hardware interface map).
+2. Identify which documented sensors/actuators map to firmware behavior.
+3. Implement model-based simulation models (TPS/fuel-pressure/pickup).
 
 ## Next action
 

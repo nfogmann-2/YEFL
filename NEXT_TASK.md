@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Continue Phase 1 evidence work: plan model-based simulation (separate from native emulation). Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
+Continue Phase 1 evidence work: correlate documented ECU pinouts with firmware research (hardware interface map). Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
@@ -25,18 +25,19 @@ Continue Phase 1 evidence work: plan model-based simulation (separate from nativ
 | Non-destructive GitHub cleanup | COMPLETED (.gitignore, README, CI, metadata) |
 | Firmware history remediation | **AWAITING APPROVAL** (destructive: history rewrite + force-push) |
 | `maps` hypothesis store | COMPLETED / VERIFIED (versioned, 6 tests, seeded 20 hypotheses) |
+| Model-based simulation interface | COMPLETED / VERIFIED (design + `yefl/simulation.py` + 8 tests) |
 | 81,984-byte image interpretation | BLOCKED / UNKNOWN |
 
 ## Immediate actions
 
-1. **Plan model-based simulation (next)**
-   - Define a simulation interface that consumes named signals and calibration tables, not raw firmware execution.
-   - Keep it separate from native emulation and document the boundary.
-
-2. **Correlate documented ECU pinouts with firmware research**
+1. **Correlate documented ECU pinouts with firmware research (next)**
    - Build a source-backed hardware interface map from `reference/manuals/processed/ECU_PINOUTS.md`.
    - Identify which documented sensors/actuators can be mapped to firmware behavior.
    - Do not invent ECU memory addresses or peripheral mappings.
+
+2. **Plan model-based simulation (completed)**
+   - Interface defined in `yefl/simulation.py`; design in `research/MODEL_BASED_SIMULATION_DESIGN.md`.
+   - No firmware execution; native emulation remains blocked.
 
 ## Do not do yet
 
