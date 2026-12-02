@@ -121,6 +121,13 @@
 - Integrated the verified Yamaha VX1100 service-manual research (1,052 pages, 2005 + 2010) under `reference/manuals/processed/`: ECU pinouts, sensor/actuator specs, DTCs, wiring diagrams, model differences, `technical_facts.json` (67 facts, 18 DTCs, source SHA-256). All documented ambiguities preserved as `UNKNOWN`.
 - Examined the eight low-identity shared function bodies (see `research/M32R_BODY_COMPARISON.md` §8): mix of Ghidra boundary artefacts (tiny stub vs real function at the same entry) and genuine calibration differences. No contradiction with the M32R `IDENTIFIED` result.
 
+## 2026-12-02 — 81,984-byte image pair analysis
+
+- Analyzed `VX1100` and `VX1100_2` (81,984 bytes each): near-uniform entropy 7.9975, 256 distinct byte values, no standard magic, no zlib/raw-deflate, no periodicity (autocorrelation ≈ 1/256).
+- Shared regions: 10-byte prefix, a 59-byte run (with a repeating 4-byte pattern `16 8b 45 a2`), and a 489-byte suffix; 80,927 differing bytes with near-uniform XOR (255 distinct values).
+- Documented in `research/EIGHTY_ONE_KB_IMAGES.md`. Interpretation remains `UNKNOWN` (encrypted vs random cannot be distinguished); no decryption attempted.
+- Updated `RESEARCH_INDEX.md` with the analysis entry.
+
 ## 2026-12-02 — Memory-map hypothesis store (`maps` command group)
 
 - Added `yefl/maps.py` with a SQLite-backed versioned hypothesis store: `add`, `list`, `show`, `revise`, `reject`, `seed`.

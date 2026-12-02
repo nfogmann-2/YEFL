@@ -67,7 +67,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - The decoder covers 39,347 rows (98.4% of sampled rows) across all 54 sampled mnemonics.
 - `maps` hypothesis store implemented for 6D3 and 6BU (versioned, evidence-linked).
 - Examine the eight shared bodies below 50% byte identity: resolved as a mix of boundary artefacts and calibration differences. See `research/M32R_BODY_COMPARISON.md` §8.
-- Verify whether the 81,984-byte images are containers, encrypted payloads, or another address space.
+- Verify whether the 81,984-byte images are containers, encrypted payloads, or another address space: analysed — high-entropy, no standard magic, no zlib, no periodicity; interpretation `UNKNOWN`. See `research/EIGHTY_ONE_KB_IMAGES.md`.
 - Memory map and calibration table identification; keep `0x3FFFA` as a calibration-number candidate only.
 - Model-based simulation design (separate from native emulation).
 - Native emulation planning (blocked until memory map, peripherals, and reset behaviour are verified).

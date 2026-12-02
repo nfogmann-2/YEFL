@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Continue Phase 1 evidence work: investigate the 81,984-byte image pair (container/compression/encryption/shared-trailer hypotheses). Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
+Continue Phase 1 evidence work: plan model-based simulation (separate from native emulation). Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
@@ -29,14 +29,14 @@ Continue Phase 1 evidence work: investigate the 81,984-byte image pair (containe
 
 ## Immediate actions
 
-1. **Investigate the 81,984-byte images (next)**
-   - The pair differs in 80,927 of 81,984 bytes but shares the final 489 bytes (from `0x13E57`).
-   - Test container, compression, encryption, and shared-trailer hypotheses without treating entropy alone as proof.
-   - Keep them separate from the 512 KiB memory-map work.
-
-2. **Plan model-based simulation**
+1. **Plan model-based simulation (next)**
    - Define a simulation interface that consumes named signals and calibration tables, not raw firmware execution.
    - Keep it separate from native emulation and document the boundary.
+
+2. **Correlate documented ECU pinouts with firmware research**
+   - Build a source-backed hardware interface map from `reference/manuals/processed/ECU_PINOUTS.md`.
+   - Identify which documented sensors/actuators can be mapped to firmware behavior.
+   - Do not invent ECU memory addresses or peripheral mappings.
 
 ## Do not do yet
 
