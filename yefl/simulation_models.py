@@ -540,3 +540,97 @@ MODEL_REGISTRY["injector_coil_resistance"] = InjectorCoilResistanceModel()
 MODEL_REGISTRY["thermoswitch_continuity"] = ThermoswitchModel()
 MODEL_REGISTRY["oil_pressure_switch"] = OilPressureSwitchModel()
 MODEL_REGISTRY["fuel_sender_resistance"] = FuelSenderModel()
+
+
+# ---------------------------------------------------------------------------
+# Steering sensor input voltage — documented 2010 only.
+# ---------------------------------------------------------------------------
+STEERING_SENSOR_INPUT_V = (4.75, 5.25)
+
+
+class SteeringSensorInputVoltageModel(SimulationModel):
+    model_id = "steering_sensor_input_voltage"
+    description = "Check a steering sensor input voltage against the documented range (2010 only)."
+    required_signals = ("steering_sensor_input_v", "year")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        v = inp.get_signal("steering_sensor_input_v").value
+        year = str(int(inp.get_signal("year").value))
+        if year != "2010":
+            return SimulationOutput(
+                model_id=self.model_id,
+                signals={},
+                warnings=["Steering sensor input voltage range is documented for 2010 only; 2005 is UNKNOWN"],
+                confidence="UNKNOWN",
+            )
+        lo, hi = STEERING_SENSOR_INPUT_V
+        ok = lo <= v <= hi
+        warnings = [] if ok else [f"Steering sensor input voltage {v} V outside documented range {lo}-{hi} V"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"steering_sensor_input_in_spec": Signal(name="steering_sensor_input_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.10 (SN-024)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# ---------------------------------------------------------------------------
+# Slant detection switch normal position — documented 2005 only.
+# ---------------------------------------------------------------------------
+SLANT_DETECTION_NORMAL_V = (4.18, 5.10)
+
+
+class SlantDetectionSwitchModel(SimulationModel):
+    model_id = "slant_detection_switch"
+    description = "Check a slant detection switch normal-position voltage (2005 only)."
+    required_signals = ("slant_switch_voltage_v", "year")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        v = inp.get_signal("slant_switch_voltage_v").value
+        year = str(int(inp.get_signal("year").value))
+        if year != "2005":
+            return SimulationOutput(
+                model_id=self.model_id,
+                signals={},
+                warnings=["Slant detection switch normal position is documented for 2005 only; 2010 is UNKNOWN"],
+                confidence="UNKNOWN",
+            )
+        lo, hi = SLANT_DETECTION_NORMAL_V
+        ok = lo <= v <= hi
+        warnings = [] if ok else [f"Slant switch voltage {v} V outside documented range {lo}-{hi} V"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"slant_switch_in_spec": Signal(name="slant_switch_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.11 (SN-021)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# ---------------------------------------------------------------------------
+# Stator / lighting coil resistance — both years.
+# ---------------------------------------------------------------------------
+STATOR_RESISTANCE_OHM = (0.23, 0.29)
+
+
+class StatorResistanceModel(SimulationModel):
+    model_id = "stator_resistance"
+    description = "Check a stator/lighting coil resistance against the documented range."
+    required_signals = ("stator_resistance_ohm",)
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        r = inp.get_signal("stator_resistance_ohm").value
+        lo, hi = STATOR_RESISTANCE_OHM
+        ok = lo <= r <= hi
+        warnings = [] if ok else [f"Stator resistance {r} ohm outside documented range {lo}-{hi} ohm"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"stator_resistance_in_spec": Signal(name="stator_resistance_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.7 (CH-001)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# Register new models.
+MODEL_REGISTRY["steering_sensor_input_voltage"] = SteeringSensorInputVoltageModel()
+MODEL_REGISTRY["slant_detection_switch"] = SlantDetectionSwitchModel()
+MODEL_REGISTRY["stator_resistance"] = StatorResistanceModel()

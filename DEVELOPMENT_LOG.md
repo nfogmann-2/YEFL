@@ -211,3 +211,9 @@
 - Added 9 new documented-spec models to `yefl/simulation_models.py`: APS voltage, cam position sensor, stator peak voltage, speed sensor pulse, ignition coil resistance, injector coil resistance, thermoswitch continuity, oil pressure switch, fuel sender resistance.
 - Added `tests/test_simulation_models_extra2.py` (27 tests). The suite is now 143 tests, OK.
 - No firmware execution; native emulation remains blocked.
+
+## 2026-12-02 - Simulation models expanded (steering, slant, stator resistance)
+
+- Added `SteeringSensorInputVoltageModel` (2010 only, 4.75-5.25 V), `SlantDetectionSwitchModel` (2005 only, 4.18-5.10 V), `StatorResistanceModel` (0.23-0.29 ohm, both years).
+- Added `tests/test_simulation_models_extra3.py` (9 tests). The suite is now 151 tests, OK.
+- No firmware execution; native emulation remains blocked.
