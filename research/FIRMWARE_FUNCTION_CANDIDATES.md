@@ -155,3 +155,40 @@ triage aid, not a semantic assignment.
 1. Inspect the bodies of `0x036C` and `0xD9A0` for ADC-like or sensor-like idioms (shifts, masks, comparisons against documented thresholds).
 2. Compare the 6BU versions for calibration differences.
 3. Do not assign semantic names without independent evidence.
+
+
+## 9. Body inspection of top candidates (0x036C, 0xD9A0, 0x24BC)
+
+The function bodies of the top three candidates were inspected in the stored
+Ghidra inventory (6D3, sampled region).
+
+### 0x036C (1252 bytes)
+
+Constants observed: 0, 1, 2, 3, 4, 5, 6, -2, -6, 0xFFFF. Operations: table
+indexing (`ADD3 R2,fp(0x809740); ADD R2,R1; LDUH @(R2)`), `MUL` for index
+scaling, `CMP`/`BNC` threshold compares, `AND3` masking. Pattern is consistent
+with calibration-map evaluation, but no input source, table semantics, or output
+consumer could be identified. No documented sensor threshold matches the small
+integer constants (which are indices/loop bounds, not physical values).
+
+### 0xD9A0 (3186 bytes)
+
+Constants observed: -1, 1, 4, 0x198 (408), 0xE66 (3686), 0xFFFF. Operations:
+counter increment/compare (`0x809184`), `BL` to sub-routines, threshold branches,
+stores to `0x809xxx`. Pattern is consistent with a control loop or scheduler with
+persistence counters. No DTC number, sensor value, or actuator command is visible.
+
+### 0x24BC (762 bytes)
+
+Constants observed: 0x07, 0x1F, 0x30, 0x70, 0xF0, 0x1E, 0x15, 0x01, 0x05. Operations:
+`LDUB`/`STB`/`OR`/`AND`/`OR3` bit manipulation on `0x804xxx` bytes. Pattern is
+consistent with configuration/flag initialisation. No sensor or actuator identity
+is evident.
+
+### Conclusion
+
+None of the three functions contains an ADC-read idiom, a documented sensor
+threshold, or an actuator-drive pattern that can be mapped to a service-manual
+specification. Their access patterns are `CANDIDATE` (table lookup, flag init,
+control loop) but their sensor/actuator correlations remain `UNKNOWN`. No
+semantic names are assigned.

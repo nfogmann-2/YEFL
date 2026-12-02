@@ -36,15 +36,11 @@ Phase 1 evidence work is substantially complete. Remaining work: inspect candida
 
 ## Immediate actions
 
-1. **Inspect candidate function bodies for sensor/actuator idioms (next)**
-   - Examine 0x036C (calibration lookup), 0xD9A0 (control loop), 0x24BC (config init) for ADC-like or sensor-like patterns.
-   - Map to documented pins only when independently verified. Do not fabricate addresses.
-
-2. **Expand hardware interface map as evidence emerges**
+1. **Expand hardware interface map as evidence emerges (next)**
    - Add entries only when new documented evidence supports them.
    - Preserve all unresolved ambiguities.
 
-3. **Implement additional simulation models as evidence allows**
+2. **Implement additional simulation models as evidence allows**
    - Only when documented specs exist. Do not invent transfer functions.
 
 ## Do not do yet
