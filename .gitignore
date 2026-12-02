@@ -20,8 +20,9 @@ VX1100
 VX1100_2
 VX1100_burnt
 
-# Logs and editor files
-*.log
+# Original service-manual PDFs (protected research input; never commit)
+reference/manuals/*.pdf
+reference/manuals/*.PDF
 *.tmp
 *.swp
 .DS_Store

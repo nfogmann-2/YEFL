@@ -12,7 +12,7 @@ Phase 0/1: corpus control and static analysis. Core CLI works (56 tests pass). B
 
 ## Current task
 
-Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, and the `maps` hypothesis store are complete. Next active task: examine the eight low-identity shared bodies, then investigate the 81,984-byte images.
+Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, and the service-manual research integration (1,052 pages) are complete. Next active task: examine the eight low-identity shared bodies, then investigate the 81,984-byte images.
 
 ## Task status
 

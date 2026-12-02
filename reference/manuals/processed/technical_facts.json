@@ -1,0 +1,2036 @@
+{
+ "schema_version": "1.0",
+ "title": "YEFL VX service manual extraction database",
+ "generated_by": "YEFL secondary vision model — document preprocessing run",
+ "confidence_levels": [
+  "DOCUMENTED",
+  "VISUALLY_IDENTIFIED",
+  "INFERRED",
+  "UNKNOWN"
+ ],
+ "sources": [
+  {
+   "id": "S2005",
+   "file": "vx110_sport_deluxe_2005.pdf",
+   "title": "VX110 Sport / VX110 Deluxe Service Manual",
+   "part_number": "F1K-28197-ZH-C1",
+   "edition": "1st Edition, January 2005",
+   "publisher": "Yamaha Motor Co., Ltd.",
+   "pdf_pages": 704,
+   "languages": [
+    "EN",
+    "FR",
+    "DE",
+    "ES"
+   ],
+   "sha256": "be34e7b630e6d35d509549db67d4aead67b84da63923db1da69c8976c4880b96"
+  },
+  {
+   "id": "S2010",
+   "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+   "title": "VX Sport / VX Cruiser / VX Deluxe Service Manual",
+   "part_number": "F2N-28197-1M-11",
+   "lit_number": "LIT-18616-03-22",
+   "edition": "Jan. 2010",
+   "publisher": "Yamaha Motor Corporation, U.S.A.",
+   "pdf_pages": 348,
+   "languages": [
+    "EN"
+   ],
+   "sha256": "64ad0c10ff3f20fb95e7ed37d6f8f63c9433c403cb38d215c3af670f880d08a5"
+  }
+ ],
+ "facts": [
+  {
+   "id": "MD-001",
+   "category": "model",
+   "subject": "VX110 Sport",
+   "parameter": "model code",
+   "value": "Hull F1K / Engine-jet 6D3",
+   "unit": "",
+   "conditions": "",
+   "year": "2005",
+   "source": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 38,
+    "printed_page": "2-1",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "MD-002",
+   "category": "model",
+   "subject": "VX1100 (2010 variants)",
+   "parameter": "model code",
+   "value": "Hull F2N / Engine-jet 6BU",
+   "unit": "",
+   "conditions": "",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 38,
+    "printed_page": "2-1",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "MD-003",
+   "category": "model",
+   "subject": "2010 variants",
+   "parameter": "variants",
+   "value": "VX Sport (VX1100), VX Cruiser (VX1100A), VX Deluxe (VX1100B)",
+   "unit": "",
+   "conditions": "",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 1,
+    "printed_page": "cover",
+    "chapter": "front",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "MD-004",
+   "category": "model",
+   "subject": "all",
+   "parameter": "displacement",
+   "value": "1052",
+   "unit": "cm3",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 38,
+    "printed_page": "2-1",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "MD-005",
+   "category": "model",
+   "subject": "all",
+   "parameter": "bore x stroke",
+   "value": "76.0 x 58.0 (2.99 x 2.28)",
+   "unit": "mm (in)",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 38,
+    "printed_page": "2-1",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "MD-006",
+   "category": "model",
+   "subject": "all",
+   "parameter": "compression ratio",
+   "value": "11.4:1",
+   "unit": "",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 38,
+    "printed_page": "2-1",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "MD-007",
+   "category": "model",
+   "subject": "2005 Sport/Deluxe",
+   "parameter": "dry weight",
+   "value": "325",
+   "unit": "kg (lb)",
+   "conditions": "",
+   "year": "2005",
+   "source": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 38,
+    "printed_page": "2-1",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "MD-008",
+   "category": "model",
+   "subject": "2010 Sport/Cruiser/Deluxe",
+   "parameter": "dry weight",
+   "value": "334/340/337",
+   "unit": "kg (lb)",
+   "conditions": "",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 38,
+    "printed_page": "2-1",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-001",
+   "category": "ignition",
+   "subject": "all",
+   "parameter": "ignition system type",
+   "value": "TCI",
+   "unit": "",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 38,
+    "printed_page": "2-1",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-002",
+   "category": "ignition",
+   "subject": "all",
+   "parameter": "spark plug",
+   "value": "CR9EB (NGK), gap 0.7-0.8 mm (0.028-0.031 in)",
+   "unit": "",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 38,
+    "printed_page": "2-1",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-003",
+   "category": "ignition",
+   "subject": "2005",
+   "parameter": "ignition timing",
+   "value": "BTDC 5 - BTDC 35",
+   "unit": "Degree",
+   "conditions": "",
+   "year": "2005",
+   "source": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 38,
+    "printed_page": "2-1",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-004",
+   "category": "ignition",
+   "subject": "2010",
+   "parameter": "max ignition timing advance",
+   "value": "BTDC 32",
+   "unit": "Degree",
+   "conditions": "",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 38,
+    "printed_page": "2-1",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-005",
+   "category": "ignition",
+   "subject": "2010",
+   "parameter": "firing order",
+   "value": "1-2-4-3",
+   "unit": "",
+   "conditions": "",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 38,
+    "printed_page": "2-1",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-006",
+   "category": "ignition",
+   "subject": "all",
+   "parameter": "ignition coil primary resistance",
+   "value": "1.19-1.61",
+   "unit": "ohm",
+   "conditions": "at 20 C (68 F)",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 54,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-007",
+   "category": "ignition",
+   "subject": "all",
+   "parameter": "ignition coil secondary resistance",
+   "value": "8.5-11.5",
+   "unit": "kohm",
+   "conditions": "at 20 C (68 F)",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 54,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-008",
+   "category": "ignition",
+   "subject": "all",
+   "parameter": "ECM output peak voltage",
+   "value": "90 / 130 / 140",
+   "unit": "V",
+   "conditions": "loaded; cranking / 2000 / 3500 r/min; lower limit; leads B/R,B/W,B/Y,B/G each to R/Y",
+   "year": "2005",
+   "source": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 54,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-009",
+   "category": "ignition",
+   "subject": "all",
+   "parameter": "ECM output peak voltage",
+   "value": "94.0 / 120.0 / 148.0",
+   "unit": "V",
+   "conditions": "loaded; cranking / 2000 / 3500 r/min",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 43,
+    "printed_page": "2-6",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-010",
+   "category": "ignition",
+   "subject": "all",
+   "parameter": "pickup coil resistance",
+   "value": "459-561",
+   "unit": "ohm",
+   "conditions": "at 20 C (68 F); leads W/B-B/O (2010 ch7 text says W-B: ambiguity)",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 54,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-011",
+   "category": "ignition",
+   "subject": "all",
+   "parameter": "pickup coil output peak voltage",
+   "value": "8.0 / 6.9 / 19.4 / 25.1",
+   "unit": "V",
+   "conditions": "crank unloaded / crank loaded / 2000 loaded / 3500 loaded",
+   "year": "2005",
+   "source": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 54,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-012",
+   "category": "ignition",
+   "subject": "all",
+   "parameter": "pickup coil output peak voltage",
+   "value": "6.0 / 5.0 / 17.0 / 23.0",
+   "unit": "V",
+   "conditions": "crank unloaded / crank loaded / 2000 loaded / 3500 loaded",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 43,
+    "printed_page": "2-6",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "IG-013",
+   "category": "ignition",
+   "subject": "all",
+   "parameter": "cam position sensor output",
+   "value": "A>4.8, B<0.8, C>4.8",
+   "unit": "V",
+   "conditions": "screwdriver passed A->B->C; leads G/O-B/O",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 58,
+    "printed_page": "2-9",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "CH-001",
+   "category": "charging",
+   "subject": "all",
+   "parameter": "stator/lighting coil resistance",
+   "value": "0.23-0.29",
+   "unit": "ohm",
+   "conditions": "at 20 C; leads G-G",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 54,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "CH-002",
+   "category": "charging",
+   "subject": "2005",
+   "parameter": "lighting coil peak voltage",
+   "value": "7.8 / 24.5 / 41.6",
+   "unit": "V",
+   "conditions": "crank unloaded / 2000 unloaded / 3500 unloaded",
+   "year": "2005",
+   "source": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 54,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "CH-003",
+   "category": "charging",
+   "subject": "2010",
+   "parameter": "stator coil peak voltage",
+   "value": "6.0 / 26.0 / 45.0",
+   "unit": "V",
+   "conditions": "crank unloaded / 2000 unloaded / 3500 unloaded",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 44,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "CH-004",
+   "category": "charging",
+   "subject": "all",
+   "parameter": "rectifier regulator output",
+   "value": "13.0",
+   "unit": "V",
+   "conditions": "2005: 3500 unloaded; 2010: 2000+3500 loaded; leads R-B",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 54,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "CH-005",
+   "category": "charging",
+   "subject": "2005",
+   "parameter": "minimum charging current",
+   "value": "14 @ 6000",
+   "unit": "A @ r/min",
+   "conditions": "",
+   "year": "2005",
+   "source": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 54,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "CH-006",
+   "category": "charging",
+   "subject": "2010",
+   "parameter": "rectifier continuity (diode mode)",
+   "value": "0.41-0.49 / 0.77-0.85 / OL matrix",
+   "unit": "V",
+   "conditions": "5-terminal reference matrix",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 258,
+    "printed_page": "7-13",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-001",
+   "category": "sensor",
+   "subject": "TPS",
+   "parameter": "TPS1 output fully closed",
+   "value": "0.45-0.95",
+   "unit": "V",
+   "conditions": "reference data",
+   "year": "2005",
+   "source": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 56,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-002",
+   "category": "sensor",
+   "subject": "TPS",
+   "parameter": "TPS1 output fully closed",
+   "value": "0.6-0.9",
+   "unit": "V",
+   "conditions": "",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 45,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-003",
+   "category": "sensor",
+   "subject": "TPS",
+   "parameter": "TPS2 output fully open",
+   "value": "4.60-4.70",
+   "unit": "V",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 56,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-004",
+   "category": "sensor",
+   "subject": "TPS",
+   "parameter": "output difference TPS2-TPS1",
+   "value": "1.9-2.1",
+   "unit": "V",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 508,
+    "printed_page": "7-25",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-005",
+   "category": "sensor",
+   "subject": "TPS",
+   "parameter": "throttle valve angle fully closed",
+   "value": "-1.1 to 9.4",
+   "unit": "Degree",
+   "conditions": "reference data",
+   "year": "2005",
+   "source": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 506,
+    "printed_page": "7-24",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-006",
+   "category": "sensor",
+   "subject": "TPS",
+   "parameter": "throttle valve angle fully closed",
+   "value": "2.0-8.0",
+   "unit": "Degree",
+   "conditions": "",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 45,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-007",
+   "category": "sensor",
+   "subject": "TPS",
+   "parameter": "throttle valve angle fully open",
+   "value": "above 80 / more than 70",
+   "unit": "Degree",
+   "conditions": "",
+   "year": "2005/2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 508,
+    "printed_page": "7-25",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": "2005: above 80 (7-25); 2010: more than 70 (2-8/7-19)"
+  },
+  {
+   "id": "SN-008",
+   "category": "sensor",
+   "subject": "TPS",
+   "parameter": "input voltage",
+   "value": "4.75-5.25",
+   "unit": "V",
+   "conditions": "O-B/O",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 45,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-009",
+   "category": "sensor",
+   "subject": "APS",
+   "parameter": "APS1 closed / open",
+   "value": "0.50-0.90 / 3.75-4.35",
+   "unit": "V",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 56,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-010",
+   "category": "sensor",
+   "subject": "APS",
+   "parameter": "APS2 closed",
+   "value": "0.35-1.05",
+   "unit": "V",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 56,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-011",
+   "category": "sensor",
+   "subject": "APS",
+   "parameter": "APS2 open",
+   "value": "3.50-4.50 / 3.60-4.50",
+   "unit": "V",
+   "conditions": "",
+   "year": "2005/2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 56,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": "2005: 3.50-4.50; 2010: 3.60-4.50"
+  },
+  {
+   "id": "SN-012",
+   "category": "sensor",
+   "subject": "APS",
+   "parameter": "resistance APS1 term1-3 closed/open",
+   "value": "0.50-0.90 / 3.75-4.35",
+   "unit": "kohm",
+   "conditions": "at 20 C",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 266,
+    "printed_page": "7-21",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-013",
+   "category": "sensor",
+   "subject": "APS",
+   "parameter": "resistance APS2 term6-7 closed/open",
+   "value": "0.35-1.05 / 3.60-4.50",
+   "unit": "kohm",
+   "conditions": "at 20 C",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 266,
+    "printed_page": "7-21",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-014",
+   "category": "sensor",
+   "subject": "engine temperature sensor",
+   "parameter": "resistance",
+   "value": "54.2-69.0 / 3.12-3.48",
+   "unit": "kohm",
+   "conditions": "at 20 C / at 100 C; leads B/Y-B/Y",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 56,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-015",
+   "category": "sensor",
+   "subject": "engine temperature sensor",
+   "parameter": "input voltage",
+   "value": "4.75-5.25",
+   "unit": "V",
+   "conditions": "B/Y-B/O",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 44,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-016",
+   "category": "sensor",
+   "subject": "sensor assy (IAT)",
+   "parameter": "resistance",
+   "value": "5.4-6.6 / 0.29-0.39",
+   "unit": "kohm",
+   "conditions": "at 0 C / at 80 C",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 44,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-017",
+   "category": "sensor",
+   "subject": "sensor assy (MAP)",
+   "parameter": "input voltage",
+   "value": "4.75-5.25",
+   "unit": "V",
+   "conditions": "O-B/O",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 44,
+    "printed_page": "2-7",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-018",
+   "category": "sensor",
+   "subject": "thermoswitch engine",
+   "parameter": "continuity temperature",
+   "value": "ON 84-90 / OFF 70-84",
+   "unit": "C (F)",
+   "conditions": "ON 183-194 F / OFF 158-183 F",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 56,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-019",
+   "category": "sensor",
+   "subject": "thermoswitch exhaust",
+   "parameter": "continuity temperature",
+   "value": "ON 80-86 / OFF 66-80",
+   "unit": "C (F)",
+   "conditions": "ON 176-187 F / OFF 151-176 F",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 56,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-020",
+   "category": "sensor",
+   "subject": "oil pressure switch",
+   "parameter": "continuity pressure",
+   "value": "128-167 (2005) / 128-166 (2010)",
+   "unit": "kPa (kgf/cm2, psi)",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 58,
+    "printed_page": "2-9",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": "2005: 128 (1.28,18.2)-167 (1.67,23.8); 2010: 128-166 (1.28-1.66, 18.2-23.6)"
+  },
+  {
+   "id": "SN-021",
+   "category": "sensor",
+   "subject": "slant detection switch",
+   "parameter": "normal position",
+   "value": "4.18-5.10",
+   "unit": "kohm",
+   "conditions": "leads L/B-B/O; 2010 documents continuity logic instead",
+   "year": "2005",
+   "source": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 518,
+    "printed_page": "7-30",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-022",
+   "category": "sensor",
+   "subject": "speed sensor",
+   "parameter": "output pulse voltage",
+   "value": "<400 mV / >11.6 V; 2 pulses per full turn",
+   "unit": "mV/V",
+   "conditions": "leads Y-B/Y",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 566,
+    "printed_page": "7-54",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-023",
+   "category": "sensor",
+   "subject": "fuel sender",
+   "parameter": "resistance lower/upper",
+   "value": "133.5-136.5 / 5.0-7.0",
+   "unit": "ohm",
+   "conditions": "at 20 C; leads R-B (2010)",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 46,
+    "printed_page": "2-9",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-024",
+   "category": "sensor",
+   "subject": "steering sensor",
+   "parameter": "input voltage",
+   "value": "4.75-5.25",
+   "unit": "V",
+   "conditions": "O/R-B/O; leads O/R, W/L, B/O (DTC 55)",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 270,
+    "printed_page": "7-25",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "SN-025",
+   "category": "sensor",
+   "subject": "battery",
+   "parameter": "specific gravity",
+   "value": "1.28 / 1.265",
+   "unit": "",
+   "conditions": "2010: at 20 C",
+   "year": "2005/2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 39,
+    "printed_page": "2-2",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "AC-001",
+   "category": "actuator",
+   "subject": "fuel injector",
+   "parameter": "coil resistance",
+   "value": "11.5-12.5",
+   "unit": "ohm",
+   "conditions": "at 20 C",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 58,
+    "printed_page": "2-9",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "AC-002",
+   "category": "actuator",
+   "subject": "fuel injector",
+   "parameter": "input voltage",
+   "value": "12 V battery; feed R/Y; control Pu/R, Pu/B, Pu/Y, Pu/G (cyl 1-4)",
+   "unit": "",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 272,
+    "printed_page": "7-27",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "AC-003",
+   "category": "actuator",
+   "subject": "fuel pump",
+   "parameter": "fuel pressure",
+   "value": "320-327 (3.2-3.3, 46-47)",
+   "unit": "kPa (kgf/cm2, psi)",
+   "conditions": "",
+   "year": "2005",
+   "source": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 52,
+    "printed_page": "2-6",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "AC-004",
+   "category": "actuator",
+   "subject": "fuel pump",
+   "parameter": "fuel pressure",
+   "value": "319-340 (3.19-3.40, 45.4-48.4)",
+   "unit": "kPa (kgf/cm2, psi)",
+   "conditions": "",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 40,
+    "printed_page": "2-3",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "AC-005",
+   "category": "actuator",
+   "subject": "starter motor",
+   "parameter": "output / rating",
+   "value": "0.8 kW; cranking limit 30 s",
+   "unit": "",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 56,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "AC-006",
+   "category": "actuator",
+   "subject": "starter motor",
+   "parameter": "commutator diameter",
+   "value": "28.0 (limit 27.0) / 27.0-28.0",
+   "unit": "mm (in)",
+   "conditions": "",
+   "year": "2005/2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 56,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "AC-007",
+   "category": "actuator",
+   "subject": "starter motor",
+   "parameter": "brush length",
+   "value": "12.5 (wear 6.5) / 6.5-12.5",
+   "unit": "mm (in)",
+   "conditions": "",
+   "year": "2005/2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 56,
+    "printed_page": "2-8",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "AC-008",
+   "category": "actuator",
+   "subject": "main and fuel pump relay",
+   "parameter": "continuity test",
+   "value": "main: batt 2or3-1, switch 5-6/7; pump: batt 6-4, switch 7-8",
+   "unit": "",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 275,
+    "printed_page": "7-30",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "AC-009",
+   "category": "actuator",
+   "subject": "ETV relay",
+   "parameter": "continuity test",
+   "value": "2005: batt +2or3, -1, switch 4-5/6; 2010: batt +1or2, -3, switch 4-5/6",
+   "unit": "",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 268,
+    "printed_page": "7-23",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": "terminal numbering differs by year"
+  },
+  {
+   "id": "AC-010",
+   "category": "actuator",
+   "subject": "buzzer",
+   "parameter": "input voltage",
+   "value": "11.0-12.0 (L/R-B/L, 2010); test +12V R/B terminals (2005)",
+   "unit": "V",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 288,
+    "printed_page": "7-42",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "AC-011",
+   "category": "actuator",
+   "subject": "remote control receiver",
+   "parameter": "output voltage",
+   "value": "11-13 (2005) / 11.0-12.0 (2010), L/Y-ground",
+   "unit": "V",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 283,
+    "printed_page": "7-38",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "AC-012",
+   "category": "actuator",
+   "subject": "remote control transmitter",
+   "parameter": "battery",
+   "value": "CR2016, 3.0 V",
+   "unit": "",
+   "conditions": "",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 47,
+    "printed_page": "2-10",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "PW-001",
+   "category": "power",
+   "subject": "fuses",
+   "parameter": "ratings",
+   "value": "30 A main; 20 A main side; 10 A relay/pump side; 10 A ETV; 3 A remote control",
+   "unit": "",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 46,
+    "printed_page": "2-9",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "PW-002",
+   "category": "power",
+   "subject": "battery",
+   "parameter": "capacity",
+   "value": "12/19 fluid",
+   "unit": "V/Ah",
+   "conditions": "",
+   "year": "both",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 39,
+    "printed_page": "2-2",
+    "chapter": "2",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  },
+  {
+   "id": "PW-003",
+   "category": "power",
+   "subject": "ECM",
+   "parameter": "power-up after stop",
+   "value": "~30 s (wait >30 s before restart to clear codes)",
+   "unit": "",
+   "conditions": "",
+   "year": "2010",
+   "source": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 252,
+    "printed_page": "7-7",
+    "chapter": "7",
+    "figure_or_table": ""
+   },
+   "confidence": "DOCUMENTED",
+   "notes": ""
+  }
+ ],
+ "dtc_codes": [
+  {
+   "code": "01",
+   "description": "Normal",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "13",
+   "description": "Pulser/pickup coil malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "15",
+   "description": "Engine temperature sensor malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "19",
+   "description": "Battery voltage malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "23",
+   "description": "Intake air temperature sensor malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "24",
+   "description": "Cam position sensor malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "29",
+   "description": "Intake air pressure sensor malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "47",
+   "description": "Slant detection switch malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "48",
+   "description": "Incorrect data transmission",
+   "in_2005": true,
+   "in_2010": false,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": null,
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "55",
+   "description": "Steering sensor malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "112-123",
+   "description": "Electronic control throttle system malfunction (2010: 112-119,121-123)",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "124-128",
+   "description": "Throttle position sensor malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "129",
+   "description": "Electronic control throttle system malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "131-135",
+   "description": "Accelerator position sensor malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "136-139",
+   "description": "Electronic control throttle system malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "141-145",
+   "description": "Electronic control throttle system malfunction",
+   "in_2005": true,
+   "in_2010": true,
+   "source_2005": {
+    "file": "vx110_sport_deluxe_2005.pdf",
+    "pdf_page": 694,
+    "printed_page": "9-10",
+    "chapter": "9"
+   },
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "252",
+   "description": "Overheat warning",
+   "in_2005": false,
+   "in_2010": true,
+   "source_2005": null,
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  },
+  {
+   "code": "253",
+   "description": "Low oil pressure warning",
+   "in_2005": false,
+   "in_2010": true,
+   "source_2005": null,
+   "source_2010": {
+    "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+    "pdf_page": 331,
+    "printed_page": "9-6",
+    "chapter": "9"
+   },
+   "confidence": "DOCUMENTED"
+  }
+ ],
+ "color_codes": {
+  "2005": {
+   "file": "vx110_sport_deluxe_2005.pdf",
+   "pdf_page": 697,
+   "printed_page": null,
+   "chapter": "foldout legend",
+   "codes": [
+    "B",
+    "Br",
+    "G",
+    "Gy",
+    "L",
+    "O",
+    "P",
+    "R",
+    "W",
+    "Y",
+    "B/G",
+    "B/O",
+    "B/R",
+    "B/W",
+    "B/Y",
+    "G/B",
+    "G/O",
+    "G/R",
+    "G/Y",
+    "L/B",
+    "L/R",
+    "L/Y",
+    "P/G",
+    "P/W",
+    "Pu/B",
+    "Pu/G",
+    "Pu/R",
+    "Pu/Y",
+    "R/W",
+    "R/Y",
+    "W/B",
+    "W/L",
+    "W/R",
+    "Y/G",
+    "Y/W"
+   ],
+   "confidence": "DOCUMENTED"
+  },
+  "2010": {
+   "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+   "pdf_page": 344,
+   "printed_page": "A-1",
+   "chapter": "Appendix",
+   "codes": [
+    "B",
+    "Br",
+    "G",
+    "Gy",
+    "L",
+    "O",
+    "P",
+    "R",
+    "W",
+    "Y",
+    "B/G",
+    "B/L",
+    "B/O",
+    "B/R",
+    "B/W",
+    "B/Y",
+    "G/L",
+    "G/O",
+    "L/B",
+    "L/R",
+    "L/Y",
+    "O/R",
+    "O/W",
+    "P/B",
+    "P/G",
+    "P/R",
+    "P/W",
+    "Pu/B",
+    "Pu/G",
+    "Pu/R",
+    "Pu/Y",
+    "R/Y",
+    "W/B",
+    "W/L",
+    "Y/G",
+    "Y/W"
+   ],
+   "confidence": "DOCUMENTED"
+  },
+  "new_in_2010": [
+   "B/L",
+   "G/L",
+   "O/R",
+   "O/W",
+   "P/B",
+   "P/R"
+  ]
+ },
+ "ecm_pinouts": {
+  "note": "None = terminal present but no wire color labeled on diagram (likely unused).",
+  "2005_sport": {
+   "file": "vx110_sport_deluxe_2005.pdf",
+   "pdf_page": 703,
+   "chapter": "foldout",
+   "connectors": {
+    "L1_26": {
+     "1": null,
+     "2": null,
+     "3": "G/O",
+     "4": null,
+     "5": "L/B",
+     "6": "W",
+     "7": "R/Y",
+     "8": "W/B",
+     "9": null,
+     "10": null,
+     "11": null,
+     "12": null,
+     "13": null,
+     "14": "Y",
+     "15": "B/Y",
+     "16": "P/G",
+     "17": "W/L",
+     "18": null,
+     "19": null,
+     "20": "Y/G",
+     "21": "Y",
+     "22": null,
+     "23": "B/Y",
+     "24": null,
+     "25": "O",
+     "26": "O"
+    },
+    "L2_26": {
+     "1": "R/Y",
+     "8": "B/R",
+     "9": "B/W",
+     "10": "P",
+     "11": "P/W",
+     "13": "R/Y",
+     "14": "B/O",
+     "15": "B/O",
+     "16": "P",
+     "17": "P/W",
+     "18": "O",
+     "19": "R/Y",
+     "20": "B",
+     "21": "W/B",
+     "23": "O",
+     "24": "O",
+     "26": "L"
+    },
+    "M_34": {
+     "6": "Pu/R",
+     "7": "Pu/B",
+     "8": "B/G",
+     "9": "B/Y",
+     "10": "B",
+     "12": "P",
+     "15": "B",
+     "17": "B",
+     "18": "B",
+     "20": "W",
+     "25": "B",
+     "26": "G",
+     "27": "P/W",
+     "28": "Y/W",
+     "29": "L/R",
+     "30": "G",
+     "31": "Pu/G",
+     "32": "Pu/Y",
+     "33": "B/R",
+     "34": "B/W"
+    }
+   },
+   "confidence": "VISUALLY_IDENTIFIED",
+   "verification": "overlay crop MARK-ASSIGN-L1 + cross-year color match"
+  },
+  "2005_deluxe_deltas": {
+   "file": "vx110_sport_deluxe_2005.pdf",
+   "pdf_page": 704,
+   "L1": {
+    "15": "R/Y",
+    "23": "R/Y"
+   },
+   "L2": {
+    "2": "W"
+   },
+   "confidence": "VISUALLY_IDENTIFIED"
+  },
+  "2010_all_variants": {
+   "file": "vx110_sport_deluxe_cruiser_2010.pdf",
+   "pdf_page": 347,
+   "alt_pdf_page": 348,
+   "numbering": "continuous 1-86",
+   "terminals": {
+    "1": "B/O",
+    "2": "B/O",
+    "4": "B/O",
+    "5": "B/O",
+    "6": "B/O",
+    "7": "R/Y",
+    "8": "W/B",
+    "14": "Y",
+    "15": "B/Y",
+    "16": "P/G",
+    "17": "W/L",
+    "20": "Y/G",
+    "21": "Y",
+    "25": "O/R",
+    "26": "O",
+    "27": "R/Y",
+    "28": "W",
+    "34": "B/R",
+    "35": "B/W",
+    "36": "P/R",
+    "37": "P/W",
+    "39": "R/Y",
+    "40": "B/O",
+    "41": "B/O",
+    "42": "P",
+    "43": "P/B",
+    "44": "O",
+    "45": "R/Y",
+    "46": "B",
+    "47": "W/B",
+    "49": "O/R",
+    "50": "O/W",
+    "58": "Pu/R",
+    "59": "Pu/B",
+    "60": "B/G",
+    "61": "B/Y",
+    "62": "B",
+    "64": "P",
+    "67": "B",
+    "69": "B",
+    "70": "B",
+    "72": "W",
+    "77": "B",
+    "78": "G",
+    "79": "P/W",
+    "80": "Y/W",
+    "81": "L/R",
+    "82": "G/L",
+    "83": "Pu/G",
+    "84": "Pu/Y",
+    "85": "B/R",
+    "86": "B/W"
+   },
+   "confidence": "VISUALLY_IDENTIFIED",
+   "verification": "cross-year offset match vs 2005 (L1=1-26, L2=27-52, M=53-86)"
+  },
+  "cross_year_mapping": {
+   "L1": "1-26 = 1-26",
+   "L2": "1-26 = 27-52 (+26)",
+   "M": "1-34 = 53-86 (+52)",
+   "confidence": "INFERRED",
+   "evidence": ">=10 pin color matches per connector"
+  },
+  "documented_circuits_2010": {
+   "TPS": {
+    "TB1": {
+     "color": "G",
+     "ecm": 78
+    },
+    "TB2": {
+     "color": "L",
+     "ecm": 52
+    },
+    "TB3": {
+     "color": "B/O",
+     "ecm": 41
+    },
+    "TB4": {
+     "color": "P",
+     "ecm": 42
+    },
+    "TB5": {
+     "color": "O",
+     "ecm": 44
+    },
+    "TB6": {
+     "color": "P/B",
+     "ecm": 43
+    },
+    "confidence": "INFERRED pairing / DOCUMENTED colors",
+    "source": {
+     "pdf_page": 265,
+     "printed_page": "7-19"
+    }
+   },
+   "APS": {
+    "A1": {
+     "color": "B/R",
+     "ecm": 34
+    },
+    "A2": {
+     "color": "O/R",
+     "ecm": 49
+    },
+    "A3": {
+     "color": "P/R",
+     "ecm": 36
+    },
+    "A6": {
+     "color": "P/W",
+     "ecm": 37
+    },
+    "A7": {
+     "color": "B/W",
+     "ecm": 35
+    },
+    "A8": {
+     "color": "O/W",
+     "ecm": 50
+    },
+    "confidence": "INFERRED pairing / DOCUMENTED colors",
+    "source": {
+     "pdf_page": 267,
+     "printed_page": "7-22"
+    },
+    "ambiguity": "ch7 figure lists ECM numbers sequentially which conflicts with colors; color-based pairing used"
+   },
+   "ECM_power": {
+    "terminal": 53,
+    "value": "12 V battery to ground",
+    "confidence": "DOCUMENTED",
+    "source": {
+     "pdf_page": 271,
+     "printed_page": "7-26"
+    }
+   },
+   "ECM_grounds_candidate": {
+    "terminals": [
+     46,
+     62,
+     67,
+     70
+    ],
+    "color": "B",
+    "confidence": "INFERRED",
+    "source": {
+     "pdf_page": 271,
+     "printed_page": "7-26"
+    }
+   },
+   "ignition_coils": {
+    "cyl1": "B/R",
+    "cyl2": "B/W",
+    "cyl3": "B/Y",
+    "cyl4": "B/G",
+    "common_feed": "R/Y",
+    "confidence": "DOCUMENTED",
+    "source": {
+     "pdf_page": 255,
+     "printed_page": "7-10"
+    }
+   },
+   "injectors": {
+    "cyl1": "Pu/R",
+    "cyl2": "Pu/B",
+    "cyl3": "Pu/Y",
+    "cyl4": "Pu/G",
+    "feed": "R/Y",
+    "confidence": "DOCUMENTED",
+    "source": {
+     "pdf_page": 341,
+     "printed_page": "9-15"
+    }
+   }
+  }
+ },
+ "differences_summary_file": "MODEL_DIFFERENCES.md",
+ "related_outputs": [
+  "2005_FULL_TEXT.md",
+  "2010_FULL_TEXT.md",
+  "2005_WIRING_DIAGRAMS.md",
+  "2010_WIRING_DIAGRAMS.md",
+  "ECU_PINOUTS.md",
+  "SENSOR_SPECIFICATIONS.md",
+  "ACTUATOR_SPECIFICATIONS.md",
+  "DTC_REFERENCE.md",
+  "ELECTRICAL_SYSTEMS.md",
+  "MODEL_DIFFERENCES.md",
+  "FIGURE_AND_TABLE_INDEX.md",
+  "DOCUMENT_COVERAGE_REPORT.md",
+  "PRIMARY_MODEL_HANDOFF.md"
+ ]
+}

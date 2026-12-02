@@ -118,6 +118,7 @@
 - Fixed the ADD3 register count (Ghidra prints both operands) and LDB/LDH signed displacements.
 - Added pinning tests; the suite is now 50 tests, OK.
 - Updated `research/M32R_DECODER_CROSSCHECK.md` with the final table, counts, and 1.6% residual coverage.
+- Integrated the verified Yamaha VX1100 service-manual research (1,052 pages, 2005 + 2010) under `reference/manuals/processed/`: ECU pinouts, sensor/actuator specs, DTCs, wiring diagrams, model differences, `technical_facts.json` (67 facts, 18 DTCs, source SHA-256). All documented ambiguities preserved as `UNKNOWN`.
 
 ## 2026-12-02 — Memory-map hypothesis store (`maps` command group)
 

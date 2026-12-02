@@ -27,7 +27,7 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | Differing 6BU code bodies are M32R | IDENTIFIED | Complete `PUSH`/`RET` bodies, 816/816 `BL` targets on function entries, instruction-mix cosine 0.9998 with 6D3; see `research/M32R_BODY_COMPARISON.md` |
 | The SLEIGH decoder matches documented encodings for 39,347 checked instructions | VERIFIED | Independent decoder from Renesas/binutils encodings; 0 disagreements across all 54 sampled mnemonics in both images |
 | Random 512 KiB control does not reproduce the M32R structure | VERIFIED | Same Ghidra module, loader base, and timeout: 16 tiny fragments, 26 instructions, vector classification `UNKNOWN` |
-| Exact MCU part number and complete memory map | UNKNOWN | No PCB/label/datasheet evidence; only literal operands observed |
+| 2005 and 2010 Yamaha VX service manuals processed (1,052 pages) | IDENTIFIED | Secondary vision model: 100% page-marker verification, SHA-256 recorded, ECU pinouts, sensor/actuator specs, DTCs, wiring diagrams; see `reference/manuals/processed/PRIMARY_MODEL_HANDOFF.md` |
 | `0x200` reset target / startup sequence | CANDIDATE | Coherent M32R disassembly; not hardware-traced or manufacturer-confirmed |
 | Observed high addresses `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, `0x808000` | CANDIDATE | Literal operands in reset/init code; SFR/RAM assignment is generic M32R context, not a verified 6D3 map |
 
@@ -57,7 +57,9 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | ripnet/ghidra-m32r | https://github.com/ripnet/ghidra-m32r | Community M32R SLEIGH module | Medium; third-party, isolated, validated on synthetic bytes and cross-checked on 35,022 real instructions |
 | binutils/CGEN M32R instruction table | https://sourceware.org/cgen/gen-doc/m32r-insn.html | Independent bit-level encodings for the cross-check | High for the documented M32R subset; generated from GNU opcode definitions |
 | Local decoder cross-check | `research/M32R_DECODER_CROSSCHECK.md` | Method, encodings, 30,726-instruction result, resolved discrepancies | Local tool-derived evidence; subset coverage only |
-| Local M32R correlation note | `research/M32R_REAL_FIRMWARE_CORRELATION.md` | Real-firmware experiment and random control | Local tool-derived evidence; exact MCU remains `UNKNOWN` |
+| Local service-manual research | `reference/manuals/processed/` | 1,052 pages processed; ECU pinouts, sensor/actuator specs, DTCs, wiring diagrams, model differences | Source-provenanced; documented ambiguities preserved as `UNKNOWN` |
+| Yamaha VX110 Sport/Deluxe Service Manual (2005) | `reference/manuals/vx110_sport_deluxe_2005.pdf` (local only) | 704 pages; ECU pinout, sensor/actuator specs, DTCs, wiring diagrams | SHA-256 `be34e7b6...0b96`; not committed (protected input) |
+| Yamaha VX Sport/Cruiser/Deluxe Service Manual (2010) | `reference/manuals/vx110_sport_deluxe_cruiser_2010.pdf` (local only) | 348 pages; ECU pinout, sensor/actuator specs, DTCs, wiring diagrams | SHA-256 `64ad0c10...08a5`; not committed (protected input) |
 | Local Sport.MPC correlation note | `research/M32R_SPORT_CORRELATION.md` | 6BU image experiment, prefix caveat, comparison table | Local tool-derived evidence; differing-code confidence now `IDENTIFIED` via the body comparison |
 | Local 6BU/6D3 body comparison | `research/M32R_BODY_COMPARISON.md` | Shared/unique entries, body identity, completeness, call-graph coherence | Local tool-derived evidence; instruction boundaries remain `CANDIDATE` |
 | Local SLEIGH provenance | `research/M32R_SLEIGH_PROVENANCE.md` | Module hashes, language ID, caveats | Local record of the isolated module |

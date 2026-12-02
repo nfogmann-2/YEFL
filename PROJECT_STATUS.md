@@ -36,6 +36,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - Compared the 6BU and 6D3 images outside their shared `0x22E` prefix: 187 shared function entries (140 byte-identical bodies, mean identity 0.9475), 47 differing shared bodies that are complete `PUSH`…`RET` functions in both images, 816/816 (6BU) and 830/830 (6D3) `BL` targets landing on function entries, and instruction-mix cosine 0.9998. Added `tools/m32r_body_compare.py` and `tests/test_body_compare.py`.
 - Extended the independent decoder to `ADDI`, `CMP`, `CMPI`, `BEQ`, `BNE`, `SETH`, `BEQZ`, `BNEZ`, `BC`, `BNC`, `BRA`, and `BL` in both 8- and 24-bit forms: 35,022 checked instructions, 0 disagreements (up from 30,726). The two latent register bugs in the new branch forms (register in `r2`, not `r1`) were fixed before any Ghidra result changed.
 - Implemented the `maps` hypothesis store (`yefl/maps.py`, `maps` CLI group with `add`/`list`/`show`/`revise`/`reject`/`seed`): versioned revisions, evidence, confidence, competing hypotheses, and seeded observed addresses for both 6D3 and 6BU. Added `tests/test_maps.py` (6 tests).
+- Integrated the verified Yamaha VX1100 service-manual research (1,052 pages, 2005 + 2010) under `reference/manuals/processed/`: ECU pinouts, sensor/actuator specs, DTCs, wiring diagrams, model differences, `technical_facts.json` (67 facts, 18 DTCs, source SHA-256). All documented ambiguities preserved as `UNKNOWN`.
 
 ## Current evidence
 

@@ -36,7 +36,7 @@
 23. **`0x3FF64` identity strings are image labels, not integrity proof.** They show which part an image claims to be; they do not prove the image is stock or unmodified.
 24. **The 81,984-byte pair shares a 489-byte tail.** The two images differ in 80,927 bytes yet are byte-identical from `0x13E57` to the end. A shared trailer, a fixed-keystream cipher over identical plaintext, and coincidence are all still possible; resolution is `UNKNOWN`.
 25. **A prior Ghidra 12.2 download was invalid.** The 107,769,856-byte archive was truncated; it is quarantined as `*.zip.partial`. Current public Ghidra has no core M32R module, so 12.1.4 remains the working tool.
-26. **The 6BU/6D3 correlation shares a prefix, but the differing bodies were compared separately.** The first difference between `Sport.MPC` and `VX1100.MPC` is at `0x22E`. The identical vector table and reset code cannot by themselves prove the differing 6BU code; the separate body comparison does (see `research/M32R_BODY_COMPARISON.md`), raising it to `IDENTIFIED`. Instruction boundaries still come from the SLEIGH module and remain `CANDIDATE`.
+27. **Service-manual ambiguities preserved.** The integrated VX service-manual research (see `reference/manuals/processed/PRIMARY_MODEL_HANDOFF.md` §7) documents unresolved items: APS ECM pairing conflict (2010), ECM L1 color differences (2005 vs 2010), pickup-resistance measurement-point ambiguity, partially decoded symbol-font glyphs, un-extracted 2005 Trouble Analysis Chart dots, untraced joint couplers 1–3, and unknown 2005 steering-sensor lead colors. These remain `UNKNOWN`; do not infer.
 
 ## Resolution status
 
