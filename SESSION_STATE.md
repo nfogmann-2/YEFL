@@ -1,0 +1,88 @@
+# Session State
+
+**Last updated:** 2026-12-02T04:40:00+03:00  
+**Current launch ID:** SESSION-20261202-001  
+**Previous launch ID:** SESSION-20261202-000 (unrecorded; reconstructed from files)  
+**Project root:** `C:\Users\NFogmann\Documents\YEFL`  
+**Protected corpus:** `C:\Users\NFogmann\Documents\DUMPS` (read-only, unchanged)
+
+## Current milestone
+
+Phase 0/1: corpus control and static analysis. Core CLI works (37 tests pass). `VX1100.MPC` is `IDENTIFIED` as M32R-family big-endian; exact MCU and full memory map remain unverified. Native emulation stays blocked.
+
+## Current task
+
+Recovery and reconciliation complete. Next active task: extend the guarded M32R correlation to `Sport.MPC` (now identified by embedded string as `6BU-8591A-00`, a later VX1100 ECU assembly), and cross-check the decoder independently.
+
+## Task status
+
+| Item | Status |
+| --- | --- |
+| Startup recovery / state reconstruction | VERIFIED |
+| Tests | VERIFIED (37 pass, 2026-12-02) |
+| Protected corpus hashes | VERIFIED unchanged |
+| SQLite integrity | VERIFIED (`quick_check` = ok) |
+| Git worktree | CLEAN except ignored artifacts; HEAD `7412509` |
+| Undocumented prior analysis | RECOVERED (see session record) |
+| Ghidra 12.2 download | FAILED / quarantined (corrupt 107 MB partial) |
+| Sport.MPC M32R correlation | NOT_STARTED (next) |
+| Decoder independent cross-check | NOT_STARTED |
+| 81,984-byte image interpretation | BLOCKED / UNKNOWN |
+
+## Last successful operation
+
+Verified all five source SHA-256 values, ran the full test suite (37 pass), checked SQLite integrity, and confirmed Ghidra 12.1.4 + isolated M32R module are still provisioned.
+
+## Last failed operation
+
+A previous, undocumented session attempted to download Ghidra 12.2 (`ghidra_12.2_PUBLIC_20261016.zip`). The download stopped at 107,769,856 bytes and is not a valid ZIP. It was renamed to `tools/downloads/ghidra_12.2_PUBLIC_20261016.zip.partial`. No analysis depended on it.
+
+## Last verified build/test result
+
+`python -m unittest discover -s tests` → 37 tests, OK. No build step (pure Python).
+
+## Repository state
+
+- HEAD `7412509` ("Correlate M32R evidence and document guarded Ghidra experiments").
+- No modified tracked files.
+- Git-ignored artifacts present: `data/yefl.db`, `workspace/reports/`, `workspace/analysis/`, Ghidra distribution, M32R module.
+- Newly added persistent-state files: `SESSION_STATE.md`, `FIRMWARE_MODIFICATION_LOG.md`, `history/`, `research/FIRMWARE_IDENTIFIERS.md`.
+
+## Firmware analysis state
+
+| Firmware | Size | Identifier string | Architecture |
+| --- | ---: | --- | --- |
+| `VX1100.MPC` / `VX1100_burnt` | 524,288 | `6D38591AB0` @ `0x3FF64`, `HAD124` @ `0x3FFFA` | M32R big-endian `IDENTIFIED` |
+| `Sport.MPC` | 524,288 | `6BU8591A00` @ `0x3FF64`, `HAD187` @ `0x3FFFA` | M32R not yet correlated |
+| `VX1100` | 81,984 | none | `UNKNOWN` |
+| `VX1100_2` | 81,984 | none | `UNKNOWN` |
+
+## Research state
+
+Public parts sources confirm `6D3-8591A-*` and `6BU-8591A-*` are Yamaha VX1100 ECU assemblies from different model-year ranges. Both embedded strings match the Yamaha part-number format. No exact MCU evidence.
+
+## Active blockers
+
+- No exact MCU part number, full memory map, or hardware-traced reset behaviour.
+- `Sport.MPC` lacks the guarded correlation pass.
+- 81,984-byte images remain opaque; shared 489-byte tail is unexplained.
+- Third-party SLEIGH module only partially validated.
+
+## Pending experiments
+
+1. Guarded Ghidra M32R correlation on `Sport.MPC` (explicit + vector targets), compare with `VX1100.MPC`.
+2. Independent decoder cross-check of the ten most frequent instructions.
+3. `maps` command group for versioned memory-map hypotheses.
+4. Container/compression/encryption tests for the 81,984-byte pair (without claiming a result).
+
+## Next action
+
+Run the guarded correlation on `Sport.MPC` (`FW-5675CD818B25`) using the existing `ghidra analyze` path, then compare vector density, reset target, prologues, and high operands against `FW-F1ABD4C9AC6B`. Record results as `UNKNOWN` raw evidence with separately scored correlation.
+
+## Recovery instructions
+
+1. Read `AGENTS.md`, `PROJECT_STATUS.md`, this file, `NEXT_TASK.md`.
+2. Confirm source hashes against `RESOURCE_MANAGEMENT.md`.
+3. Run `python -m unittest discover -s tests`.
+4. Check `git status` and `history/checkpoints/CP-20261202-001.md`.
+5. Resume at "Next action"; do not restart earlier phases.

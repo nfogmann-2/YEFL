@@ -1,6 +1,6 @@
 # Project Status
 
-**As of:** 2026-12-02  
+**As of:** 2026-12-02 (SESSION-20261202-001)  
 **Workspace:** `C:\Users\NFogmann\Documents\YEFL`  
 **Protected corpus:** `C:\Users\NFogmann\Documents\DUMPS` (read-only)
 
@@ -26,6 +26,10 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - `architecture identify FW-F1ABD4C9AC6B` now reports `overall_confidence: IDENTIFIED`, instruction set `M32R` big-endian, `mcu: null`, memory map `CANDIDATE`.
 - Source hashes rechecked after all operations and unchanged.
 - Git repository initialized; initial commit `b0dfd09` created.
+- Recovered an undocumented prior analysis pass and created the previously missing `SESSION_STATE.md`, `FIRMWARE_MODIFICATION_LOG.md`, and `history/` tree.
+- Located embedded part-number strings: `VX1100.MPC` = `6D38591AB0` at `0x3FF64` and `HAD124` at `0x3FFFA`; `Sport.MPC` = `6BU8591A00` at `0x3FF64` and `HAD187` at `0x3FFFA`.
+- Cross-checked both strings against public Yamaha parts listings: both are VX1100 ECU assemblies (`6D3-8591A-B0` and `6BU-8591A-00`), from different model-year ranges.
+- Quarantined a corrupt partial Ghidra 12.2 download; current public Ghidra still has no core M32R module.
 
 ## Current evidence
 
@@ -35,6 +39,9 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 | `VX1100.MPC` and `VX1100_burnt` are byte-identical | VERIFIED |
 | 524,288-byte images are low-entropy with structured prefixes | VERIFIED |
 | 81,984-byte images are near-uniform high entropy with shared first 64 bytes | VERIFIED |
+| `VX1100.MPC` embeds the part identifier `6D3-8591A-B0` | IDENTIFIED | Literal ASCII `6D38591AB0` at file offset `0x3FF64`; matches a Yamaha VX1100 ECU assembly in public catalogues |
+| `Sport.MPC` embeds the part identifier `6BU-8591A-00` | IDENTIFIED | Literal ASCII `6BU8591A00` at `0x3FF64`; matches a later Yamaha VX1100 ECU assembly |
+| `0x3FFFA` is an ASCII identification field | IDENTIFIED | Literal `HAD124` / `HAD187`; exact calibration/version semantics remain `CANDIDATE` |
 | `VX1100.MPC` contains M32R-family big-endian instruction encodings | IDENTIFIED |
 | Random 512 KiB control does not reproduce the M32R structure | VERIFIED |
 | Reset target `0x0 -> BRA 0x200` and coherent startup sequence | CANDIDATE |
@@ -46,7 +53,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 ## Active / not yet implemented
 
 - Cross-check the third-party M32R decoding with a second independent decoder or manual review.
-- Extend the correlation to `Sport.MPC` and compare startup/vector structure across images.
+- Extend the correlation to `Sport.MPC` (6BU-8591A-00) and compare startup/vector structure across the two part numbers.
 - Verify whether the 81,984-byte images are containers, encrypted payloads, or another address space.
 - Memory map and calibration table identification; keep `0x3FFFA` as a calibration-number candidate only.
 - Model-based simulation design (separate from native emulation).

@@ -13,6 +13,12 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | Exact 6D3 MCU part number is unknown | UNKNOWN | No public teardown, board marking, or manufacturer document found |
 | Some `6D3-8591A-10/-12/-B0` definitions are marketed as Mitsubishi 512 KB Yamaha | CANDIDATE | Aftermarket XDF seller listings |
 | `0x3FFFA` is a calibration-number address for Mitsubishi 512 KB Yamaha definitions | POSSIBLE | Aftermarket identification page; not a boot vector |
+| `VX1100.MPC` embeds `6D38591AB0` at `0x3FF64` | VERIFIED | Local byte observation |
+| `Sport.MPC` embeds `6BU8591A00` at `0x3FF64` | VERIFIED | Local byte observation |
+| `6D38591AB0` maps to Yamaha `6D3-8591A-B0` | IDENTIFIED | Ten-character Yamaha part format plus public VX1100 parts listings |
+| `6BU8591A00` maps to Yamaha `6BU-8591A-00` | IDENTIFIED | Ten-character Yamaha part format plus public VX1100 parts listings |
+| `0x3FFFA` holds ASCII `HAD124` / `HAD187` | VERIFIED | Local byte observation; field semantics `CANDIDATE` |
+| The corpus spans two VX1100 part numbers (6D3 and 6BU) | IDENTIFIED | Embedded strings plus public catalogue fitment |
 | Core Ghidra 12.1.4 includes V850, SuperH, SuperH4, M16C but no M32R | VERIFIED | Bundled Ghidra processor directory check |
 | Community M32R SLEIGH support exists | POSSIBLE | Public GitHub repository; isolated and locally validated on synthetic bytes |
 | `VX1100.MPC` contains M32R-family big-endian instruction encodings | IDENTIFIED | Local correlation: 94/128 documented `BRA` words, reset `BRA 0x200`, coherent reset sequence, 14 `PUSH R14` targets, 6 `PUSH`/`RET` bodies |
@@ -36,9 +42,14 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | MMS-Flasher documentation | https://ms-group.pl/wp-content/uploads/2023/07/MMS-Flasher.pdf | Mitsubishi M32R CPU context | Medium; family context only |
 | OldSkullTuning Mitsubishi 512 KB Yamaha Jet Ski | https://oldskulltuning.shop/collections/mitsubishi-512kb-yamaha-jet-ski | `-10`, `-12`, `-B0` XDF listings | Medium; aftermarket seller |
 | OldSkullTuning calibration identification | https://oldskulltuning.shop/pages/calibration-numbers-identification | `0x3FFFA` calibration-number claim | Medium/possible; not a vector |
+| PartsPak `6BU-8591A-00-00` | https://www.partspak.com/yamaha/products/6bu-8591a-00-00-engine-control-unit | Confirms 6BU is a Yamaha VX1100 ECU assembly (2010–2011 fitment) | Medium-high; OEM-parts seller |
+| Yamaha Online Parts `6BU-8591A-A0-00` | https://yamahaonlineparts.com/products/yamaha-6bu-8591a-a0-00-engine-control-unit-assembly | 6BU ECU family exists | Medium-high; seller page |
+| PartsVu `6D3-8591A-00-00` | https://partsvu.com/products/yamaha-engine-control-unit-assy-6d3-8591a-00-00 | 6D3 is a VX1100 / VX Sport ECU assembly | Medium-high; seller page |
+| Yamaha Online Parts `6D3-8591A-00-00` | https://yamahaonlineparts.com/products/yamaha-6d3-8591a-00-00-engine-control-unit-assembly | 6D3 ECU family exists | Medium-high; seller page |
+| Local identifier note | `research/FIRMWARE_IDENTIFIERS.md` | Exact offsets, byte context, and part-number cross-check | Local observation plus public catalogue match |
 | Renesas M32R Family Software Manual | https://www.renesas.com/en/document/mas/m32r-family-software-manual | M32R register architecture and instruction encodings | High for M32R, not for 6D3 identity |
 | Mitsubishi M32R Family User's Manual (1996) | https://bitsavers.trailing-edge.com/components/mitsubishi/M32/M32R_Family_Users_Manual_199601.pdf | Instruction formats, parallel/alignment `NOP` (`0xF000`) | High for M32R, not for 6D3 identity |
-| Ghidra processors | https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors | Core processor module check | High, verified locally against 12.1.4 |
+| Ghidra processors | https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors | Core processor module check | High; verified locally against 12.1.4 and rechecked on 2026-12-02: no core M32R directory |
 | ripnet/ghidra-m32r | https://github.com/ripnet/ghidra-m32r | Community M32R SLEIGH module | Medium; third-party, isolated, validated on synthetic documented bytes only |
 | Local M32R correlation note | `research/M32R_REAL_FIRMWARE_CORRELATION.md` | Real-firmware experiment and random control | Local tool-derived evidence; exact MCU remains `UNKNOWN` |
 | Local SLEIGH provenance | `research/M32R_SLEIGH_PROVENANCE.md` | Module hashes, language ID, caveats | Local record of the isolated module |

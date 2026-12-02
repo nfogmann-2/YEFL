@@ -2,11 +2,11 @@
 
 ## Evidence limitations
 
-1. **Instruction-set confidence is file-specific.** `VX1100.MPC` is `IDENTIFIED` as M32R-family big-endian from correlated local evidence. `Sport.MPC` has not yet been through the same correlation, and the 81,984-byte images remain `UNKNOWN`.
+1. **Instruction-set confidence is file-specific.** `VX1100.MPC` is `IDENTIFIED` as M32R-family big-endian from correlated local evidence. `Sport.MPC` has not yet been through the same correlation, and the 81,984-byte images remain `UNKNOWN`. `Sport.MPC` embeds the different part identifier `6BU-8591A-00`, so the 6D3 result cannot be inherited by assumption.
 2. **No exact MCU part number.** Public sources identify Mitsubishi/Melco context but not a specific chip on a 6D3 PCB. `architecture identify` therefore keeps `mcu: null`.
 3. **No verified full memory map.** Observed operands such as `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, and `0x808000` are labelled `CANDIDATE`. SFR/RAM assignment comes from the module's generic M32R context, not a 6D3 map.
 4. **Reset/startup semantics are not hardware-traced.** `0x0 -> BRA 0x200` and the init sequence are coherent disassembly, not verified reset behaviour.
-5. **`0x3FFFA` remains a candidate.** It is a public aftermarket calibration-number candidate for some 512 KB Mitsubishi Yamaha definitions, not a proven vector.
+5. **`0x3FFFA` is an identifier field with unproven semantics.** Local bytes are ASCII `HAD124` (`VX1100.MPC`) and `HAD187` (`Sport.MPC`). The location is `IDENTIFIED` as a string field, but whether it is a calibration code, software level, or build tag remains `CANDIDATE`. It is not a vector.
 6. **High-entropy images are opaque.** The 81,984-byte `VX1100`/`VX1100_2` files resist string and vector heuristics; a container, encryption, or compression layer remains possible.
 7. **Vector heuristics are assumption-bound.** Plausible BRA targets are accepted only when they fall inside the image; this depends on the chosen load base of `0x00000000`.
 8. **Pointer candidates are assumption-bound.** They depend on the image size and alignment used by the classifier.
@@ -29,6 +29,13 @@
 19. `data/` and `workspace/` are ignored by Git; reports and databases must be regenerated when cloning.
 20. `tools/downloads/`, `tools/ghidra/`, and `tools/experiments/` are ignored; Ghidra and the M32R module must be re-provisioned for Ghidra commands.
 21. The S-record and Intel HEX parsers are strict; unsupported record types fail with `FormatError`.
+
+## Recovery additions (2026-12-02)
+
+22. **The corpus spans two part numbers.** `VX1100.MPC` embeds `6D3-8591A-B0`; `Sport.MPC` embeds `6BU-8591A-00`. Both are VX1100 ECU assemblies in public catalogues, but they are different parts and may differ in code, calibration, and memory layout.
+23. **`0x3FF64` identity strings are image labels, not integrity proof.** They show which part an image claims to be; they do not prove the image is stock or unmodified.
+24. **The 81,984-byte pair shares a 489-byte tail.** The two images differ in 80,927 bytes yet are byte-identical from `0x13E57` to the end. A shared trailer, a fixed-keystream cipher over identical plaintext, and coincidence are all still possible; resolution is `UNKNOWN`.
+25. **A prior Ghidra 12.2 download was invalid.** The 107,769,856-byte archive was truncated; it is quarantined as `*.zip.partial`. Current public Ghidra has no core M32R module, so 12.1.4 remains the working tool.
 
 ## Resolution status
 

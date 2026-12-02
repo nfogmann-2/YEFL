@@ -61,3 +61,14 @@
 - Updated `architecture identify` to correlate vector structure with the stored `ghidra_inventory`; the instruction set is now `IDENTIFIED` as M32R big-endian, `mcu` remains `null`, the memory map remains `CANDIDATE`, and native emulation remains blocked.
 - Documented the experiment, control, confidence table, and limitations in `research/M32R_REAL_FIRMWARE_CORRELATION.md`.
 - Added regression tests for `BRA` decoding, vector classification, correlation promotion gates, random-byte rejection, Ghidra target forwarding, vector-target extraction, CLI target parsing, and synthetic M32R verification. Result: 37 tests pass.
+
+## 2026-12-02 — Recovery of undocumented work and firmware identification
+
+- Recovered an undocumented prior analysis pass (`workspace/analysis/inspect.py`, `deep1.py`, `deep2.py`) that had run after the last commit but was never recorded. No source file was modified by that pass.
+- Located the embedded part-number block at `0x3FF64`: `VX1100.MPC` = `6D38591AB0`, `Sport.MPC` = `6BU8591A00`. Both are ten-character ASCII strings in Yamaha ECU part-number format.
+- Located an ASCII identifier at the last six bytes (`0x3FFFA`): `HAD124` in `VX1100.MPC`, `HAD187` in `Sport.MPC`. This supports `0x3FFFA` as an identifier field; its exact semantics remain `CANDIDATE`.
+- Cross-checked the strings against public Yamaha parts listings: `6D3-8591A-B0` and `6BU-8591A-00` are both VX1100 ECU assemblies from different model-year ranges. `Sport.MPC` is therefore a 6BU image and must not inherit the 6D3 map.
+- Quantified the 81,984-byte pair: 80,927 differing bytes, identical first 10 bytes, identical final 489 bytes starting at `0x13E57`, entropy 7.9975. Interpretation remains `UNKNOWN`.
+- Found an invalid 107,769,856-byte Ghidra 12.2 download left by the interrupted session; renamed it `*.zip.partial` and recorded the failure. Current public Ghidra still has no core M32R module, so 12.1.4 remains in use.
+- Created the missing persistent-state files (`SESSION_STATE.md`, `FIRMWARE_MODIFICATION_LOG.md`), the `history/` tree, and `research/FIRMWARE_IDENTIFIERS.md`.
+- Verification: 37 tests pass, SQLite `quick_check` ok, all five source hashes unchanged.

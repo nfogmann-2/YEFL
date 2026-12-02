@@ -24,6 +24,8 @@ These hashes were rechecked after all analysis on 2026-12-02; no original was mo
 - `tools/ghidra_scripts/` — project-authored Ghidra script that is safe to commit.
 - `research/M32R_SLEIGH_PROVENANCE.md` — third-party module commit and file hashes.
 - `research/M32R_REAL_FIRMWARE_CORRELATION.md` — real-firmware experiment and random-control record.
+- `research/FIRMWARE_IDENTIFIERS.md` — embedded part-number/identifier offsets and public cross-check.
+- `history/` — session, checkpoint, experiment, failure, and recovery records (small text files, safe to commit).
 - `workspace/reports/ghidra_FW-F1ABD4C9AC6B_*.json` — generated real-firmware inventory, Git-ignored.
 - `workspace/reports/ghidra_control_random_512k.json` — generated control inventory, Git-ignored.
 
@@ -40,6 +42,7 @@ These hashes were rechecked after all analysis on 2026-12-02; no original was mo
 - Archive SHA-256: `DDAC49F903DA9D5BAC833E5CC79395098B9C33CFD3279BE5F31BD00387D2D4DB`.
 - Extracted distribution: `tools/ghidra/ghidra_12.1.4_PUBLIC/`.
 - Both locations are Git-ignored to keep the repository small.
+- Invalid partial download: `tools/downloads/ghidra_12.2_PUBLIC_20261016.zip.partial` (107,769,856 bytes, SHA-256 `1C9CFD98822368263EC7F409D6EF7D5CBC6848C7651DFC494E3DC9CF8E2DB679`). It is not a valid ZIP and is not used. See `history/failures/2026-12-02-ghidra-12.2-partial-download.md`.
 
 ## Compute budget
 
