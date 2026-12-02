@@ -63,6 +63,7 @@ python -m yefl --json ghidra analyze FW-F1ABD4C9AC6B --processor m32r:2:default 
 | `binary` | `entropy`, `strings`, `parse-format` | General binary utilities |
 | `report` | `generate` | Markdown, JSON and CSV reports |
 | `maps` | `add`, `list`, `show`, `revise`, `reject`, `seed` | Versioned memory-map hypotheses (never verified facts) |
+| `simulate` | `describe`, `validate` | Model-based simulation interface (no firmware execution) |
 
 ## Tests
 

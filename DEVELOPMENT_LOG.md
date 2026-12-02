@@ -142,3 +142,10 @@
 - Added `simulate` CLI group (`describe`, `validate`) and `research/MODEL_BASED_SIMULATION_DESIGN.md`.
 - Added `tests/test_simulation.py` (8 tests). The suite is now 64 tests, OK.
 - The interface consumes named signals and calibration tables only; it does not execute firmware. Native emulation remains blocked.
+
+## 2026-12-02 - Source-backed hardware interface map
+
+- Created `research/HARDWARE_INTERFACE_MAP.json` (52 documented pins, 12 signals, connector mapping, unresolved list, firmware correlation explicitly `NOT_ATTEMPTED`).
+- Created `research/HARDWARE_INTERFACE_MAP.md` and `research/ECU_SIGNAL_CORRELATION.md`.
+- No firmware offsets, register addresses, or peripheral assignments were fabricated; all correlations remain `UNKNOWN`.
+- Added `tests/test_hardware_map.py` (9 tests). The suite is now 73 tests, OK.

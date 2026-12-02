@@ -27,6 +27,7 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | Differing 6BU code bodies are M32R | IDENTIFIED | Complete `PUSH`/`RET` bodies, 816/816 `BL` targets on function entries, instruction-mix cosine 0.9998 with 6D3; see `research/M32R_BODY_COMPARISON.md` |
 | The SLEIGH decoder matches documented encodings for 39,347 checked instructions | VERIFIED | Independent decoder from Renesas/binutils encodings; 0 disagreements across all 54 sampled mnemonics in both images |
 | 81,984-byte image pair analysed | VERIFIED (measurements) / UNKNOWN (interpretation) | Shared 10-byte prefix, 59-byte run, 489-byte suffix; 80,927 differing bytes; no standard magic, no zlib, no periodicity; see `research/EIGHTY_ONE_KB_IMAGES.md` |
+| Hardware interface map | `research/HARDWARE_INTERFACE_MAP.json` | 52 documented pins, 12 signals, connector mapping, unresolved list | Source-backed; no firmware correlations claimed |
 | 2005 and 2010 Yamaha VX service manuals processed (1,052 pages) | IDENTIFIED | Secondary vision model: 100% page-marker verification, SHA-256 recorded, ECU pinouts, sensor/actuator specs, DTCs, wiring diagrams; see `reference/manuals/processed/PRIMARY_MODEL_HANDOFF.md` |
 | `0x200` reset target / startup sequence | CANDIDATE | Coherent M32R disassembly; not hardware-traced or manufacturer-confirmed |
 | Observed high addresses `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, `0x808000` | CANDIDATE | Literal operands in reset/init code; SFR/RAM assignment is generic M32R context, not a verified 6D3 map |

@@ -12,7 +12,7 @@ Phase 0/1: corpus control and static analysis. Core CLI works (64 tests pass). B
 
 ## Current task
 
-Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, and the 81,984-byte image analysis are complete. Next active task: correlate documented ECU pinouts with firmware research (hardware interface map).
+Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, the 81,984-byte image analysis, and the hardware interface map are complete. Next active task: implement model-based simulation models (TPS/fuel-pressure/pickup) using the hardware interface map.
 
 ## Task status
 
@@ -30,6 +30,7 @@ Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 r
 | 6BU vs 6D3 body comparison | VERIFIED for the comparison; differing 6BU bodies `IDENTIFIED` as M32R |
 | `maps` hypothesis store | COMPLETED / VERIFIED (6 tests; seeded 10 hypotheses each for 6D3 and 6BU) |
 | Model-based simulation interface | COMPLETED / VERIFIED (design + `yefl/simulation.py` + 8 tests) |
+| Hardware interface map | COMPLETED / VERIFIED (52 pins, 12 signals, 10 unresolved; no firmware correlations claimed) |
 
 ## Last successful operation
 
@@ -75,9 +76,9 @@ Public parts sources confirm `6D3-8591A-*` and `6BU-8591A-*` are Yamaha VX1100 E
 
 ## Pending experiments
 
-1. Correlate documented ECU pinouts with firmware research (hardware interface map).
-2. Identify which documented sensors/actuators map to firmware behavior.
-3. Implement model-based simulation models (TPS/fuel-pressure/pickup).
+1. Implement model-based simulation models (TPS/fuel-pressure/pickup).
+2. Correlate documented sensors/actuators to firmware behavior.
+3. Investigate the 81,984-byte images further (optional).
 
 ## Next action
 

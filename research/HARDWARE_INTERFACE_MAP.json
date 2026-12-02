@@ -1,0 +1,799 @@
+{
+  "schema_version": "1.0",
+  "title": "YEFL source-backed ECU hardware interface map",
+  "generated_by": "YEFL primary model \u2014 service manual integration",
+  "confidence_levels": [
+    "DOCUMENTED",
+    "VISUALLY_IDENTIFIED",
+    "FIRMWARE_CORRELATED",
+    "INFERRED",
+    "UNKNOWN"
+  ],
+  "sources": [
+    {
+      "id": "S2005",
+      "file": "reference/manuals/vx110_sport_deluxe_2005.pdf",
+      "sha256": "be34e7b630e6d35d509549db67d4aead67b84da63923db1da69c8976c4880b96",
+      "pdf_pages": 704,
+      "part_number": "F1K-28197-ZH-C1"
+    },
+    {
+      "id": "S2010",
+      "file": "reference/manuals/vx110_sport_deluxe_cruiser_2010.pdf",
+      "sha256": "64ad0c10ff3f20fb95e7ed37d6f8f63c9433c403cb38d215c3af670f880d08a5",
+      "pdf_pages": 348,
+      "part_number": "F2N-28197-1M-11"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "2005_L1",
+      "year": 2005,
+      "terminals": "1-26",
+      "maps_to_2010": "1-26",
+      "evidence": "colors match at 10/10 sample pins",
+      "confidence": "VISUALLY_IDENTIFIED"
+    },
+    {
+      "id": "2005_L2",
+      "year": 2005,
+      "terminals": "1-26",
+      "maps_to_2010": "27-52",
+      "evidence": "colors match at 8 pins (e.g. 2005 L2-8 B/R = 2010-34 B/R)",
+      "confidence": "VISUALLY_IDENTIFIED"
+    },
+    {
+      "id": "2005_M",
+      "year": 2005,
+      "terminals": "1-34",
+      "maps_to_2010": "53-86",
+      "evidence": "colors match at 10/10 sample pins",
+      "confidence": "VISUALLY_IDENTIFIED"
+    }
+  ],
+  "signals": [
+    {
+      "name": "TPS (Throttle Position Sensor)",
+      "category": "sensor",
+      "electrical": "closed 0.45-0.95 V (2005) / 0.6-0.9 V (2010); open >80 deg (2005) / >70 deg (2010)",
+      "source": "SENSOR_SPECIFICATIONS.md; ECU_PINOUTS.md pins 41-44",
+      "confidence": "DOCUMENTED"
+    },
+    {
+      "name": "APS (Accelerator Position Sensor)",
+      "category": "sensor",
+      "electrical": "documented in 2010 ch.7 continuity tables (ECM terminals 34-37, 49-50); 2005 APS pins not published",
+      "source": "ECU_PINOUTS.md \u00a73; 2010_WIRING_DIAGRAMS.md \u00a74.2",
+      "confidence": "VISUALLY_IDENTIFIED"
+    },
+    {
+      "name": "Pickup coil",
+      "category": "sensor",
+      "electrical": "peak voltage 8.0/6.9/19.4/25.1 V (2005) / 6.0/5.0/17.0/23.0 V (2010); resistance 155-233 ohm (2010) or 105-155 ohm (DTC13)",
+      "source": "SENSOR_SPECIFICATIONS.md; DTC_REFERENCE.md code 13",
+      "confidence": "DOCUMENTED"
+    },
+    {
+      "name": "Fuel injector control",
+      "category": "actuator",
+      "electrical": "peak voltage 110-160 V; resistance 11.5-12.5 ohm",
+      "source": "ACTUATOR_SPECIFICATIONS.md",
+      "confidence": "DOCUMENTED"
+    },
+    {
+      "name": "Ignition coil control",
+      "category": "actuator",
+      "electrical": "peak voltage 130-200 V; primary resistance 0.18-0.28 ohm",
+      "source": "ACTUATOR_SPECIFICATIONS.md",
+      "confidence": "DOCUMENTED"
+    },
+    {
+      "name": "Fuel pump",
+      "category": "actuator",
+      "electrical": "resistance 0.2-0.6 ohm; fuse 15 A",
+      "source": "ACTUATOR_SPECIFICATIONS.md",
+      "confidence": "DOCUMENTED"
+    },
+    {
+      "name": "ECM power input",
+      "category": "power",
+      "electrical": "12 V at terminal 53",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "confidence": "DOCUMENTED"
+    },
+    {
+      "name": "ECT / temperature sensors",
+      "category": "sensor",
+      "electrical": "see SENSOR_SPECIFICATIONS.md",
+      "source": "SENSOR_SPECIFICATIONS.md",
+      "confidence": "DOCUMENTED"
+    },
+    {
+      "name": "MAP / IAT",
+      "category": "sensor",
+      "electrical": "see SENSOR_SPECIFICATIONS.md",
+      "source": "SENSOR_SPECIFICATIONS.md",
+      "confidence": "DOCUMENTED"
+    },
+    {
+      "name": "Cam position sensor",
+      "category": "sensor",
+      "electrical": "see SENSOR_SPECIFICATIONS.md",
+      "source": "SENSOR_SPECIFICATIONS.md",
+      "confidence": "DOCUMENTED"
+    },
+    {
+      "name": "Stator",
+      "category": "sensor",
+      "electrical": "peak voltage 7.8/24.5/41.6 V (2005) / 6.0/26.0/45.0 V (2010)",
+      "source": "SENSOR_SPECIFICATIONS.md",
+      "confidence": "DOCUMENTED"
+    },
+    {
+      "name": "Speed sensor",
+      "category": "sensor",
+      "electrical": "see SENSOR_SPECIFICATIONS.md",
+      "source": "SENSOR_SPECIFICATIONS.md",
+      "confidence": "DOCUMENTED"
+    }
+  ],
+  "pins": [
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 3,
+      "color_2005": "G/O",
+      "color_2010": null,
+      "function": "2005: G/O wire present; 2010 unlabeled",
+      "category": "unknown",
+      "confidence": "UNKNOWN",
+      "source": "ECU_PINOUTS.md \u00a72 (2005 PDF 472-474; 2010 PDF 344)",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 5,
+      "color_2005": "L/B",
+      "color_2010": "B/O",
+      "function": "2005 slant-detection related lead (L/B); 2010 B/O",
+      "category": "sensor",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 6,
+      "color_2005": "W",
+      "color_2010": "B/O",
+      "function": "2005 W; 2010 B/O (same flag as pin 5)",
+      "category": "sensor",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 7,
+      "color_2005": "R/Y",
+      "color_2010": "R/Y",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 8,
+      "color_2005": "W/B",
+      "color_2010": "W/B",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 14,
+      "color_2005": "Y",
+      "color_2010": "Y",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 15,
+      "color_2005": "B/Y (Sport) / R/Y (Deluxe)",
+      "color_2010": "B/Y",
+      "function": "Deluxe variant differs",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 16,
+      "color_2005": "P/G",
+      "color_2010": "P/G",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 17,
+      "color_2005": "W/L",
+      "color_2010": "W/L",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 20,
+      "color_2005": "Y/G",
+      "color_2010": "Y/G",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 21,
+      "color_2005": "Y",
+      "color_2010": "Y",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 23,
+      "color_2005": "B/Y (Sport) / R/Y (Deluxe)",
+      "color_2010": null,
+      "function": "2010 prints no color",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 25,
+      "color_2005": "O",
+      "color_2010": "O/R",
+      "function": "color change O -> O/R",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 26,
+      "color_2005": "O",
+      "color_2010": "O",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a72",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 27,
+      "color_2005": "R/Y",
+      "color_2010": "R/Y",
+      "function": "cruiser/deluxe only on 2010 sheet",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 34,
+      "color_2005": "B/R",
+      "color_2010": "B/R",
+      "function": "ignition cylinder #1",
+      "category": "actuator",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 35,
+      "color_2005": "B/W",
+      "color_2010": "B/W",
+      "function": "ignition cylinder #2; APS7 also B/W (shared color)",
+      "category": "actuator",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 36,
+      "color_2005": "P",
+      "color_2010": "P/R",
+      "function": "color change P -> P/R",
+      "category": "sensor",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 37,
+      "color_2005": "P/W",
+      "color_2010": "P/W",
+      "function": "color match",
+      "category": "sensor",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 39,
+      "color_2005": "R/Y",
+      "color_2010": "R/Y",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 40,
+      "color_2005": "B/O",
+      "color_2010": "B/O",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 41,
+      "color_2005": "B/O",
+      "color_2010": "B/O",
+      "function": "TPS ground",
+      "category": "sensor",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 42,
+      "color_2005": "P",
+      "color_2010": "P",
+      "function": "TPS signal",
+      "category": "sensor",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 43,
+      "color_2005": "P/W",
+      "color_2010": "P/B",
+      "function": "color change P/W -> P/B",
+      "category": "sensor",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 44,
+      "color_2005": "O",
+      "color_2010": "O",
+      "function": "TPS supply",
+      "category": "sensor",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 45,
+      "color_2005": "R/Y",
+      "color_2010": "R/Y",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 46,
+      "color_2005": "B",
+      "color_2010": "B",
+      "function": "ground candidate",
+      "category": "power",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 47,
+      "color_2005": "W/B",
+      "color_2010": "W/B",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 49,
+      "color_2005": "O",
+      "color_2010": "O/R",
+      "function": "color change O -> O/R (APS2 supply)",
+      "category": "sensor",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 50,
+      "color_2005": "O",
+      "color_2010": "O/W",
+      "function": "color change O -> O/W (APS8 supply)",
+      "category": "sensor",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 52,
+      "color_2005": "L",
+      "color_2010": null,
+      "function": "2005 L = TPS supply lead; 2010 no color printed",
+      "category": "sensor",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a73",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 53,
+      "color_2005": null,
+      "color_2010": null,
+      "function": "ECM battery power input (12 V at terminal 53, ch.7 DOCUMENTED)",
+      "category": "power",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 58,
+      "color_2005": "Pu/R",
+      "color_2010": "Pu/R",
+      "function": "injector #1 control",
+      "category": "actuator",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 59,
+      "color_2005": "Pu/B",
+      "color_2010": "Pu/B",
+      "function": "injector #2 control",
+      "category": "actuator",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 60,
+      "color_2005": "B/G",
+      "color_2010": "B/G",
+      "function": "ignition cylinder #4",
+      "category": "actuator",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 61,
+      "color_2005": "B/Y",
+      "color_2010": "B/Y",
+      "function": "ignition cylinder #3",
+      "category": "actuator",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 62,
+      "color_2005": "B",
+      "color_2010": "B",
+      "function": "ground candidate (ch.7 continuity figure)",
+      "category": "power",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 64,
+      "color_2005": "P",
+      "color_2010": "P",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 67,
+      "color_2005": "B",
+      "color_2010": "B",
+      "function": "ground candidate",
+      "category": "power",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 69,
+      "color_2005": "B",
+      "color_2010": "B",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 70,
+      "color_2005": "B",
+      "color_2010": "B",
+      "function": "ground candidate",
+      "category": "power",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 72,
+      "color_2005": "W",
+      "color_2010": "W",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 77,
+      "color_2005": "B",
+      "color_2010": "B",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 78,
+      "color_2005": "G",
+      "color_2010": "G/L",
+      "function": "TPS1 supply (ch.7 table); color change G -> G/L",
+      "category": "sensor",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 79,
+      "color_2005": "P/W",
+      "color_2010": "P/W",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 80,
+      "color_2005": "Y/W",
+      "color_2010": "Y/W",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 81,
+      "color_2005": "L/R",
+      "color_2010": "L/R",
+      "function": "color match",
+      "category": "unknown",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 82,
+      "color_2005": "G",
+      "color_2010": "G/L",
+      "function": "color change G -> G/L",
+      "category": "sensor",
+      "confidence": "VISUALLY_IDENTIFIED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 83,
+      "color_2005": "Pu/G",
+      "color_2010": "Pu/G",
+      "function": "injector #4 control",
+      "category": "actuator",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 84,
+      "color_2005": "Pu/Y",
+      "color_2010": "Pu/Y",
+      "function": "injector #3 control",
+      "category": "actuator",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 85,
+      "color_2005": "B/R",
+      "color_2010": "B/R",
+      "function": "ignition cylinder #1",
+      "category": "actuator",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    },
+    {
+      "connector": "2010 unified (T1-86)",
+      "pin_2010": 86,
+      "color_2005": "B/W",
+      "color_2010": "B/W",
+      "function": "ignition cylinder #2",
+      "category": "actuator",
+      "confidence": "DOCUMENTED",
+      "source": "ECU_PINOUTS.md \u00a74",
+      "firmware_correlation": "UNKNOWN",
+      "notes": ""
+    }
+  ],
+  "firmware_correlation": {
+    "status": "NOT_ATTEMPTED",
+    "note": "No firmware offset, register, or peripheral assignment has been correlated with these documented pins. Correlation requires independent evidence from the firmware images (6D3/6BU) and is future work. Do not invent addresses.",
+    "candidate_firmware_images": [
+      "FW-F1ABD4C9AC6B (VX1100.MPC, 6D3)",
+      "FW-5675CD818B25 (Sport.MPC, 6BU)"
+    ],
+    "known_firmware_side_observations": [
+      "High-address operands 0x800004, 0x807F54, 0x807FF4, 0x807FF8, 0x808000 are CANDIDATE peripherals, unverified.",
+      "0x3FFFA is an ASCII identifier field (HAD124/HAD187), not a vector."
+    ]
+  },
+  "unresolved": [
+    "APS ECM pairing conflict (2010): ch.7 figure lists ECM terminals 34-37, 49-50 sequentially next to APS pins 1,2,3,6,7,8, but wire colors give a different pairing. Color-based pairing is used; flag if absolute certainty needed.",
+    "2005 ECM L1 pins 5/6 (L/B, W) vs 2010 (B/O, B/O) \u2014 confirmed visual difference; root cause unknown.",
+    "2005 ECM L1 pin 3 = G/O, 2010 unlabeled \u2014 UNKNOWN whether wiring changed.",
+    "Pickup resistance measurement-point ambiguity: 2010 ch.7 says 'W-B', DTC 13 says 'W/B and B/O'.",
+    "Symbol-font terminal glyphs in 2010 ch.7 continuity tables partially decoded.",
+    "2005 Trouble Analysis Chart matrix dots (PDF 678-681) not extracted.",
+    "Joint couplers 1-3 (2010) point-to-point routing not traced.",
+    "2005 steering-sensor lead colors not published.",
+    "Connector chart letters on 2005 fold-out are vector outlines; letter-to-strip mapping is position-based (INFERRED).",
+    "ECU internals (calibration, code thresholds, freeze-frame semantics) not in service manuals \u2014 UNKNOWN by design."
+  ],
+  "related_outputs": [
+    "reference/manuals/processed/ECU_PINOUTS.md",
+    "reference/manuals/processed/SENSOR_SPECIFICATIONS.md",
+    "reference/manuals/processed/ACTUATOR_SPECIFICATIONS.md",
+    "reference/manuals/processed/DTC_REFERENCE.md",
+    "reference/manuals/processed/ELECTRICAL_SYSTEMS.md",
+    "reference/manuals/processed/MODEL_DIFFERENCES.md",
+    "research/ECU_SIGNAL_CORRELATION.md"
+  ]
+}
