@@ -249,6 +249,18 @@ def build_parser() -> argparse.ArgumentParser:
     aux_correlate.add_argument("aux_path")
     aux_correlate.add_argument("fw_path")
     aux_correlate.set_defaults(func=cmd_aux_correlate)
+    aux_verify = aux_sub.add_parser("verify", help="reproduce Phase 7 verification")
+    aux_verify.add_argument("path_a")
+    aux_verify.add_argument("path_b")
+    aux_verify.set_defaults(func=cmd_aux_verify)
+    aux_stats = aux_sub.add_parser("statistics", help="statistical analysis of a dump")
+    aux_stats.add_argument("path")
+    aux_stats.set_defaults(func=cmd_aux_statistics)
+    aux_region = aux_sub.add_parser("region", help="characterize a byte region")
+    aux_region.add_argument("path")
+    aux_region.add_argument("start", type=lambda x: int(x, 0))
+    aux_region.add_argument("end", type=lambda x: int(x, 0))
+    aux_region.set_defaults(func=cmd_aux_region)
 
     wb_parser = subparsers.add_parser("workbench", help="launch the YEFL Workbench desktop GUI")
     wb_parser.add_argument("db", nargs="?", help="optional database path (default: project db)")
@@ -792,4 +804,21 @@ def cmd_aux_correlate(args: argparse.Namespace, db: Database) -> dict[str, Any]:
     from .auxiliary import load, correlate
     aux = load(args.aux_path); fw = load(args.fw_path)
     return {"matches": correlate(fw["data"], aux["data"])}
+
+
+def cmd_aux_verify(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .auxiliary import verify
+    return verify(args.path_a, args.path_b)
+
+
+def cmd_aux_statistics(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .auxiliary import load, statistics
+    a = load(args.path)
+    return {"path": a["path"], "sha256": a["sha256"], "statistics": statistics(a["data"])}
+
+
+def cmd_aux_region(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .auxiliary import load, characterize_region
+    a = load(args.path)
+    return {"path": a["path"], "region": characterize_region(a["data"], args.start, args.end)}
 

@@ -72,6 +72,24 @@ class TestAuxiliary(unittest.TestCase):
         self.assertEqual(len(r), 1)
         self.assertEqual(r[0]["offset"], 10)
 
+    def test_verify_matching_bytes(self):
+        from yefl.auxiliary import verify
+        import tempfile, os
+        a = bytes(range(256)) * 4
+        b = bytearray(a); b[5] = 99
+        pa = os.path.join(tempfile.gettempdir(), "a.bin")
+        pb = os.path.join(tempfile.gettempdir(), "b.bin")
+        open(pa, "wb").write(a); open(pb, "wb").write(b)
+        r = verify(pa, pb)
+        self.assertEqual(r["matching_bytes"], len(a) - 1)
+        self.assertFalse(r["hashes_equal"])
+
+    def test_statistics(self):
+        from yefl.auxiliary import statistics
+        r = statistics(bytes([0] * 100))
+        self.assertEqual(r["unique_bytes"], 1)
+        self.assertEqual(r["entropy"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

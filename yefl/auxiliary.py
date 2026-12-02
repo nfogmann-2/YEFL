@@ -123,6 +123,66 @@ def compression_scan(data: bytes) -> list[dict]:
     return out
 
 
+def verify(path_a: str | Path, path_b: str | Path) -> dict[str, Any]:
+    a = load(path_a); b = load(path_b)
+    cmp = compare(a["data"], b["data"])
+    # resolve matching-byte count
+    matching = sum(1 for i in range(min(len(a["data"]), len(b["data"]))) if a["data"][i] == b["data"][i])
+    return {
+        "a": {"path": a["path"], "size": a["size"], "sha256": a["sha256"]},
+        "b": {"path": b["path"], "size": b["size"], "sha256": b["sha256"]},
+        "sizes_equal": a["size"] == b["size"],
+        "hashes_equal": a["sha256"] == b["sha256"],
+        "matching_bytes": matching,
+        "comparison": cmp,
+        "entropy_a": round(entropy(a["data"]), 4),
+        "entropy_b": round(entropy(b["data"]), 4),
+        "boundary_a": boundary_analysis(a["data"]),
+        "boundary_b": boundary_analysis(b["data"]),
+    }
+
+
+def statistics(data: bytes) -> dict[str, Any]:
+    from collections import Counter
+    n = len(data)
+    c = Counter(data)
+    # chi-square vs uniform
+    expected = n / 256.0
+    chi2 = sum((v - expected) ** 2 / expected for v in c.values()) if expected else 0.0
+    # serial correlation (lag 1)
+    if n > 1:
+        mean = sum(data) / n
+        num = sum((data[i] - mean) * (data[(i+1) % n] - mean) for i in range(n))
+        den = sum((x - mean) ** 2 for x in data)
+        serial = num / den if den else 0.0
+    else:
+        serial = 0.0
+    # runs of identical bytes
+    runs = 1
+    for i in range(1, n):
+        if data[i] != data[i-1]:
+            runs += 1
+    return {
+        "size": n,
+        "unique_bytes": len(c),
+        "entropy": round(entropy(data), 4),
+        "chi_square_uniform": round(chi2, 2),
+        "serial_correlation": round(serial, 6),
+        "runs": runs,
+        "most_common": c.most_common(5),
+    }
+
+
+def characterize_region(data: bytes, start: int, end: int) -> dict[str, Any]:
+    chunk = data[start:end+1]
+    return {
+        "start": start, "end": end, "length": len(chunk),
+        "entropy": round(entropy(chunk), 4),
+        "unique_bytes": len(set(chunk)),
+        "statistics": statistics(chunk),
+    }
+
+
 def correlate(firmware: bytes, auxiliary: bytes, min_len: int = 16) -> list[dict]:
     """Find exact byte sequences from auxiliary present in firmware."""
     out = []
