@@ -162,3 +162,9 @@
 - Updated `research/ECU_SIGNAL_CORRELATION.md` with the firmware-side reset/init sequence (0x200-0x22E): high-address operands 0x800004, 0x807F54, 0x807FF4, 0x807FF8, 0x808000 with inferred roles (stack pointer, frame pointer base, register) at CANDIDATE confidence.
 - Updated `research/HARDWARE_INTERFACE_MAP.json` firmware_correlation section with the reset/init sequence; status remains NOT_ATTEMPTED for pin-to-address mapping.
 - No pin-to-firmware-address correlations claimed. All service-manual ambiguities preserved.
+
+## 2026-12-02 - Firmware peripheral access candidate map
+
+- Created `research/FIRMWARE_PERIPHERAL_ACCESS.md` documenting the reset/init high-address operands (0x800004, 0x807F54, 0x807FF4, 0x807FF8, 0x808000) and the ~104 functions that reference 0x80xxxx addresses.
+- No pin-to-firmware-address correlations claimed; all remain `CANDIDATE`/`UNKNOWN`.
+- Updated `research/ECU_SIGNAL_CORRELATION.md` and `research/HARDWARE_INTERFACE_MAP.json`.
