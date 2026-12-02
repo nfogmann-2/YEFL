@@ -70,5 +70,16 @@ class ValidationTests(unittest.TestCase):
         self.assertIn("Native emulation remains blocked", sim.BOUNDARY_STATEMENT)
 
 
-if __name__ == "__main__":
-    unittest.main()
+class InterpolationTests(unittest.TestCase):
+    def test_linear(self):
+        self.assertAlmostEqual(sim.interpolate_1d([0, 10, 20], [0, 5, 10], 5), 2.5)
+        self.assertAlmostEqual(sim.interpolate_1d([0, 10, 20], [0, 5, 10], 15), 7.5)
+
+    def test_clamp(self):
+        self.assertEqual(sim.interpolate_1d([0, 10], [0, 5], -5), 0)
+        self.assertEqual(sim.interpolate_1d([0, 10], [0, 5], 20), 5)
+
+    def test_empty(self):
+        import math
+        self.assertTrue(math.isnan(sim.interpolate_1d([], [], 5)))
+        self.assertTrue(math.isnan(sim.interpolate_1d([0, 10], [0], 5)))

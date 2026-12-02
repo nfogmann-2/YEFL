@@ -123,3 +123,153 @@ def run_model(model_id: str, inp: SimulationInput) -> SimulationOutput:
     if errors:
         raise ValueError("; ".join(errors))
     return model.run(inp)
+
+# ---------------------------------------------------------------------------
+# ECT (engine coolant temperature) — resistance checks at documented points.
+# ---------------------------------------------------------------------------
+ECT_RESISTANCE_KOHM = {
+    20: (54.2, 69.0),   # both years, 2-8 (2005) / 2-7 (2010)
+    100: (3.12, 3.48),  # both years
+}
+
+
+class ECTResistanceModel(SimulationModel):
+    model_id = "ect_resistance"
+    description = "Check an ECT resistance reading against the documented range at 20 or 100 C."
+    required_signals = ("ect_resistance_kohm", "ect_temperature_c")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        r = inp.get_signal("ect_resistance_kohm").value
+        t = int(inp.get_signal("ect_temperature_c").value)
+        if t not in ECT_RESISTANCE_KOHM:
+            return SimulationOutput(
+                model_id=self.model_id,
+                signals={},
+                warnings=[f"ECT temperature {t} C is not a documented check point (20 or 100 C); result UNKNOWN"],
+                confidence="UNKNOWN",
+            )
+        lo, hi = ECT_RESISTANCE_KOHM[t]
+        ok = lo <= r <= hi
+        warnings = [] if ok else [f"ECT resistance {r} kohm outside documented range {lo}-{hi} kohm at {t} C"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"ect_resistance_in_spec": Signal(name="ect_resistance_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.3", confidence="DOCUMENTED") if False else Signal(name="ect_resistance_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.3", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# ---------------------------------------------------------------------------
+# MAP (manifold absolute pressure) input voltage — documented 2010 only.
+# ---------------------------------------------------------------------------
+MAP_INPUT_VOLTAGE_V = (4.75, 5.25)  # 2010 ch.7
+
+
+class MAPInputVoltageModel(SimulationModel):
+    model_id = "map_input_voltage"
+    description = "Check a MAP input voltage against the documented range (2010 only; 2005 undocumented)."
+    required_signals = ("map_input_voltage_v", "year")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        v = inp.get_signal("map_input_voltage_v").value
+        year = str(int(inp.get_signal("year").value))
+        if year != "2010":
+            return SimulationOutput(
+                model_id=self.model_id,
+                signals={},
+                warnings=["MAP input voltage range is documented for 2010 only; 2005 is UNKNOWN"],
+                confidence="UNKNOWN",
+            )
+        lo, hi = MAP_INPUT_VOLTAGE_V
+        ok = lo <= v <= hi
+        warnings = [] if ok else [f"MAP input voltage {v} V outside documented range {lo}-{hi} V"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"map_input_voltage_in_spec": Signal(name="map_input_voltage_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.4", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# ---------------------------------------------------------------------------
+# IAT (intake air temperature) resistance — documented 2010 only.
+# ---------------------------------------------------------------------------
+IAT_RESISTANCE_KOHM = {
+    0: (5.4, 6.6),
+    80: (0.29, 0.39),
+}
+
+
+class IATResistanceModel(SimulationModel):
+    model_id = "iat_resistance"
+    description = "Check an IAT resistance reading against the documented range at 0 or 80 C (2010 only)."
+    required_signals = ("iat_resistance_kohm", "iat_temperature_c", "year")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        r = inp.get_signal("iat_resistance_kohm").value
+        t = int(inp.get_signal("iat_temperature_c").value)
+        year = str(int(inp.get_signal("year").value))
+        if year != "2010":
+            return SimulationOutput(
+                model_id=self.model_id,
+                signals={},
+                warnings=["IAT resistance range is documented for 2010 only; 2005 is UNKNOWN (not published)"],
+                confidence="UNKNOWN",
+            )
+        if t not in IAT_RESISTANCE_KOHM:
+            return SimulationOutput(
+                model_id=self.model_id,
+                signals={},
+                warnings=[f"IAT temperature {t} C is not a documented check point (0 or 80 C); result UNKNOWN"],
+                confidence="UNKNOWN",
+            )
+        lo, hi = IAT_RESISTANCE_KOHM[t]
+        ok = lo <= r <= hi
+        warnings = [] if ok else [f"IAT resistance {r} kohm outside documented range {lo}-{hi} kohm at {t} C"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"iat_resistance_in_spec": Signal(name="iat_resistance_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.4", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# ---------------------------------------------------------------------------
+# Fuel pump specification model (pressure + input voltage + priming).
+# ---------------------------------------------------------------------------
+FUEL_PUMP_INPUT_VOLTAGE_V = 12.0
+FUEL_PUMP_PRIMING_S_2010 = 3.0
+
+
+class FuelPumpSpecificationModel(SimulationModel):
+    model_id = "fuel_pump_specification"
+    description = "Validate fuel pressure and input voltage against documented specs (no pump-control logic)."
+    required_signals = ("fuel_pressure_kpa", "input_voltage_v", "year")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        p = inp.get_signal("fuel_pressure_kpa").value
+        v = inp.get_signal("input_voltage_v").value
+        year = str(int(inp.get_signal("year").value))
+        lo, hi = FUEL_PRESSURE_KPA[year]
+        pressure_ok = lo <= p <= hi
+        voltage_ok = abs(v - FUEL_PUMP_INPUT_VOLTAGE_V) < 1.0
+        ok = pressure_ok and voltage_ok
+        warnings = []
+        if not pressure_ok:
+            warnings.append(f"Fuel pressure {p} kPa outside documented range {lo}-{hi} kPa for {year}")
+        if not voltage_ok:
+            warnings.append(f"Fuel pump input voltage {v} V differs from documented {FUEL_PUMP_INPUT_VOLTAGE_V} V")
+        warnings.append("Pump command/control behavior is not documented; only pressure and input voltage are validated.")
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"fuel_pump_spec_ok": Signal(name="fuel_pump_spec_ok", value=1.0 if ok else 0.0, unit="bool", source="ACTUATOR_SPECIFICATIONS.md sec.2", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# Register the new models.
+MODEL_REGISTRY["ect_resistance"] = ECTResistanceModel()
+MODEL_REGISTRY["map_input_voltage"] = MAPInputVoltageModel()
+MODEL_REGISTRY["iat_resistance"] = IATResistanceModel()
+MODEL_REGISTRY["fuel_pump_specification"] = FuelPumpSpecificationModel()

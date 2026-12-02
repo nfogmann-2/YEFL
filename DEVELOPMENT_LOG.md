@@ -174,3 +174,11 @@
 - Created `research/FIRMWARE_FUNCTION_CANDIDATES.md` inspecting the top high-address-access functions (0x24BC, 0x036C, 0xD9A0, 0xA594, 0xB8D0, 0xC2F0).
 - 0x24BC: configuration/flag initialisation; 0x036C: calibration table lookup; 0xD9A0: large control routine; others: table iteration.
 - No function mapped to a documented sensor/actuator/pin. All correlations remain `UNKNOWN`.
+
+## 2026-12-02 - Simulation models expanded (ECT, MAP/IAT, fuel-pump)
+
+- Added ECT resistance, MAP input voltage, IAT resistance, and fuel-pump specification models to `yefl/simulation_models.py` using documented limits (VERIFIED confidence).
+- Fuel-pump model validates pressure + input voltage only; explicitly warns that pump command/control behavior is undocumented.
+- Added 1-D linear interpolation helper to `yefl/simulation.py`.
+- Added `tests/test_simulation_models_extra.py` (15 tests). The suite is now 103 tests, OK.
+- No firmware execution; native emulation remains blocked.

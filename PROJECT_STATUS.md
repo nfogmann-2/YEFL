@@ -21,7 +21,8 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 - Source-backed hardware interface map created (`research/HARDWARE_INTERFACE_MAP.json/.md`, `research/ECU_SIGNAL_CORRELATION.md`): 52 documented pins, 12 signals, connector mapping, 10 unresolved ambiguities preserved. No firmware correlations claimed. Added `tests/test_hardware_map.py` (9 tests).
 - Model-based simulation interface defined (`yefl/simulation.py`, `simulate` CLI group, `research/MODEL_BASED_SIMULATION_DESIGN.md`): named signals + calibration tables, no firmware execution. Added `tests/test_simulation.py` (8 tests).
 - Model-based simulation models implemented (`yefl/simulation_models.py`): TPS operating window, fuel-pressure range, pickup peak voltage (documented limits, VERIFIED confidence). Added `tests/test_simulation_models.py` (12 tests). CLI: `simulate list`, `simulate run`.
-- 85 tests pass.
+- Simulation models expanded: ECT resistance, MAP input voltage, IAT resistance, fuel-pump specification (pressure + input voltage, with explicit note that pump control behavior is undocumented). Added `tests/test_simulation_models_extra.py` (15 tests) and 1-D interpolation helper. Total 103 tests.
+- 103 tests pass.
 - Real corpus indexed: 5 files, 4 unique hashes, 1 exact duplicate group, 2 candidate prefix relationships.
 - All 4 unique images analysed and architecture reports generated.
 - Isolated community M32R SLEIGH module recorded and validated on documented synthetic instruction bytes (`ghidra verify-m32r`).

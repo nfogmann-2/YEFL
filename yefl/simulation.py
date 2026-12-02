@@ -121,6 +121,28 @@ class SimulationModel:
         raise NotImplementedError("subclass must implement run()")
 
 
+
+def interpolate_1d(xs: list[float], ys: list[float], x: float) -> float:
+    """Linear 1-D interpolation. Clamps to the endpoints outside the range.
+
+    Returns ``float('nan')`` if the inputs are empty or mismatched in length.
+    """
+    if not xs or not ys or len(xs) != len(ys):
+        return float("nan")
+    if x <= xs[0]:
+        return float(ys[0])
+    if x >= xs[-1]:
+        return float(ys[-1])
+    for i in range(len(xs) - 1):
+        if xs[i] <= x <= xs[i + 1]:
+            dx = xs[i + 1] - xs[i]
+            if dx == 0:
+                return float(ys[i])
+            t = (x - xs[i]) / dx
+            return float(ys[i] + t * (ys[i + 1] - ys[i]))
+    return float(ys[-1])
+
+
 def load_input(path: Path) -> SimulationInput:
     """Load and validate a SimulationInput from a JSON file."""
     raw = json.loads(Path(path).read_text(encoding="utf-8"))

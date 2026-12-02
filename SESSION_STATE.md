@@ -8,18 +8,18 @@
 
 ## Current milestone
 
-Phase 0/1: corpus control and static analysis. Core CLI works (85 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian, including the differing 6BU code bodies; the independent decoder agrees on 39,347 checked rows (98.4%) across all 54 sampled mnemonics. The `maps` hypothesis store is implemented for 6D3 and 6BU. Exact MCU and full memory map remain unverified. Native emulation stays blocked.
+Phase 0/1: corpus control and static analysis. Core CLI works (103 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian, including the differing 6BU code bodies; the independent decoder agrees on 39,347 checked rows (98.4%) across all 54 sampled mnemonics. The `maps` hypothesis store is implemented for 6D3 and 6BU. Exact MCU and full memory map remain unverified. Native emulation stays blocked.
 
 ## Current task
 
-Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, the 81,984-byte image analysis, and the hardware interface map are complete. Next active task: implement additional simulation models (ECT, MAP/IAT, fuel-pump) and expand the hardware interface map as evidence allows.
+Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, the 81,984-byte image analysis, and the hardware interface map are complete. Next active task: correlate documented sensors/actuators to firmware behavior (identify candidate firmware functions).
 
 ## Task status
 
 | Item | Status |
 | --- | --- |
 | Startup recovery / state reconstruction | VERIFIED |
-| Tests | VERIFIED (85 pass, 2026-12-02) |
+| Tests | VERIFIED (103 pass, 2026-12-02) |
 | Protected corpus hashes | VERIFIED unchanged |
 | SQLite integrity | VERIFIED (`quick_check` = ok) |
 | Git worktree | CLEAN except ignored artifacts; HEAD `cae272b` |
