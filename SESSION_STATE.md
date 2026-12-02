@@ -8,7 +8,7 @@
 
 ## Current milestone
 
-Phase 0/1: corpus control and static analysis. Core CLI works (172 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian, including the differing 6BU code bodies; the independent decoder agrees on 39,347 checked rows (98.4%) across all 54 sampled mnemonics. The `maps` hypothesis store is implemented for 6D3 and 6BU. Exact MCU and full memory map remain unverified. Native emulation stays blocked.
+Phase 4: Native Execution Lab (experimental). Core CLI works (183 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian. A pure-Python M32R interpreter now executes real firmware startup and stops at the first unknown MMIO access (0x00800004). Exact MCU, memory map, reset and peripherals remain unverified.
 
 ## Current task
 

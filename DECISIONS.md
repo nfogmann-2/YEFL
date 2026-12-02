@@ -21,3 +21,5 @@
 | 2026-12-02 | Keep raw Ghidra inventories `UNKNOWN` even after correlation | The processor choice is user-supplied; architecture confidence is a separate, evidence-scored result. |
 | 2026-12-02 | Keep exact MCU and memory map unverified despite the M32R finding | Instruction encodings do not identify a device, its peripherals, or its full address map. |
 | 2026-12-02 | Treat the random 512 KiB control as specificity evidence, not cross-architecture proof | A negative control on random bytes does not establish how another architecture would decode the image. |
+| 2026-12-02 | Authorise Phase 4 experimental native execution lab | Supersedes the earlier "do not start native emulation" gate for an explicitly experimental, evidence-labelled environment. Memory map, reset and peripherals remain unverified; unknown accesses stop execution. |
+| 2026-12-02 | Select Strategy D (hybrid): pure-Python M32R interpreter in yefl/native | No compatible reusable emulator exists (QEMU/Unicorn lack M32R); avoids external toolchain dependency on Windows. |

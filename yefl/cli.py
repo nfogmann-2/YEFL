@@ -216,6 +216,19 @@ def build_parser() -> argparse.ArgumentParser:
     status_sub = status_parser = status_cmd.add_subparsers(dest="project_command", required=True)
     status_parser.add_parser("status", help="summarize current project state").set_defaults(func=cmd_project_status)
 
+    native_parser = subparsers.add_parser("native", help="experimental native M32R execution lab")
+    native_sub = native_parser.add_subparsers(dest="native_command", required=True)
+    native_info = native_sub.add_parser("info", help="describe the native execution lab")
+    native_info.set_defaults(func=cmd_native_info)
+    native_run = native_sub.add_parser("run", help="run experimental startup execution")
+    native_run.add_argument("--firmware-path", required=True, help="path to firmware image")
+    native_run.add_argument("--limit", type=int, default=200)
+    native_run.add_argument("--policy", default="stop", choices=["stop", "return_zero", "return_configured"])
+    native_run.add_argument("--trace-out", help="write JSON trace to this path")
+    native_run.set_defaults(func=cmd_native_run)
+    native_validate = native_sub.add_parser("validate", help="report CPU validation coverage")
+    native_validate.set_defaults(func=cmd_native_validate)
+
     wb_parser = subparsers.add_parser("workbench", help="launch the YEFL Workbench desktop GUI")
     wb_parser.add_argument("db", nargs="?", help="optional database path (default: project db)")
     wb_parser.set_defaults(func=cmd_workbench)
@@ -682,4 +695,34 @@ def cmd_workbench(args: argparse.Namespace, db: Database) -> dict[str, Any]:
     db.close()
     rc = wb_main([sys.argv[0], db_path])
     return {"exit_code": rc}
+
+
+def cmd_native_info(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    return {
+        "component": "Native Execution Lab",
+        "status": "experimental",
+        "cpu": "M32R (IDENTIFIED family, exact MCU UNKNOWN)",
+        "endianness": "big",
+        "unknown_memory_policy": "stop by default",
+        "note": "Memory map, reset behaviour and peripherals are not verified.",
+    }
+
+
+def cmd_native_run(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .native.loader import load_firmware
+    from .native.session import NativeSession
+    img = load_firmware(args.firmware_path)
+    sess = NativeSession(img, unknown_policy=args.policy, max_instructions=args.limit)
+    rep = sess.run()
+    if args.trace_out:
+        sess.export_trace(args.trace_out)
+    return rep
+
+
+def cmd_native_validate(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    return {
+        "supported_instructions": "see yefl/native/decoder.py",
+        "status": "experimental",
+        "tests": "tests/test_native.py",
+    }
 
