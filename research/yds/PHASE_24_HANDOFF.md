@@ -8,15 +8,12 @@ Phase 24 aimed to perform dynamic analysis of YDS 1.33 database access.
 No debugging tools (Process Monitor, x32dbg, WinDbg, API Monitor) are installed
 on this system. Dynamic analysis is therefore blocked.
 
-## Technical blocker
+## Tool status
 
-Dynamic reverse engineering of the YDS database pipeline requires:
-- Process Monitor (or equivalent file/registry tracing tool).
-- A debugger (x32dbg/WinDbg) for breakpoint and call-stack capture.
-- Optionally API Monitor for argument inspection.
+Process Monitor 4.13 and x32dbg (via x64dbg) have been installed.
+See `research/yds/TOOL_AVAILABILITY.md` for paths.
 
-None of these are available. Installing them would require downloading external
-software, which is possible but was not authorized in this session.
+Dynamic analysis can now proceed. The original blocker (missing tools) is resolved.
 
 ## What has been accomplished (Phases 14-23)
 
