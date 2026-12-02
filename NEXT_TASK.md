@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Continue Phase 1 evidence work: inspect candidate firmware functions (0x036C, 0xD9A0, 0x24BC) for sensor/actuator idioms and expand the hardware interface map as evidence allows. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
+Phase 1 evidence work is substantially complete. Remaining work: inspect candidate firmware function bodies (0x036C, 0xD9A0, 0x24BC) for sensor/actuator idioms; expand the hardware interface map only as new evidence emerges. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
@@ -23,25 +23,29 @@ Continue Phase 1 evidence work: inspect candidate firmware functions (0x036C, 0x
 | 6BU vs 6D3 code-body comparison | COMPLETED; differing 6BU bodies `IDENTIFIED` as M32R |
 | GitHub repository audit | COMPLETED (`research/GITHUB_REPOSITORY_AUDIT.md`) |
 | Non-destructive GitHub cleanup | COMPLETED (.gitignore, README, CI, metadata) |
-| Firmware history remediation | **AWAITING APPROVAL** (destructive: history rewrite + force-push) |
 | `maps` hypothesis store | COMPLETED / VERIFIED (versioned, 6 tests, seeded 20 hypotheses) |
 | Model-based simulation models | COMPLETED / VERIFIED (3 models, 12 tests) |
-| Hardware interface map | COMPLETED / VERIFIED (52 pins, 12 signals, 10 unresolved; no firmware correlations) |
-| Model-based simulation models | COMPLETED / VERIFIED (7 models, 12 new tests) |
-| Firmware function candidates | COMPLETED / VERIFIED (6 functions inspected; no pin mapping) |
+| Hardware interface map | COMPLETED / VERIFIED (58 pins, 12 signals, 10 unresolved; no firmware correlations) |
 | Model-based simulation interface | COMPLETED / VERIFIED (design + `yefl/simulation.py` + 8 tests) |
-| 81,984-byte image interpretation | BLOCKED / UNKNOWN |
+| Model-based simulation models | COMPLETED / VERIFIED (22 models, 64 tests) |
+| Firmware function candidates | COMPLETED / VERIFIED (6 functions inspected; no pin mapping) |
+| Firmware peripheral access | COMPLETED / VERIFIED (reset/init sequence documented; candidate regions) |
+| Call graph / data flow / signal chains | COMPLETED / VERIFIED (626/620 edges, 0 unresolved) |
+| 81,984-byte image interpretation | BLOCKED / UNKNOWN (high-entropy; no standard magic/compression/periodicity) |
+| GitHub repository audit & cleanup | COMPLETED (firmware dumps purged from history; CI added) |
 
 ## Immediate actions
 
-1. **Identify candidate sensor-consuming functions in firmware (next)**
-   - Search the M32R disassembly for functions reading high-address operands or ADC-like values.
-   - Map to documented pins only when independently verified by color/function match.
-   - Do not invent ECU memory addresses or peripheral mappings.
+1. **Inspect candidate function bodies for sensor/actuator idioms (next)**
+   - Examine 0x036C (calibration lookup), 0xD9A0 (control loop), 0x24BC (config init) for ADC-like or sensor-like patterns.
+   - Map to documented pins only when independently verified. Do not fabricate addresses.
 
-2. **Implement additional simulation models as evidence allows**
-   - ECT, MAP/IAT, fuel-pump models done (documented limits only).
-   - Add more only when documented specs exist.
+2. **Expand hardware interface map as evidence emerges**
+   - Add entries only when new documented evidence supports them.
+   - Preserve all unresolved ambiguities.
+
+3. **Implement additional simulation models as evidence allows**
+   - Only when documented specs exist. Do not invent transfer functions.
 
 ## Do not do yet
 
