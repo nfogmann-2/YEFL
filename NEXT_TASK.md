@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Phase 1 evidence work is substantially complete. All documented sensor/actuator specifications with numeric ranges have been implemented as simulation models (22 models, 158 tests). The hardware interface map covers all 58 documented pins. Remaining work is evidence-gated: expand only when new documented or firmware evidence emerges. Native emulation stays blocked.
+Phase 1 evidence work is substantially complete (see `research/PHASE1_COMPLETION_MILESTONE.md`). Remaining work is evidence-gated. Next: Phase 2 deeper firmware analysis of candidate functions (0x036C, 0xD9A0, 0x24BC) for ADC/sensor idioms, and expansion of the hardware interface map only as new documented or firmware evidence emerges. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
@@ -35,7 +35,7 @@ Phase 1 evidence work is substantially complete. All documented sensor/actuator 
 
 ## Immediate actions
 
-1. **Phase 2: deeper firmware analysis (evidence-gated)**
+1. **Phase 2: deeper firmware analysis (next)**
    - Inspect candidate function bodies (0x036C, 0xD9A0, 0x24BC) for ADC/sensor idioms.
    - Map to documented pins only when independently verified. Do not fabricate addresses.
 
