@@ -229,6 +229,27 @@ def build_parser() -> argparse.ArgumentParser:
     native_validate = native_sub.add_parser("validate", help="report CPU validation coverage")
     native_validate.set_defaults(func=cmd_native_validate)
 
+    aux_parser = subparsers.add_parser("auxiliary", help="auxiliary 81984-byte dump analysis")
+    aux_sub = aux_parser.add_subparsers(dest="aux_command", required=True)
+    aux_info = aux_sub.add_parser("info", help="identify and hash an auxiliary dump")
+    aux_info.add_argument("path")
+    aux_info.set_defaults(func=cmd_aux_info)
+    aux_compare = aux_sub.add_parser("compare", help="compare two auxiliary dumps")
+    aux_compare.add_argument("path_a")
+    aux_compare.add_argument("path_b")
+    aux_compare.set_defaults(func=cmd_aux_compare)
+    aux_entropy = aux_sub.add_parser("entropy", help="entropy + sliding window")
+    aux_entropy.add_argument("path")
+    aux_entropy.add_argument("--window", type=int, default=256)
+    aux_entropy.set_defaults(func=cmd_aux_entropy)
+    aux_regions = aux_sub.add_parser("regions", help="boundary + structure scan")
+    aux_regions.add_argument("path")
+    aux_regions.set_defaults(func=cmd_aux_regions)
+    aux_correlate = aux_sub.add_parser("correlate", help="correlate auxiliary dump with firmware")
+    aux_correlate.add_argument("aux_path")
+    aux_correlate.add_argument("fw_path")
+    aux_correlate.set_defaults(func=cmd_aux_correlate)
+
     wb_parser = subparsers.add_parser("workbench", help="launch the YEFL Workbench desktop GUI")
     wb_parser.add_argument("db", nargs="?", help="optional database path (default: project db)")
     wb_parser.set_defaults(func=cmd_workbench)
@@ -725,4 +746,50 @@ def cmd_native_validate(args: argparse.Namespace, db: Database) -> dict[str, Any
         "status": "experimental",
         "tests": "tests/test_native.py",
     }
+
+
+def cmd_aux_info(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .auxiliary import load, boundary_analysis, entropy, candidate_strings, compression_scan
+    a = load(args.path)
+    return {
+        "path": a["path"], "size": a["size"], "sha256": a["sha256"],
+        "entropy": round(entropy(a["data"]), 4),
+        "boundary": boundary_analysis(a["data"]),
+        "strings": len(candidate_strings(a["data"])),
+        "compression_signatures": compression_scan(a["data"]),
+    }
+
+
+def cmd_aux_compare(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .auxiliary import load, compare, entropy
+    a = load(args.path_a); b = load(args.path_b)
+    return {
+        "a": {"path": a["path"], "sha256": a["sha256"], "size": a["size"]},
+        "b": {"path": b["path"], "sha256": b["sha256"], "size": b["size"]},
+        "comparison": compare(a["data"], b["data"]),
+        "entropy_a": round(entropy(a["data"]), 4),
+        "entropy_b": round(entropy(b["data"]), 4),
+    }
+
+
+def cmd_aux_entropy(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .auxiliary import load, sliding_entropy
+    a = load(args.path)
+    return {"path": a["path"], "window_entropy": sliding_entropy(a["data"], args.window)}
+
+
+def cmd_aux_regions(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .auxiliary import load, boundary_analysis, candidate_strings, compression_scan
+    a = load(args.path)
+    return {
+        "boundary": boundary_analysis(a["data"]),
+        "strings": candidate_strings(a["data"])[:50],
+        "compression_signatures": compression_scan(a["data"]),
+    }
+
+
+def cmd_aux_correlate(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .auxiliary import load, correlate
+    aux = load(args.aux_path); fw = load(args.fw_path)
+    return {"matches": correlate(fw["data"], aux["data"])}
 
