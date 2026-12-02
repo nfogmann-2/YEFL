@@ -22,7 +22,7 @@ Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check, and the 
 | Tests | VERIFIED (49 pass, 2026-12-02) |
 | Protected corpus hashes | VERIFIED unchanged |
 | SQLite integrity | VERIFIED (`quick_check` = ok) |
-| Git worktree | CLEAN except ignored artifacts; HEAD `507fee4` |
+| Git worktree | CLEAN except ignored artifacts; HEAD `5837676` |
 | Undocumented prior analysis | RECOVERED (see session record) |
 | Ghidra 12.2 download | FAILED / quarantined (corrupt 107 MB partial) |
 | Sport.MPC M32R correlation | VERIFIED (own inventory) |
@@ -44,8 +44,8 @@ A previous, undocumented session attempted to download Ghidra 12.2 (`ghidra_12.2
 
 ## Repository state
 
-- Body-comparison commit: `507fee4` ("Compare 6BU and 6D3 code bodies outside the shared prefix").
-- Earlier: decoder cross-check `710e40a`; session-state follow-up `8766fa3`.
+- Decoder-extension commit: `5837676` ("Extend M32R decoder to ADDI, CMP, CMPI and branch family").
+- Body-comparison commit: `507fee4`; session-state follow-ups `8766fa3`, `dc4e92a`.
 - No modified tracked files; worktree clean except ignored artifacts.
 - Added `tools/m32r_decoder_crosscheck.py`, `tools/m32r_body_compare.py`, `tests/test_decoder_crosscheck.py`, `tests/test_body_compare.py`, `research/M32R_DECODER_CROSSCHECK.md`, `research/M32R_BODY_COMPARISON.md`.
 - Git-ignored artifacts present: `data/yefl.db`, `workspace/reports/`, `workspace/analysis/`, Ghidra distribution, M32R module.
