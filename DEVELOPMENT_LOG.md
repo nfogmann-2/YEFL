@@ -205,3 +205,9 @@
 - `0x003F000` (18 bytes, fan-in 51) is an unknown utility (not in sampled region).
 - Added `0x80BFF8` software-stack hypothesis to the `maps` store for both 6D3 and 6BU.
 - Updated `research/FIRMWARE_FUNCTION_CANDIDATES.md` §6.
+
+## 2026-12-02 - Simulation models expanded (APS, cam, stator, speed, ignition, injector, thermoswitch, oil pressure, fuel sender)
+
+- Added 9 new documented-spec models to `yefl/simulation_models.py`: APS voltage, cam position sensor, stator peak voltage, speed sensor pulse, ignition coil resistance, injector coil resistance, thermoswitch continuity, oil pressure switch, fuel sender resistance.
+- Added `tests/test_simulation_models_extra2.py` (27 tests). The suite is now 143 tests, OK.
+- No firmware execution; native emulation remains blocked.

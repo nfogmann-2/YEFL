@@ -273,3 +273,270 @@ MODEL_REGISTRY["ect_resistance"] = ECTResistanceModel()
 MODEL_REGISTRY["map_input_voltage"] = MAPInputVoltageModel()
 MODEL_REGISTRY["iat_resistance"] = IATResistanceModel()
 MODEL_REGISTRY["fuel_pump_specification"] = FuelPumpSpecificationModel()
+
+# ---------------------------------------------------------------------------
+# Additional documented sensor/actuator electrical-spec models.
+# ---------------------------------------------------------------------------
+
+# APS (accelerator position sensor) voltage windows.
+APS1_CLOSED_V = (0.50, 0.90)
+APS1_OPEN_V = (3.75, 4.35)
+APS2_CLOSED_V = (0.35, 1.05)
+APS2_OPEN_V_2005 = (3.50, 4.50)
+APS2_OPEN_V_2010 = (3.60, 4.50)
+
+
+class APSVoltageModel(SimulationModel):
+    model_id = "aps_voltage"
+    description = "Check APS1/APS2 voltages against documented windows (closed/open)."
+    required_signals = ("aps1_voltage_v", "aps2_voltage_v", "throttle_open", "year")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        a1 = inp.get_signal("aps1_voltage_v").value
+        a2 = inp.get_signal("aps2_voltage_v").value
+        open_flag = bool(inp.get_signal("throttle_open").value)
+        year = str(int(inp.get_signal("year").value))
+        if open_flag:
+            lo1, hi1 = APS1_OPEN_V
+            lo2, hi2 = (APS2_OPEN_V_2005 if year == "2005" else APS2_OPEN_V_2010)
+        else:
+            lo1, hi1 = APS1_CLOSED_V
+            lo2, hi2 = APS2_CLOSED_V
+        ok1 = lo1 <= a1 <= hi1
+        ok2 = lo2 <= a2 <= hi2
+        ok = ok1 and ok2
+        warnings = []
+        if not ok1:
+            warnings.append(f"APS1 voltage {a1} V outside documented window {lo1}-{hi1} V")
+        if not ok2:
+            warnings.append(f"APS2 voltage {a2} V outside documented window {lo2}-{hi2} V")
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"aps_voltage_in_spec": Signal(name="aps_voltage_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.2", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# Cam position sensor output (V).
+CAM_OUTPUT_A_MIN = 4.8
+CAM_OUTPUT_B_MAX = 0.8
+CAM_OUTPUT_C_MIN = 4.8
+
+
+class CamPositionSensorModel(SimulationModel):
+    model_id = "cam_position_sensor"
+    description = "Check cam sensor outputs A/B/C against documented thresholds (both years)."
+    required_signals = ("cam_a_v", "cam_b_v", "cam_c_v")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        a = inp.get_signal("cam_a_v").value
+        b = inp.get_signal("cam_b_v").value
+        c = inp.get_signal("cam_c_v").value
+        ok = a >= CAM_OUTPUT_A_MIN and b <= CAM_OUTPUT_B_MAX and c >= CAM_OUTPUT_C_MIN
+        warnings = [] if ok else [f"Cam sensor outputs out of documented range (A={a}, B={b}, C={c})"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"cam_sensor_in_spec": Signal(name="cam_sensor_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.5 (IG-013)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# Stator / lighting coil peak voltage (V).
+STATOR_PEAK_V = {
+    "2005": (7.8, 24.5, 41.6),
+    "2010": (6.0, 26.0, 45.0),
+}
+STATOR_RESISTANCE_OHM = (0.23, 0.29)
+
+
+class StatorPeakVoltageModel(SimulationModel):
+    model_id = "stator_peak_voltage"
+    description = "Check a stator peak voltage against the documented min/max per year."
+    required_signals = ("stator_peak_voltage_v", "year")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        v = inp.get_signal("stator_peak_voltage_v").value
+        year = str(int(inp.get_signal("year").value))
+        limits = STATOR_PEAK_V[year]
+        lo, hi = min(limits), max(limits)
+        ok = lo <= v <= hi
+        warnings = [] if ok else [f"Stator peak voltage {v} V outside documented range {lo}-{hi} V for {year}"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"stator_peak_in_spec": Signal(name="stator_peak_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.7 (CH-002/CH-003)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# Speed sensor pulse amplitude.
+SPEED_SENSOR_PULSE_LOW_MAX = 0.4
+SPEED_SENSOR_PULSE_HIGH_MIN = 11.6
+
+
+class SpeedSensorPulseModel(SimulationModel):
+    model_id = "speed_sensor_pulse"
+    description = "Check a speed sensor pulse amplitude against documented thresholds."
+    required_signals = ("speed_sensor_pulse_v",)
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        v = inp.get_signal("speed_sensor_pulse_v").value
+        ok = v < SPEED_SENSOR_PULSE_LOW_MAX or v > SPEED_SENSOR_PULSE_HIGH_MIN
+        warnings = [] if ok else [f"Speed sensor pulse {v} V not in documented low (<0.4 V) or high (>11.6 V) range"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"speed_sensor_pulse_in_spec": Signal(name="speed_sensor_pulse_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.9 (SN-022)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# Ignition coil resistance (primary/secondary).
+IGNITION_COIL_PRIMARY_OHM = (1.19, 1.61)
+IGNITION_COIL_SECONDARY_KOHM = (8.5, 11.5)
+
+
+class IgnitionCoilResistanceModel(SimulationModel):
+    model_id = "ignition_coil_resistance"
+    description = "Check ignition coil primary/secondary resistance against documented ranges."
+    required_signals = ("primary_ohm", "secondary_kohm")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        prim = inp.get_signal("primary_ohm").value
+        sec = inp.get_signal("secondary_kohm").value
+        ok_p = IGNITION_COIL_PRIMARY_OHM[0] <= prim <= IGNITION_COIL_PRIMARY_OHM[1]
+        ok_s = IGNITION_COIL_SECONDARY_KOHM[0] <= sec <= IGNITION_COIL_SECONDARY_KOHM[1]
+        ok = ok_p and ok_s
+        warnings = []
+        if not ok_p:
+            warnings.append(f"Primary resistance {prim} ohm outside {IGNITION_COIL_PRIMARY_OHM}")
+        if not ok_s:
+            warnings.append(f"Secondary resistance {sec} kohm outside {IGNITION_COIL_SECONDARY_KOHM}")
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"ignition_coil_in_spec": Signal(name="ignition_coil_in_spec", value=1.0 if ok else 0.0, unit="bool", source="ACTUATOR_SPECIFICATIONS.md sec.3 (IG-006/IG-007)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# Fuel injector coil resistance.
+INJECTOR_COIL_OHM = (11.5, 12.5)
+
+
+class InjectorCoilResistanceModel(SimulationModel):
+    model_id = "injector_coil_resistance"
+    description = "Check fuel injector coil resistance against documented range."
+    required_signals = ("injector_coil_ohm",)
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        r = inp.get_signal("injector_coil_ohm").value
+        lo, hi = INJECTOR_COIL_OHM
+        ok = lo <= r <= hi
+        warnings = [] if ok else [f"Injector coil resistance {r} ohm outside documented range {lo}-{hi} ohm"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"injector_coil_in_spec": Signal(name="injector_coil_in_spec", value=1.0 if ok else 0.0, unit="bool", source="ACTUATOR_SPECIFICATIONS.md sec.1 (AC-001)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# Thermoswitch continuity (temperature thresholds).
+THERMOSWITCH_ENGINE_ON = (84.0, 90.0)
+THERMOSWITCH_ENGINE_OFF = (70.0, 84.0)
+THERMOSWITCH_EXHAUST_ON = (80.0, 86.0)
+THERMOSWITCH_EXHAUST_OFF = (66.0, 80.0)
+
+
+class ThermoswitchModel(SimulationModel):
+    model_id = "thermoswitch_continuity"
+    description = "Check a thermoswitch continuity temperature against documented ON/OFF ranges."
+    required_signals = ("thermoswitch_type", "temperature_c", "state")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        kind = inp.get_signal("thermoswitch_type").value  # 0=engine, 1=exhaust
+        t = inp.get_signal("temperature_c").value
+        state = int(inp.get_signal("state").value)  # 1=ON expected, 0=OFF
+        if kind == 0:
+            on_lo, on_hi = THERMOSWITCH_ENGINE_ON
+            off_lo, off_hi = THERMOSWITCH_ENGINE_OFF
+        else:
+            on_lo, on_hi = THERMOSWITCH_EXHAUST_ON
+            off_lo, off_hi = THERMOSWITCH_EXHAUST_OFF
+        if state == 1:
+            ok = on_lo <= t <= on_hi
+        else:
+            ok = off_lo <= t <= off_hi
+        warnings = [] if ok else [f"Thermoswitch temperature {t} C not in documented {'ON' if state else 'OFF'} range"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"thermoswitch_in_spec": Signal(name="thermoswitch_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.12 (SN-018/SN-019)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# Oil pressure switch.
+OIL_PRESSURE_SWITCH_KPA_2005 = (128, 167)
+OIL_PRESSURE_SWITCH_KPA_2010 = (128, 166)
+
+
+class OilPressureSwitchModel(SimulationModel):
+    model_id = "oil_pressure_switch"
+    description = "Check an oil pressure reading against the documented switch range per year."
+    required_signals = ("oil_pressure_kpa", "year")
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        p = inp.get_signal("oil_pressure_kpa").value
+        year = str(int(inp.get_signal("year").value))
+        lo, hi = (OIL_PRESSURE_SWITCH_KPA_2005 if year == "2005" else OIL_PRESSURE_SWITCH_KPA_2010)
+        ok = lo <= p <= hi
+        warnings = [] if ok else [f"Oil pressure {p} kPa outside documented range {lo}-{hi} kPa for {year}"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"oil_pressure_in_spec": Signal(name="oil_pressure_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.13 (SN-020)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# Fuel sender resistance.
+FUEL_SENDER_LOWER = (133.5, 136.5)
+FUEL_SENDER_UPPER = (5.0, 7.0)
+
+
+class FuelSenderModel(SimulationModel):
+    model_id = "fuel_sender_resistance"
+    description = "Check a fuel sender resistance against documented lower/upper ranges."
+    required_signals = ("fuel_sender_ohm", "tank_level")  # tank_level: 0=lower (full), 1=upper (empty)
+
+    def run(self, inp: SimulationInput) -> SimulationOutput:
+        r = inp.get_signal("fuel_sender_ohm").value
+        level = int(inp.get_signal("tank_level").value)
+        if level == 0:
+            lo, hi = FUEL_SENDER_LOWER
+        else:
+            lo, hi = FUEL_SENDER_UPPER
+        ok = lo <= r <= hi
+        warnings = [] if ok else [f"Fuel sender resistance {r} ohm outside documented range {lo}-{hi} ohm"]
+        return SimulationOutput(
+            model_id=self.model_id,
+            signals={"fuel_sender_in_spec": Signal(name="fuel_sender_in_spec", value=1.0 if ok else 0.0, unit="bool", source="SENSOR_SPECIFICATIONS.md sec.14 (SN-023)", confidence="VERIFIED")},
+            warnings=warnings,
+            confidence="VERIFIED",
+        )
+
+
+# Register all new models.
+MODEL_REGISTRY["aps_voltage"] = APSVoltageModel()
+MODEL_REGISTRY["cam_position_sensor"] = CamPositionSensorModel()
+MODEL_REGISTRY["stator_peak_voltage"] = StatorPeakVoltageModel()
+MODEL_REGISTRY["speed_sensor_pulse"] = SpeedSensorPulseModel()
+MODEL_REGISTRY["ignition_coil_resistance"] = IgnitionCoilResistanceModel()
+MODEL_REGISTRY["injector_coil_resistance"] = InjectorCoilResistanceModel()
+MODEL_REGISTRY["thermoswitch_continuity"] = ThermoswitchModel()
+MODEL_REGISTRY["oil_pressure_switch"] = OilPressureSwitchModel()
+MODEL_REGISTRY["fuel_sender_resistance"] = FuelSenderModel()

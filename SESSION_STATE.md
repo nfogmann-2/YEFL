@@ -8,7 +8,7 @@
 
 ## Current milestone
 
-Phase 0/1: corpus control and static analysis. Core CLI works (113 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian, including the differing 6BU code bodies; the independent decoder agrees on 39,347 checked rows (98.4%) across all 54 sampled mnemonics. The `maps` hypothesis store is implemented for 6D3 and 6BU. Exact MCU and full memory map remain unverified. Native emulation stays blocked.
+Phase 0/1: corpus control and static analysis. Core CLI works (143 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian, including the differing 6BU code bodies; the independent decoder agrees on 39,347 checked rows (98.4%) across all 54 sampled mnemonics. The `maps` hypothesis store is implemented for 6D3 and 6BU. Exact MCU and full memory map remain unverified. Native emulation stays blocked.
 
 ## Current task
 
@@ -19,7 +19,7 @@ Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 r
 | Item | Status |
 | --- | --- |
 | Startup recovery / state reconstruction | VERIFIED |
-| Tests | VERIFIED (113 pass, 2026-12-02) |
+| Tests | VERIFIED (143 pass, 2026-12-02) |
 | Protected corpus hashes | VERIFIED unchanged |
 | SQLite integrity | VERIFIED (`quick_check` = ok) |
 | Git worktree | CLEAN except ignored artifacts; HEAD `d8dc2ef` |
