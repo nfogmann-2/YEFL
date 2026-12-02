@@ -12,7 +12,7 @@ Phase 0/1: corpus control and static analysis. Core CLI works (158 tests pass). 
 
 ## Current task
 
-Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, the 81,984-byte image analysis, and the hardware interface map are complete. Next active task: correlate documented sensors/actuators to firmware behavior (identify candidate firmware functions).
+Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, the 81,984-byte image analysis, and the hardware interface map are complete. Next active task: Phase 2 evidence-gated expansion — expand hardware interface map and simulation models only as new documented or firmware evidence emerges.
 
 ## Task status
 
@@ -77,13 +77,21 @@ Public parts sources confirm `6D3-8591A-*` and `6BU-8591A-*` are Yamaha VX1100 E
 
 ## Pending experiments
 
-1. Implement additional simulation models (ECT, MAP/IAT, fuel-pump).
-2. Expand hardware interface map as new evidence emerges.
-3. Investigate the 81,984-byte images further (optional).
+1. Phase 2 evidence-gated expansion (next)
+   - Expand hardware interface map only when new documented evidence supports an entry.
+   - Implement additional simulation models only when documented specs exist.
+   - Do not invent transfer functions or peripheral assignments.
+
+2. Correlate documented sensors/actuators to firmware behavior
+   - Identify candidate firmware functions only when independently verified.
+   - Do not fabricate addresses.
+
+3. Investigate the 81,984-byte images further (optional)
+   - Test container, compression, encryption hypotheses.
 
 ## Next action
 
-Implement the `maps` command group for versioned memory-map hypotheses: store observed addresses (`0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, `0x808000`) as labelled hypotheses with evidence and confidence, and keep `0x3FFFA` as an ASCII identifier field. Do not promote any address to a verified map.
+Phase 2 evidence-gated expansion: expand hardware interface map and simulation models only as new documented or firmware evidence emerges. Native emulation remains blocked.
 
 ## Recovery instructions
 

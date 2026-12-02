@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Phase 1 evidence work is substantially complete. Remaining work: inspect candidate firmware function bodies (0x036C, 0xD9A0, 0x24BC) for sensor/actuator idioms; expand the hardware interface map only as new evidence emerges. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
+Phase 1 evidence work is substantially complete. All documented sensor/actuator specifications with numeric ranges have been implemented as simulation models (22 models, 158 tests). The hardware interface map covers all 58 documented pins. Remaining work is evidence-gated: expand only when new documented or firmware evidence emerges. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
@@ -24,7 +24,6 @@ Phase 1 evidence work is substantially complete. Remaining work: inspect candida
 | GitHub repository audit | COMPLETED (`research/GITHUB_REPOSITORY_AUDIT.md`) |
 | Non-destructive GitHub cleanup | COMPLETED (.gitignore, README, CI, metadata) |
 | `maps` hypothesis store | COMPLETED / VERIFIED (versioned, 6 tests, seeded 20 hypotheses) |
-| Model-based simulation models | COMPLETED / VERIFIED (3 models, 12 tests) |
 | Hardware interface map | COMPLETED / VERIFIED (58 pins, 12 signals, 10 unresolved; no firmware correlations) |
 | Model-based simulation interface | COMPLETED / VERIFIED (design + `yefl/simulation.py` + 8 tests) |
 | Model-based simulation models | COMPLETED / VERIFIED (22 models, 64 tests) |
@@ -36,11 +35,14 @@ Phase 1 evidence work is substantially complete. Remaining work: inspect candida
 
 ## Immediate actions
 
-1. **Expand hardware interface map as evidence emerges (next)**
-   - Add entries only when new documented evidence supports them.
-   - Preserve all unresolved ambiguities.
+1. **Phase 2: deeper firmware analysis (evidence-gated)**
+   - Inspect candidate function bodies (0x036C, 0xD9A0, 0x24BC) for ADC/sensor idioms.
+   - Map to documented pins only when independently verified. Do not fabricate addresses.
 
-2. **Implement additional simulation models as evidence allows**
+2. **Expand hardware interface map as evidence emerges**
+   - Add entries only when new documented evidence supports them.
+
+3. **Implement additional simulation models as evidence allows**
    - Only when documented specs exist. Do not invent transfer functions.
 
 ## Do not do yet
