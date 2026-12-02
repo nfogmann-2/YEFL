@@ -43,7 +43,7 @@ A previous, undocumented session attempted to download Ghidra 12.2 (`ghidra_12.2
 
 ## Repository state
 
-- HEAD `6eea0ff` ("Cross-check M32R decoder against documented encodings").
+- Decoder cross-check commit: `710e40a` ("Cross-check M32R decoder against documented encodings").
 - No modified tracked files; worktree clean except ignored artifacts.
 - Added `tools/m32r_decoder_crosscheck.py`, `tests/test_decoder_crosscheck.py`, and `research/M32R_DECODER_CROSSCHECK.md`.
 - Git-ignored artifacts present: `data/yefl.db`, `workspace/reports/`, `workspace/analysis/`, Ghidra distribution, M32R module.
