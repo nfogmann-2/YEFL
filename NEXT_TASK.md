@@ -4,7 +4,7 @@
 
 ## Primary objective
 
-Continue Phase 1 evidence work: implement model-based simulation models (TPS/fuel-pressure/pickup) using the hardware interface map. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
+Continue Phase 1 evidence work: correlate documented sensors/actuators to firmware behavior using the hardware interface map. Keep memory-map claims as labelled hypotheses. Native emulation stays blocked.
 
 ## Corpus identity (verified)
 
@@ -25,21 +25,21 @@ Continue Phase 1 evidence work: implement model-based simulation models (TPS/fue
 | Non-destructive GitHub cleanup | COMPLETED (.gitignore, README, CI, metadata) |
 | Firmware history remediation | **AWAITING APPROVAL** (destructive: history rewrite + force-push) |
 | `maps` hypothesis store | COMPLETED / VERIFIED (versioned, 6 tests, seeded 20 hypotheses) |
+| Model-based simulation models | COMPLETED / VERIFIED (3 models, 12 tests) |
 | Hardware interface map | COMPLETED / VERIFIED (52 pins, 12 signals, 10 unresolved; no firmware correlations) |
 | Model-based simulation interface | COMPLETED / VERIFIED (design + `yefl/simulation.py` + 8 tests) |
 | 81,984-byte image interpretation | BLOCKED / UNKNOWN |
 
 ## Immediate actions
 
-1. **Implement model-based simulation models (next)**
-   - TPS operating-window check (2005 vs 2010 limits).
-   - Fuel-pressure range check (320-327 vs 319-340 kPa).
-   - Pickup peak-voltage comparison.
-   - Use `technical_facts.json` and `HARDWARE_INTERFACE_MAP.json` for numeric values; carry confidence labels.
-
-2. **Correlate documented sensors/actuators to firmware behavior**
+1. **Correlate documented sensors/actuators to firmware behavior (next)**
    - Identify candidate firmware functions consuming sensor-like values.
    - Map to documented pins only when independently verified.
+   - Do not invent ECU memory addresses or peripheral mappings.
+
+2. **Plan model-based simulation models (completed)**
+   - TPS/fuel-pressure/pickup models implemented using documented limits.
+   - No firmware execution; native emulation remains blocked.
 
 ## Do not do yet
 

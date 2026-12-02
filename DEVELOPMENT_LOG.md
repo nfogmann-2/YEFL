@@ -149,3 +149,10 @@
 - Created `research/HARDWARE_INTERFACE_MAP.md` and `research/ECU_SIGNAL_CORRELATION.md`.
 - No firmware offsets, register addresses, or peripheral assignments were fabricated; all correlations remain `UNKNOWN`.
 - Added `tests/test_hardware_map.py` (9 tests). The suite is now 73 tests, OK.
+
+## 2026-12-02 - Model-based simulation models (TPS/fuel-pressure/pickup)
+
+- Added `yefl/simulation_models.py` with `TPSOperatingWindowModel`, `FuelPressureRangeModel`, `PickupPeakVoltageModel` using documented limits (VERIFIED confidence) from the service manuals.
+- Added CLI `simulate list` and `simulate run`; updated `simulate describe` to list models.
+- Added `tests/test_simulation_models.py` (12 tests). The suite is now 85 tests, OK.
+- No firmware execution; native emulation remains blocked.

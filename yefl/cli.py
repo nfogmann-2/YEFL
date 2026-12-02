@@ -13,6 +13,7 @@ from typing import Any
 from .analysis import analyze_firmware, identify_architecture
 from . import maps as maps_module
 from . import simulation as simulation_module
+from . import simulation_models as simulation_models_module
 from .binary import byte_histogram, compare_bytes, entropy, find_ascii_strings, find_utf16le_strings
 from .corpus import (
     detect_revision_candidates,
@@ -147,6 +148,13 @@ def build_parser() -> argparse.ArgumentParser:
     simulate_sub = simulate_parser.add_subparsers(dest="simulate_command", required=True)
     simulate_describe = simulate_sub.add_parser("describe", help="print the simulation interface contract")
     simulate_describe.set_defaults(func=cmd_simulate_describe)
+    simulate_list = simulate_sub.add_parser("list", help="list available simulation models")
+    simulate_list.set_defaults(func=cmd_simulate_list)
+    simulate_run = simulate_sub.add_parser("run", help="run a simulation model on an input JSON")
+    simulate_run.add_argument("model")
+    simulate_run.add_argument("input")
+    simulate_run.add_argument("--output", help="write output JSON to this path")
+    simulate_run.set_defaults(func=cmd_simulate_run)
     simulate_validate = simulate_sub.add_parser("validate", help="validate a simulation input JSON against a model")
     simulate_validate.add_argument("model", help="model id")
     simulate_validate.add_argument("input", help="path to simulation input JSON")
@@ -515,9 +523,31 @@ def cmd_maps_seed(args: argparse.Namespace, db: Database) -> dict[str, Any]:
 def cmd_simulate_describe(args: argparse.Namespace, db: Database) -> dict[str, Any]:
     return {
         "boundary": simulation_module.BOUNDARY_STATEMENT,
-        "models": [],
+        "models": [
+            {"model_id": m.model_id, "description": m.description,
+             "required_signals": list(m.required_signals),
+             "required_calibration": list(m.required_calibration)}
+            for m in simulation_models_module.MODEL_REGISTRY.values()
+        ],
         "note": "No firmware is executed. Models consume named signals and calibration tables only.",
     }
+
+
+def cmd_simulate_list(args: argparse.Namespace, db: Database) -> list[dict[str, Any]]:
+    return [
+        {"model_id": m.model_id, "description": m.description,
+         "required_signals": list(m.required_signals)}
+        for m in simulation_models_module.MODEL_REGISTRY.values()
+    ]
+
+
+def cmd_simulate_run(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    inp = simulation_module.load_input(args.input)
+    out = simulation_models_module.run_model(args.model, inp)
+    result = out.to_dict()
+    if args.output:
+        Path(args.output).write_text(json.dumps(result, indent=2), encoding="utf-8")
+    return result
 
 
 def cmd_simulate_validate(args: argparse.Namespace, db: Database) -> dict[str, Any]:
