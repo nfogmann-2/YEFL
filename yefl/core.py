@@ -19,7 +19,7 @@ class Project:
     def __init__(self, db_path: str | Path):
         self.db_path = Path(db_path)
         self.db = Database(self.db_path)
-        self._callgraph: dict[str, Any] | None = None
+        self._callgraph_cache: dict[str, Any] | None = None
         self._callgraph_path: Path | None = None
         self._native_sessions: dict[str, Any] = {}
         self._native_counter = 0
@@ -92,8 +92,8 @@ class Project:
 
     # ---- call graph ----
     def _callgraph(self) -> dict[str, Any]:
-        if self._callgraph is not None:
-            return self._callgraph
+        if self._callgraph_cache is not None:
+            return self._callgraph_cache
         # try default report path
         candidates = [
             self.db_path.parent.parent / "workspace" / "reports" / "m32r_callgraph.json",
@@ -101,11 +101,11 @@ class Project:
         ]
         for c in candidates:
             if c.is_file():
-                self._callgraph = json.loads(c.read_text(encoding="utf-8"))
+                self._callgraph_cache = json.loads(c.read_text(encoding="utf-8"))
                 self._callgraph_path = c
-                return self._callgraph
-        self._callgraph = {}
-        return self._callgraph
+                return self._callgraph_cache
+        self._callgraph_cache = {}
+        return self._callgraph_cache
 
     def get_callers(self, firmware_id: str, address: str | int) -> list[str]:
         key = _norm_addr(address)

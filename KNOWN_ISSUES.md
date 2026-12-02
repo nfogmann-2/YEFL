@@ -24,6 +24,8 @@
 17. **No GUI or debugger yet.** CLI and reports are the supported interface.
 18. **No native emulator or model-based simulation yet.** Both are intentionally unimplemented.
 
+Scope note: 81,984-byte files are K-TAG compressed backups; excluded from further firmware research by user decision.
+
 ## Repository limitations
 
 19. `data/` and `workspace/` are ignored by Git; reports and databases must be regenerated when cloning.

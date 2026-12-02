@@ -229,6 +229,12 @@ def build_parser() -> argparse.ArgumentParser:
     native_validate = native_sub.add_parser("validate", help="report CPU validation coverage")
     native_validate.set_defaults(func=cmd_native_validate)
 
+    func_parser = subparsers.add_parser("functions", help="firmware function classification")
+    func_sub = func_parser.add_subparsers(dest="functions_command", required=True)
+    func_classify = func_sub.add_parser("classify", help="classify functions for a firmware")
+    func_classify.add_argument("--firmware-id", required=True)
+    func_classify.set_defaults(func=cmd_functions_classify)
+
     aux_parser = subparsers.add_parser("auxiliary", help="auxiliary 81984-byte dump analysis")
     aux_sub = aux_parser.add_subparsers(dest="aux_command", required=True)
     aux_info = aux_sub.add_parser("info", help="identify and hash an auxiliary dump")
@@ -772,6 +778,21 @@ def cmd_native_validate(args: argparse.Namespace, db: Database) -> dict[str, Any
         "status": "experimental",
         "tests": "tests/test_native.py",
     }
+
+
+def cmd_functions_classify(args: argparse.Namespace, db: Database) -> dict[str, Any]:
+    from .core import Project
+    from .function_analysis import build_inventory
+    p = Project(db.path)
+    try:
+        inv = build_inventory(p, args.firmware_id)
+        from collections import Counter
+        counts = Counter(i["classification"] for i in inv)
+        return {"firmware_id": args.firmware_id, "total": len(inv),
+                "counts": dict(counts),
+                "sample": inv[:10]}
+    finally:
+        p.close()
 
 
 def cmd_aux_info(args: argparse.Namespace, db: Database) -> dict[str, Any]:
