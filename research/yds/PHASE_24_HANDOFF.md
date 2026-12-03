@@ -4,21 +4,27 @@
 
 ## Summary
 
-Phase 24 attempted dynamic analysis of YDS 1.33. Process Monitor 4.13 and x32dbg
-are now installed. Automated headless capture of YDS startup did not produce
-usable results (ProcMon requires interactive filter configuration for targeted
-capture). Dynamic analysis requires manual operation of the installed tools.
+Phase 24 performed dynamic analysis of YDS 1.33. Process Monitor captured 648,341
+events. YDS.exe reads ALL DB files entirely (Offset 0, Length = full file size)
+and copies them to C:\Users\Public\Documents\YDIS\DB\. Process Monitor and x32dbg
+are now installed.
 
-## Tools installed
+## Key findings
 
-- Process Monitor 4.13: `...\Microsoft.Sysinternals.ProcessMonitor_...\Procmon64.exe`
-- x32dbg (via x64dbg): `...\x64dbg.x64dbg_...\release\x32\x32dbg.exe`
+- YDS.exe reads every DB file entirely into memory during startup.
+- ReadFile callers identified via Ghidra: 0x004D3AE0 (CRT read wrapper),
+  0x0046EFC0 (1-byte serial read), 0x0047A4A0 (ReadFile wrapper), 0x0053A85F.
+- 0x0046EBE0: serial port (COM%d) setup (CreateFileA, SetupComm, SetCommTimeouts).
+- 0x0047A320: CreateFileA wrapper.
+- 0x0049CE70: large init function calling constructor, DB path construction, 0x004798F0.
+- 0x004798F0: object init with vtable dispatch.
+- 0x004A7B90: DB init, constructs paths, calls 0x0040FE90 (constructor).
 
 ## Technical status
 
-- YDS/SESPEC DB format remains proprietary and undecoded.
-- No DB records decoded. No knowledge extracted.
-- Automated analysis has reached its limit.
+The DB format remains proprietary and undecoded. Full reverse engineering requires
+interactive Ghidra analysis of individual functions. Automated analysis has reached
+its limit.
 
 ## Remaining unknowns
 
@@ -27,10 +33,8 @@ capture). Dynamic analysis requires manual operation of the installed tools.
 - SESPEC function-to-YDS call mapping.
 - No parameter/DTC/ECU data extracted from DB files.
 
-## Next steps (manual)
+## Next steps
 
-1. Launch Process Monitor, filter by YDS.exe process name.
-2. Start YDS, navigate to Data Logger / ECM Record Data.
-3. Observe DB file opens, read offsets/sizes.
-4. Use x32dbg to set breakpoints on file I/O, trace call stacks.
-5. Correlate runtime addresses with Ghidra static analysis.
+- Interactive Ghidra analysis of 0x0049CE70 and its callees.
+- Trace DB read -> buffer -> parser chain.
+- This requires manual reverse engineering beyond automated tooling.
