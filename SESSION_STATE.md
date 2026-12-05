@@ -1,102 +1,111 @@
 # Session State
 
-**Last updated:** 2026-12-02T16:30:00+03:00  
-**Current launch ID:** SESSION-20261202-001  
-**Previous launch ID:** SESSION-20261202-000 (unrecorded; reconstructed from files)  
-**Project root:** `C:\Users\NFogmann\Documents\YEFL`  
+**Last updated:** 2026-12-05
+**Project root:** `C:\Users\NFogmann\Documents\YEFL`
 **Protected corpus:** `C:\Users\NFogmann\Documents\DUMPS` (read-only, unchanged)
+**Git HEAD:** `80d4425` on `main` (plus this session's working-tree changes)
+**Test suite:** 219 tests, OK (2026-12-05)
 
 ## Current milestone
 
-Phase 4: Native Execution Lab (experimental). Core CLI works (183 tests pass). Both 512 KiB images are `IDENTIFIED` as M32R-family big-endian. A pure-Python M32R interpreter now executes real firmware startup and stops at the first unknown MMIO access (0x00800004). Exact MCU, memory map, reset and peripherals remain unverified.
+Phase 26: YDS 1.33 database container recovery. The YDS Windows application is
+the current active research target, not the M32R firmware. The shipped
+`*.dbf` database format is now structurally recovered and implemented in
+`tools/yds_db.py`, with tests in `tests/test_yds_db.py`.
 
 ## Current task
 
-Recovery, reconciliation, `Sport.MPC` correlation, decoder cross-check (39,347 rows), 6BU/6D3 body comparison, GitHub repository remediation, the `maps` hypothesis store, the service-manual research integration (1,052 pages), the low-identity body examination, the 81,984-byte image analysis, and the hardware interface map are complete. Next active task: Phase 2 evidence-gated expansion — expand hardware interface map and simulation models only as new documented or firmware evidence emerges.
+Decode per-file record semantics of the YDS database corpus (Comm and System
+databases) on top of the verified container. The container and common header
+are `VERIFIED`; field meanings, signal mappings, and scaling are `UNKNOWN`.
 
 ## Task status
 
 | Item | Status |
 | --- | --- |
-| Startup recovery / state reconstruction | VERIFIED |
-| Tests | VERIFIED (172 pass, 2026-12-02) |
-| Protected corpus hashes | VERIFIED unchanged |
-| SQLite integrity | VERIFIED (`quick_check` = ok) |
-| Git worktree | CLEAN except ignored artifacts; HEAD `6cd3707` |
-| Undocumented prior analysis | RECOVERED (see session record) |
-| Ghidra 12.2 download | FAILED / quarantined (corrupt 107 MB partial) |
-| Sport.MPC M32R correlation | VERIFIED (own inventory) |
-| Decoder independent cross-check | VERIFIED (39,347 checked rows, 0 disagreements, 54 mnemonics) |
-| 6BU vs 6D3 body comparison | VERIFIED for the comparison; differing 6BU bodies `IDENTIFIED` as M32R |
-| `maps` hypothesis store | COMPLETED / VERIFIED (6 tests; seeded 10 hypotheses each for 6D3 and 6BU) |
-| Model-based simulation interface | COMPLETED / VERIFIED (design + `yefl/simulation.py` + 8 tests) |
-| Hardware interface map | COMPLETED / VERIFIED (52 pins, 12 signals, 10 unresolved; no firmware correlations claimed) |
-| Model-based simulation models | COMPLETED / VERIFIED (3 models, 12 tests) |
-
-## Last successful operation
-
-Verified all five source SHA-256 values, ran the full test suite (50 pass), checked SQLite integrity, confirmed Ghidra 12.1.4 + isolated M32R module are provisioned, completed the guarded M32R correlation for `Sport.MPC`, the independent decoder cross-check (39,347 instructions, 0 disagreements), and the 6BU/6D3 body comparison (187 shared entries, 100% `BL` landing, cosine 0.9998). Completed the GitHub repository audit (`research/GITHUB_REPOSITORY_AUDIT.md`) and non-destructive cleanup (gitignore, README, CI, repo metadata).
-
-## Last failed operation
-
-A previous, undocumented session attempted to download Ghidra 12.2 (`ghidra_12.2_PUBLIC_20261016.zip`). The download stopped at 107,769,856 bytes and is not a valid ZIP. It was renamed to `tools/downloads/ghidra_12.2_PUBLIC_20261016.zip.partial`. No analysis depended on it.
+| Protected corpus hashes | `VERIFIED` unchanged |
+| M32R instruction set for both 512 KiB images | `IDENTIFIED` (exact MCU `UNKNOWN`) |
+| Native M32R execution | Blocked by unverified memory map/peripherals/reset |
+| 81,984-byte files | **Excluded** (firmware backups; do not analyze) |
+| YDS installation inventory (Phase 14) | `VERIFIED` |
+| YDS PE / driver / device chain (Phases 15–22) | `IDENTIFIED` / `CANDIDATE` per phase handoff |
+| YDS database corpus discovered (40 `.dbf`) | `VERIFIED` |
+| Common 80-byte DB header | `VERIFIED` (40/40 files) |
+| Fixed-record container model | `VERIFIED` (37/40 files) |
+| Text encoding (`ASCII \| 0x80`) | `CANDIDATE` |
+| Per-file field/record semantics | `UNKNOWN` |
+| DB parser + tests | `VERIFIED` (`tools/yds_db.py`, `tests/test_yds_db.py`) |
 
 ## Last verified build/test result
 
-`python -m unittest discover -s tests` → 50 tests, OK. No build step (pure Python).
+`python -m unittest discover -s tests` → **219 tests, OK** (2026-12-05).
+`ResourceWarning: unclosed database` messages appear during tests but the suite
+passes; tracked as a known cosmetic issue.
 
 ## Repository state
 
-- Decoder-extension commit (remaining instructions): `8bcda4a`.
-- Cleanup commit: `177121f` ("Add firmware-protection gitignore rules, professional README, CI workflow, and repository audit").
-- GitHub audit: `research/GITHUB_REPOSITORY_AUDIT.md` + `research/REPOSITORY_MAINTENANCE_REPORT.md`. Firmware history remediation completed (force-push to `3e180d3`); dumps purged.
-- No modified tracked files; worktree clean except ignored artifacts.
-- Added `tools/m32r_decoder_crosscheck.py`, `tools/m32r_body_compare.py`, `tests/test_decoder_crosscheck.py`, `tests/test_body_compare.py`, `research/M32R_DECODER_CROSSCHECK.md`, `research/M32R_BODY_COMPARISON.md`.
-- Git-ignored artifacts present: `data/yefl.db`, `workspace/reports/`, `workspace/analysis/`, Ghidra distribution, M32R module.
-- Persistent-state files present: `SESSION_STATE.md`, `FIRMWARE_MODIFICATION_LOG.md`, `history/`, `research/FIRMWARE_IDENTIFIERS.md`.
+- Actual HEAD is `80d4425` ("Phase 24: YDS DB init function analysis").
+- Older documents referencing `6cd3707`/`7412509`, "Phase 4", or "50 tests" are
+  stale; this file supersedes them.
+- Raw YDS traces, Ghidra decompilation, `FUNCTION_DATABASE.sqlite`, and
+  reconstructed DB bytes live under
+  `research/yds/full_reverse_engineering/` and are deliberately **Git-ignored**
+  (proprietary/local-only).
+- The canonical committed DB format report is
+  `research/yds/YDS_DB_CONTAINER_FORMAT.md`.
 
-## Firmware analysis state
+## YDS database findings (this phase)
 
-| Firmware | Size | Identifier string | Architecture |
+- Corpus: 40 `*.dbf` files — 12 `Comm` + 28 `Sys` (`SE0000`–`SE0018`,
+  `SE1000`–`SE1010`), in `C:\Program Files\YDS\InstImage\DB` and a
+  byte-identical duplicate under `C:\Users\Public\Documents\YDIS\DB`.
+- Common 80-byte header: filename[12], tag1[10], tag2[10], code[7],
+  flags[5], date[9], version[8], zero[4], description[15].
+- Container at `0x50`: `record_count`, `record_size`, `field_count`,
+  `descriptor_size=6`; then `field_count × 6` descriptors
+  `(u16 id, u16 offset, u16 length)`; then `record_count × record_size`
+  records; optional 2-byte `0xFFFF` terminator.
+- Exact size equation holds for 37/40 files. Non-conforming:
+  `SEByte.dbf`, `SEMap.dbf`, `SEPat.dbf`.
+- `Sys` records: 64 bytes, 37 shared descriptors, not text.
+- Text records (`SEItem`, `SEUnit`, `SEForm`, `SEMess`, `SESwitch`):
+  `u16 id` + fixed-width text encoded as ASCII with bit 7 mostly set
+  (`0xA0` = space, `0xAA` = `*`, id `0` = placeholder row, id `0xFFFF` =
+  terminator). `SEConv` bodies are formula strings over `X`; `SESwitch` uses a
+  high-byte id namespace (`0x1001..0x1006`) for labelled states.
+- The earlier "82-byte + 8-byte + N×12" DB claim is `REJECTED` as a
+  file-container model; see the canonical report §7.
+
+## Firmware analysis state (unchanged, secondary)
+
+| Firmware | Size | Identifier | Architecture |
 | --- | ---: | --- | --- |
-| `VX1100.MPC` / `VX1100_burnt` | 524,288 | `6D38591AB0` @ `0x3FF64`, `HAD124` @ `0x3FFFA` | M32R big-endian `IDENTIFIED` |
-| `Sport.MPC` | 524,288 | `6BU8591A00` @ `0x3FF64`, `HAD187` @ `0x3FFFA` | M32R big-endian `IDENTIFIED` (differing bodies `IDENTIFIED` via body comparison) |
-| `VX1100` | 81,984 | none | `UNKNOWN` |
-| `VX1100_2` | 81,984 | none | `UNKNOWN` |
-
-## Research state
-
-Public parts sources confirm `6D3-8591A-*` and `6BU-8591A-*` are Yamaha VX1100 ECU assemblies from different model-year ranges. Both embedded strings match the Yamaha part-number format. No exact MCU evidence.
+| `VX1100.MPC` / `VX1100_burnt` | 524,288 | `6D38591AB0` @ `0x3FF64` | M32R big-endian `IDENTIFIED` |
+| `Sport.MPC` | 524,288 | `6BU8591A00` @ `0x3FF64` | M32R big-endian `IDENTIFIED` |
+| `VX1100` / `VX1100_2` | 81,984 | — | **Excluded from analysis** |
 
 ## Active blockers
 
-- No exact MCU part number, full memory map, or hardware-traced reset behaviour.
-- 81,984-byte images remain opaque; shared 489-byte tail is unexplained.
-- Decoder cross-check covers 98.4% of sampled rows (39,347/40,000); instruction-boundary detection is still a heuristic.
-- Eight shared function bodies are below 50% byte identity; not yet explained.
-
-## Pending experiments
-
-1. Phase 2 evidence-gated expansion (next)
-   - Expand hardware interface map only when new documented evidence supports an entry.
-   - Implement additional simulation models only when documented specs exist.
-   - Do not invent transfer functions or peripheral assignments.
-
-2. Correlate documented sensors/actuators to firmware behavior
-   - Identify candidate firmware functions only when independently verified.
-   - Do not fabricate addresses.
-
-3. Investigate the 81,984-byte images further (optional)
-   - Test container, compression, encryption hypotheses.
+- Exact MCU part number, complete memory map, peripheral semantics, and
+  hardware-traced reset behaviour remain unproven.
+- YDS DB field/record semantics, UI scaling, ECU protocol, and IOCTL codes for
+  `\\.\YDISDevice0` remain `UNKNOWN` (hardware-dependent).
+- `SEByte.dbf`, `SEMap.dbf`, `SEPat.dbf` do not follow the fixed-record model.
 
 ## Next action
 
-Phase 2 evidence-gated expansion: expand hardware interface map and simulation models only as new documented or firmware evidence emerges. Native emulation remains blocked.
+1. Decode per-file record layouts and cross-reference `SEItem`/`SEUnit`/
+   `SEForm`/`SEConv`/`SEAct`/`SEMess` identifiers.
+2. Determine whether the `Sys` 37-field schema is model-year-independent.
+3. Cross-check the on-disk container against YDS loader routines
+   (`0x411CD0`, `0x4A7B90`) to confirm the in-memory layout.
+4. Continue down the ranked unresolved-question list; keep hardware claims
+   `UNKNOWN`.
 
 ## Recovery instructions
 
 1. Read `AGENTS.md`, `PROJECT_STATUS.md`, this file, `NEXT_TASK.md`.
-2. Confirm source hashes against `RESOURCE_MANAGEMENT.md`.
+2. Confirm protected hashes against `RESOURCE_MANAGEMENT.md`.
 3. Run `python -m unittest discover -s tests`.
-4. Check `git status` and the latest `history/checkpoints/` file.
+4. Check `git status` — raw YDS artifacts must stay ignored.
 5. Resume at "Next action"; do not restart earlier phases.

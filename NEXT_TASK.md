@@ -1,58 +1,66 @@
 # Next Task
 
-**Updated:** 2026-12-02 (SESSION-20261202-001)
+**Updated:** 2026-12-05
+**Active track:** YDS 1.33 Windows application reverse engineering (Phase 26)
+**HEAD at update:** `80d4425`
 
 ## Primary objective
 
-Phase 1 evidence work is substantially complete (see `research/PHASE1_COMPLETION_MILESTONE.md`). Remaining work is evidence-gated. Next: Phase 2 deeper firmware analysis of candidate functions (0x036C, 0xD9A0, 0x24BC) for ADC/sensor idioms, and expansion of the hardware interface map only as new documented or firmware evidence emerges. Native emulation stays blocked.
-
-## Corpus identity (verified)
-
-| File | Embedded identifier | Public match | Consequence |
-| --- | --- | --- | --- |
-| `VX1100.MPC` / `VX1100_burnt` | `6D38591AB0` @ `0x3FF64` | `6D3-8591A-B0` | Earlier VX1100 ECU |
-| `Sport.MPC` | `6BU8591A00` @ `0x3FF64` | `6BU-8591A-00` | Later VX1100 ECU; separate part number |
-
-## Task status
-
-| Task | Status |
-| --- | --- |
-| Guarded M32R correlation, `Sport.MPC` | COMPLETED / VERIFIED (own inventory, 663 functions) |
-| Firmware identifier extraction and cross-check | COMPLETED / VERIFIED |
-| Decoder independent cross-check | COMPLETED / VERIFIED (39,347 checked rows, 0 disagreements, 54 mnemonics, 98.4%) |
-| 6BU vs 6D3 code-body comparison | COMPLETED; differing 6BU bodies `IDENTIFIED` as M32R |
-| GitHub repository audit | COMPLETED (`research/GITHUB_REPOSITORY_AUDIT.md`) |
-| Non-destructive GitHub cleanup | COMPLETED (.gitignore, README, CI, metadata) |
-| `maps` hypothesis store | COMPLETED / VERIFIED (versioned, 6 tests, seeded 20 hypotheses) |
-| Hardware interface map | COMPLETED / VERIFIED (58 pins, 12 signals, 10 unresolved; no firmware correlations) |
-| Model-based simulation interface | COMPLETED / VERIFIED (design + `yefl/simulation.py` + 8 tests) |
-| Model-based simulation models | COMPLETED / VERIFIED (22 models, 64 tests) |
-| Firmware function candidates | COMPLETED / VERIFIED (6 functions inspected; no pin mapping) |
-| Firmware peripheral access | COMPLETED / VERIFIED (reset/init sequence documented; candidate regions) |
-| Call graph / data flow / signal chains | COMPLETED / VERIFIED (626/620 edges, 0 unresolved) |
-| 81,984-byte image interpretation | BLOCKED / UNKNOWN (high-entropy; no standard magic/compression/periodicity) |
-| GitHub repository audit & cleanup | COMPLETED (firmware dumps purged from history; CI added) |
+Decode the YDS database corpus on top of the verified container: per-file
+record layouts, identifier cross-references, and the mapping to UI parameters.
+Then return to the ranked unresolved questions in
+`research/yds/full_reverse_engineering/UNRESOLVED_QUESTIONS.md` (local-only)
+and the committed phase handoffs.
 
 ## Immediate actions
 
-1. **Await new evidence** (evidence-gated)
-   - No new documented or firmware evidence is currently available.
-   - Expand the hardware interface map and simulation models only when new evidence supports an entry.
-   - Do not fabricate peripheral assignments or transfer functions.
+1. **Per-file record decoding** (`CANDIDATE` → `IDENTIFIED` where evidence allows)
+   - `Comm\SEItem.dbf` (371 records), `SEUnit.dbf` (24), `SEForm.dbf` (18),
+     `SEConv.dbf` (63), `SEAct.dbf` (97), `SEMess.dbf` (283),
+     `SESwitch.dbf` (10), `SEBit.dbf` (1083), `SEAnybit.dbf` (1).
+   - Determine whether record ids cross-reference the same id space as `Sys`
+     records and whether `SEForm`/`SEUnit` index into `SEItem`.
+   - Keep every inference labelled; do not guess ECU semantics.
 
-2. **Phase 2 decision point**
-   - Deeper firmware analysis (0x036C, 0xD9A0, 0x24BC) requires new evidence or a decision to proceed speculatively.
-   - Hardware tracing on a real ECU would upgrade confidence from `CANDIDATE` to `VERIFIED`.
-   - Native emulation remains blocked until MCU, memory map, and reset behavior are verified.
+2. **System schema stability**
+   - All 28 `Sys` files share `record_size=64`, `field_count=37`, and the same
+     descriptors. Test whether this is a fixed schema or a per-model-year
+     constant by looking for other shipped model databases.
+   - The 37 descriptors and their `0xFF` sentinels / float32 fields are
+     structurally `VERIFIED`; their meaning is `UNKNOWN`.
+
+3. **Outlier grammars**
+   - `SEByte.dbf`, `SEMap.dbf`, `SEPat.dbf` do not satisfy the fixed-record
+     container. Characterise each one separately; `SEMap.dbf` contains
+     little-endian float32 tables (descending 99, 95, 91, … with a 20-byte
+     stride at `0x90`) — a `CANDIDATE` calibration/breakpoint map.
+
+4. **Loader cross-check**
+   - Confirm that the on-disk container matches the in-memory structures parsed
+     by YDS loader routines (`0x411CD0`, `0x4A7B90`). The earlier
+     "82+8+N×12" claim is `REJECTED` as a file-container description; any
+     statement about those routines must be re-derived.
+
+5. **Corpus hygiene**
+   - Raw traces, decompiled code, SQLite indexes, and reconstructed DB bytes
+     stay under the Git-ignored `research/yds/full_reverse_engineering/`.
+   - Only synthesis documents and deterministic tooling are committed.
 
 ## Do not do yet
 
-- Do not start a native emulator.
-- Do not flash, connect to hardware, or upload firmware data.
-- Do not claim an exact MCU part number.
-- Do not treat the third-party SLEIGH module's peripheral symbols as 6D3 or 6BU facts.
+- Do not analyze, decompress, decrypt, or reconstruct 81,984-byte files; they
+  are firmware backups and explicitly out of scope.
+- Do not connect to an ECU, flash, or write to `\\.\YDISDevice0` or any serial
+  port.
+- Do not upload firmware bytes, proprietary database bytes, strings, or hashes
+  to external services.
+- Do not claim an exact MCU part number or invent peripheral semantics.
+- Do not weaken the native M32R strict-MMIO stop policy.
 - Do not modify anything in `C:\Users\NFogmann\Documents\DUMPS`.
 
 ## Exit criteria for this task
 
-The decoder cross-check covers the remaining frequent instructions, the memory-map claims are stored as labelled hypotheses, and the 6BU/6D3 comparison is recorded with its confidence boundary. Native emulation remains disabled until an exact device map, peripheral model, and reset behaviour are verified.
+The container parser and its tests remain green; each decoded record family has
+a written evidence trail and confidence label; the loader cross-check either
+confirms the on-disk model or documents the discrepancy. Hardware-dependent
+claims remain `UNKNOWN`.

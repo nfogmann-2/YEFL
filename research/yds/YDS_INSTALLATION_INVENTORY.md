@@ -16,7 +16,7 @@
 ## Database files (InstImage/DB)
 
 - `Comm/` — 13 .dbf files (SEAct, SEAnybit, SEBit, SEByte, SEConv, SEForm, SEItem, SEMap, SEMess, SEPat, SESwitch, SEUnit, SESpec.dll).
-- `Sys/` — ~40 .dbf files (SE0000-SE0018, SE1000-SE1010).
+- `Sys/` — 28 .dbf files (SE0000-SE0018, SE1000-SE1007, SE1010).
 - `YDIS.Msg`, `YDSINFO.CFG`.
 
 ## File format

@@ -31,6 +31,13 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | 2005 and 2010 Yamaha VX service manuals processed (1,052 pages) | IDENTIFIED | Secondary vision model: 100% page-marker verification, SHA-256 recorded, ECU pinouts, sensor/actuator specs, DTCs, wiring diagrams; see `reference/manuals/processed/PRIMARY_MODEL_HANDOFF.md` |
 | `0x200` reset target / startup sequence | CANDIDATE | Coherent M32R disassembly; not hardware-traced or manufacturer-confirmed |
 | Observed high addresses `0x800004`, `0x807F54`, `0x807FF4`, `0x807FF8`, `0x808000` | CANDIDATE | Literal operands in reset/init code; SFR/RAM assignment is generic M32R context, not a verified 6D3 map |
+| YDS 1.33 ships 40 `.dbf` files (12 Comm + 28 Sys) | VERIFIED | Recursive file inventory; `C:\Program Files\YDS\InstImage\DB` and `C:\Users\Public\Documents\YDIS\DB` are byte-identical |
+| All 40 YDS DB files share an 80-byte header | VERIFIED | Byte inspection; filename field matched the on-disk name in 40/40 files |
+| YDS DB fixed-record container | VERIFIED | `record_count`/`record_size`/`field_count`/`descriptor_size=6`, 6-byte descriptors, then records; exact size equation holds for 37/40 files |
+| YDS `Sys` records are 64 bytes with 37 shared fields | VERIFIED | All 28 `Sys` files; field meanings `UNKNOWN` |
+| YDS text encoding is ASCII with bit 7 set | CANDIDATE | `0xA0` = space, `0xAA` = `*`; id `0` is a placeholder row and id `0xFFFF` a terminator; decodes `Engine speed`, `r/min`, `MPa`, `%5.1f`, messages |
+| YDS `SEByte`/`SEMap`/`SEPat` grammars | UNKNOWN | Non-conforming to the fixed-record container; `SEMap` contains little-endian float32 tables |
+| Earlier "82-byte + 8-byte + N×12" YDS DB model | REJECTED (as file container) | Does not fit shipped file sizes; see `research/yds/YDS_DB_CONTAINER_FORMAT.md` §7 |
 
 ## Source register
 
@@ -81,6 +88,10 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | Firmware signal chains | `research/FIRMWARE_SIGNAL_CHAINS.md` | Candidate chains S1-S4 with evidence and unknowns | CANDIDATE/UNKNOWN |
 | Firmware subsystem analysis | `research/FIRMWARE_SUBSYSTEM_ANALYSIS.md` | Sensor/control/actuator/diagnostic/init sections | CANDIDATE/UNKNOWN |
 | Firmware variant comparison | `research/FIRMWARE_VARIANT_COMPARISON.md` | 6D3 vs 6BU call graph and data flow comparison | CANDIDATE/UNKNOWN |
+| YDS database container | `research/yds/YDS_DB_CONTAINER_FORMAT.md` | 80-byte header, fixed-record container, text encoding, corrections | Container `VERIFIED`; text `CANDIDATE`; semantics `UNKNOWN` |
+| YDS DB parser | `tools/yds_db.py` + `tests/test_yds_db.py` | Read-only structural parser and regression tests | Deterministic; stdlib only |
+| YDS phase handoffs | `research/yds/PHASE_14_HANDOFF.md` … `PHASE_24_HANDOFF.md` | Installed components, tracing, device chain, loader routines | Mixed `IDENTIFIED`/`CANDIDATE`; raw artifacts local-only |
+| Session state reconciliation | `research/SESSION_STATE_RECONCILIATION.md` | Actual HEAD/tests, stale-document classification, corpus observation, DB corrections | Deterministic audit of documents vs evidence |
 
 ## Interpretation rules
 

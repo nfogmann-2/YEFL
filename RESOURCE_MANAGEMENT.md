@@ -12,7 +12,9 @@
 | `VX1100_2` | 81,984 B | `64B75BCF7C1C3361B96B0B4B918B98A949707639094C60E47202BB757B5D6C50` |
 | `VX1100_burnt` | 524,288 B | `F1ABD4C9AC6BBE2904F40CC0875AA76F662CAB4CD8FD21944C85234CBE6D0929` |
 
-These hashes were rechecked after all analysis on 2026-12-02; no original was modified.
+These hashes were rechecked after all analysis on 2026-12-05; no original was
+modified. Any file of exactly 81,984 bytes is an excluded firmware backup; it is
+hashed once for integrity and not analysed further.
 
 ## Project-owned data
 
@@ -28,6 +30,19 @@ These hashes were rechecked after all analysis on 2026-12-02; no original was mo
 - `history/` — session, checkpoint, experiment, failure, and recovery records (small text files, safe to commit).
 - `workspace/reports/ghidra_FW-F1ABD4C9AC6B_*.json` — generated real-firmware inventory, Git-ignored.
 - `workspace/reports/ghidra_control_random_512k.json` — generated control inventory, Git-ignored.
+
+## YDS research artifacts
+
+- `research/yds/YDS_DB_CONTAINER_FORMAT.md` — committed synthesis of the
+  verified `.dbf` container; safe to publish (no proprietary bytes).
+- `tools/yds_db.py` and `tests/test_yds_db.py` — committed deterministic parser
+  and tests; read-only and stdlib-only.
+- `research/yds/full_reverse_engineering/` — **Git-ignored, local-only**:
+  Frida traces, decompiled proprietary code, `FUNCTION_DATABASE.sqlite`, and
+  reconstructed database bytes. Do not commit or upload.
+- The installed DB corpus under `C:\Program Files\YDS\InstImage\DB` and
+  `C:\Users\Public\Documents\YDIS\DB` is proprietary input; it is read only and
+  never copied into the project.
 
 ## Isolated third-party tooling
 

@@ -24,7 +24,31 @@
 17. **No GUI or debugger yet.** CLI and reports are the supported interface.
 18. **No native emulator or model-based simulation yet.** Both are intentionally unimplemented.
 
-Scope note: 81,984-byte files are K-TAG compressed backups; excluded from further firmware research by user decision.
+Scope note: any file of exactly 81,984 bytes is a firmware backup and is
+**excluded** from analysis. Do not investigate its entropy, compression,
+encryption, container format, or reconstruction. This is a user decision and
+overrides older queue entries.
+
+## YDS reverse-engineering limitations
+
+29. **YDS DB field semantics are `UNKNOWN`.** The 80-byte header and the
+    fixed-record container are `VERIFIED` for 37/40 shipped files, and text
+    records decode cleanly, but the meaning of each field, the mapping to ECU
+    signals, UI scaling, and conversions are not established.
+30. **Three DB files do not follow the fixed-record container.** `SEByte.dbf`,
+    `SEMap.dbf`, and `SEPat.dbf` are reported as non-conforming. `SEMap.dbf`
+    contains little-endian float32 tables; their semantics are `UNKNOWN`.
+31. **The earlier DB format note was wrong and is superseded.** The
+    "82-byte primary + 8-byte secondary + N×12 entries" model is `REJECTED` as
+    a file-container description. See
+    `research/yds/YDS_DB_CONTAINER_FORMAT.md` §7.
+32. **YDS device and ECU protocol remain hardware-dependent.** `\\.\YDISDevice0`
+    IOCTLs, the ECU wire protocol, and physical channel mappings cannot be
+    confirmed without hardware access, which is not authorized.
+33. **Raw YDS artifacts are local-only.** Decompiled code, traces,
+    `FUNCTION_DATABASE.sqlite`, and reconstructed DB bytes are Git-ignored and
+    are not part of a clean clone; regenerate them from the installed
+    application when needed.
 
 ## Repository limitations
 
@@ -36,10 +60,16 @@ Scope note: 81,984-byte files are K-TAG compressed backups; excluded from furthe
 
 22. **The corpus spans two part numbers.** `VX1100.MPC` embeds `6D3-8591A-B0`; `Sport.MPC` embeds `6BU-8591A-00`. Both are VX1100 ECU assemblies in public catalogues, but they are different parts and may differ in code, calibration, and memory layout.
 23. **`0x3FF64` identity strings are image labels, not integrity proof.** They show which part an image claims to be; they do not prove the image is stock or unmodified.
-28. **81,984-byte images remain opaque.** Both files are high-entropy (7.9975), share a 10-byte prefix, a 59-byte run, and a 489-byte suffix, and differ in 80,927 bytes. No standard magic, no zlib/raw-deflate, no periodicity. Interpretation is `UNKNOWN` (encrypted vs random cannot be distinguished). See `research/EIGHTY_ONE_KB_IMAGES.md`. Do not treat entropy alone as proof.
-25. **A prior Ghidra 12.2 download was invalid.** The 107,769,856-byte archive was truncated; it is quarantined as `*.zip.partial`. Current public Ghidra has no core M32R module, so 12.1.4 remains the working tool.
-27. **Service-manual ambiguities preserved.** The integrated VX service-manual research (see `reference/manuals/processed/PRIMARY_MODEL_HANDOFF.md` §7) documents unresolved items: APS ECM pairing conflict (2010), ECM L1 color differences (2005 vs 2010), pickup-resistance measurement-point ambiguity, partially decoded symbol-font glyphs, un-extracted 2005 Trouble Analysis Chart dots, untraced joint couplers 1–3, and unknown 2005 steering-sensor lead colors. These remain `UNKNOWN`; do not infer.
+24. **A prior Ghidra 12.2 download was invalid.** The 107,769,856-byte archive was truncated; it is quarantined as `*.zip.partial`. Current public Ghidra has no core M32R module, so 12.1.4 remains the working tool.
+25. **Service-manual ambiguities preserved.** The integrated VX service-manual research (see `reference/manuals/processed/PRIMARY_MODEL_HANDOFF.md` §7) documents unresolved items: APS ECM pairing conflict (2010), ECM L1 color differences (2005 vs 2010), pickup-resistance measurement-point ambiguity, partially decoded symbol-font glyphs, un-extracted 2005 Trouble Analysis Chart dots, untraced joint couplers 1–3, and unknown 2005 steering-sensor lead colors. These remain `UNKNOWN`; do not infer.
 
 ## Resolution status
 
-Items 1–10 require additional evidence: broader decoder coverage, device/PCB documentation, or hardware tracing. The decoder cross-check (item 9) is `VERIFIED` for the checked subset (39,347 rows, 98.4%), the `Sport.MPC` correlation is complete, the differing 6BU bodies are `IDENTIFIED` as M32R (item 26), and the 81,984-byte pair remains `UNKNOWN` (item 28). Items 11–18 are tooling or planning limitations and are tracked in `NEXT_TASK.md`. Items 19–21 are intentional design choices.
+Items 1–10 require additional evidence: broader decoder coverage, device/PCB
+documentation, or hardware tracing. The decoder cross-check (item 9) is
+`VERIFIED` for the checked subset (39,347 rows, 98.4%), the `Sport.MPC`
+correlation is complete, and the differing 6BU bodies are `IDENTIFIED` as M32R.
+Items 11–18 are tooling or planning limitations and are tracked in
+`NEXT_TASK.md`. Items 19–21 are intentional design choices. Items 29–33 cover
+YDS and remain open until loader/UI evidence or authorized hardware tracing is
+available.

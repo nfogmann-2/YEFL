@@ -12,6 +12,11 @@ workspace/
 tools/downloads/
 tools/ghidra/
 tools/experiments/
+tools/ghidra_projects/
+
+# Raw YDS dynamic-analysis artifacts kept local only (large traces, decompiled
+# proprietary code, SQLite indexes, reconstructed database bytes)
+research/yds/full_reverse_engineering/
 
 # Original firmware dumps (protected research input; never commit)
 DUMPS/

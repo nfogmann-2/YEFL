@@ -1,12 +1,44 @@
 # Project Status
 
-**As of:** 2026-12-02 (SESSION-20261202-001)  
-**Workspace:** `C:\Users\NFogmann\Documents\YEFL`  
+**As of:** 2026-12-05
+**Workspace:** `C:\Users\NFogmann\Documents\YEFL`
 **Protected corpus:** `C:\Users\NFogmann\Documents\DUMPS` (read-only)
+**HEAD:** `80d4425` (+ working-tree changes)
+**Tests:** 219, OK
 
 ## Overall phase
 
-YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, and guarded reverse-engineering integration. Core CLI infrastructure is working and tested. The M32R-family instruction set is `IDENTIFIED` for both 512 KiB images (6D3 `VX1100.MPC` and 6BU `Sport.MPC`) from correlated local evidence, including the differing 6BU code bodies. The exact MCU part, full memory map, and startup semantics remain unverified, so native emulation is still blocked.
+YEFL is in Phase 26. The M32R-family instruction set is `IDENTIFIED` for both
+512 KiB images (6D3 `VX1100.MPC`, 6BU `Sport.MPC`), but the exact MCU, memory
+map, peripheral semantics, and reset behaviour remain unverified, so native
+emulation is blocked. The active track is reverse engineering of the Yamaha
+Diagnostic System (YDS) 1.33 Windows application: its installed components,
+device chain, startup behaviour, and shipped database corpus.
+
+## YDS reverse engineering (Phases 14–26)
+
+- Installed-software inventory, PE details, and runtime component inventory.
+- Frida 17.30.1 startup tracing established that YDS reads all shipped DB files
+  in full and copies them to `C:\Users\Public\Documents\YDIS\DB`.
+- Ghidra headless analysis produced a 10,750-function YDS database; raw
+  decompilation and indexes stay local/untracked.
+- Registry `DataPath`/`DBPath` chain, device `\\.\YDISDevice0`
+  (VID `06D3`/PID `2802` via `ISO_adap.sys`), and serial COM1/COM2 fallback
+  identified.
+- `SESPEC.DLL` is a single-export formatting helper.
+- **Database corpus recovered:** 40 `*.dbf` files (12 Comm + 28 Sys), duplicated
+  under `C:\Program Files\YDS\InstImage\DB` and `C:\Users\Public\Documents\YDIS\DB`.
+- **Common 80-byte header `VERIFIED` in 40/40 files.**
+- **Fixed-record container `VERIFIED` in 37/40 files:**
+  `record_count`, `record_size`, `field_count`, `descriptor_size=6`, then
+  6-byte `(id, offset, length)` descriptors, then fixed-size records, then an
+  optional 2-byte `0xFFFF` terminator.
+- Text encoding is ASCII with bit 7 set (`0xA0` space, `0xAA` = `*`);
+  `CANDIDATE` but matches human-readable item/unit/message strings.
+- The earlier "82-byte primary + 8-byte secondary + N×12 entries" model is
+  `REJECTED` as a file-container description.
+- Parser: `tools/yds_db.py`; tests: `tests/test_yds_db.py`;
+  report: `research/yds/YDS_DB_CONTAINER_FORMAT.md`.
 
 ## Completed
 
@@ -55,7 +87,7 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 | Source files and hashes are stable | VERIFIED |
 | `VX1100.MPC` and `VX1100_burnt` are byte-identical | VERIFIED |
 | 524,288-byte images are low-entropy with structured prefixes | VERIFIED |
-| 81,984-byte images are near-uniform high entropy with shared first 64 bytes | VERIFIED |
+| 81,984-byte files are firmware backups | Excluded (out of scope) |
 | `VX1100.MPC` embeds the part identifier `6D3-8591A-B0` | IDENTIFIED | Literal ASCII `6D38591AB0` at file offset `0x3FF64`; matches a Yamaha VX1100 ECU assembly in public catalogues |
 | `Sport.MPC` embeds the part identifier `6BU-8591A-00` | IDENTIFIED | Literal ASCII `6BU8591A00` at `0x3FF64`; matches a later Yamaha VX1100 ECU assembly |
 | `0x3FFFA` is an ASCII identification field | IDENTIFIED | Literal `HAD124` / `HAD187`; exact calibration/version semantics remain `CANDIDATE` |
@@ -71,26 +103,33 @@ YEFL is in Phase 0/1: environment discovery, corpus control, static analysis, an
 | Exact MCU part number | UNKNOWN |
 | Full memory map and peripheral assignment | CANDIDATE / UNKNOWN |
 | Native emulation readiness | Blocked |
+| YDS ships 40 `.dbf` files (12 Comm + 28 Sys) | VERIFIED | Two byte-identical install trees |
+| Common 80-byte DB header | VERIFIED | 40/40 files; filename field matches disk name |
+| Fixed-record DB container | VERIFIED | 37/40 files satisfy the exact size equation |
+| DB text encoding (`ASCII \| 0x80`) | CANDIDATE | Decodes item/unit/message strings |
+| DB field/record semantics and signal mapping | UNKNOWN | Requires loader/UI evidence |
 
 ## Active / not yet implemented
 
-- The decoder covers 39,347 rows (98.4% of sampled rows) across all 54 sampled mnemonics.
-- `maps` hypothesis store implemented for 6D3 and 6BU (versioned, evidence-linked).
-- Model-based simulation interface defined (design doc + `yefl/simulation.py`); no firmware execution. Native emulation remains blocked.
-- Examine the eight shared bodies below 50% byte identity: resolved as a mix of boundary artefacts and calibration differences. See `research/M32R_BODY_COMPARISON.md` §8.
-- Verify whether the 81,984-byte images are containers, encrypted payloads, or another address space: analysed — high-entropy, no standard magic, no zlib, no periodicity; interpretation `UNKNOWN`. See `research/EIGHTY_ONE_KB_IMAGES.md`.
-- Memory map and calibration table identification; keep `0x3FFFA` as a calibration-number candidate only.
-- Model-based simulation design (separate from native emulation).
-- Native emulation planning (blocked until memory map, peripherals, and reset behaviour are verified).
-- Debugger and GUI.
-- Additional test coverage for any future map/simulation/debugger modules.
+- Decode YDS per-file record semantics (`SEItem`, `SEUnit`, `SEForm`, `SEConv`,
+  `SEAct`, `SEMess`, `SESwitch`, `SEBit`, `SESwitch`) and their cross-references.
+- Determine whether the 37-field `Sys` schema is fixed across model years.
+- Characterise the three non-conforming DB files (`SEByte`, `SEMap`, `SEPat`).
+- Cross-check the on-disk container against YDS loader routines (`0x411CD0`,
+  `0x4A7B90`).
+- Continue the ranked YDS unresolved-question list (device IOCTLs, ECU protocol,
+  UI scaling).
+- M32R firmware: memory-map and calibration-table identification; keep
+  `0x3FFFA` as a calibration-number candidate only. Native emulation remains
+  blocked.
 
 ## Blocked
 
 - Exact MCU cannot be identified from public material or firmware bytes alone.
 - The module's generic M32R memory map is not a verified 6D3 map.
-- No physical ECU/PCB evidence is available.
-- The two 81,984-byte high-entropy images remain opaque beyond header/container-level observations.
+- No physical ECU/PCB evidence is available, so YDS device IOCTLs and the ECU
+  wire protocol cannot be confirmed.
+- 81,984-byte files are intentionally excluded; they are not a blocker.
 
 ## Verification commands
 
@@ -101,6 +140,8 @@ python -m yefl --json ghidra status
 python -m yefl --json ghidra verify-synthetic
 python -m yefl --json ghidra verify-m32r
 python -m yefl --json architecture identify FW-F1ABD4C9AC6B
+python -m unittest tests.test_yds_db
+python tools/yds_db.py "C:\Program Files\YDS\InstImage\DB"
 ```
 
 See `FIRMWARE_CORPUS_REPORT.md`, `ENVIRONMENT_REPORT.md`, `NEXT_TASK.md`, and `KNOWN_ISSUES.md` for details.

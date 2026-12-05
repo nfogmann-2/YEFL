@@ -228,3 +228,70 @@
 
 - Created `research/CANDIDATE_FUNCTION_CROSS_VARIANT.md`: 0x036C and 0x24BC have identical instruction counts and constant sets in both variants; 0xD9A0 not sampled in 6BU (sampling gap). No sensor correlation established.
 - Updated `research/FIRMWARE_FUNCTION_CANDIDATES.md` section 9 with body inspection of 0x036C, 0xD9A0, 0x24BC.
+
+## 2026-12-03..05 — YDS 1.33 application reverse engineering (Phases 14–25)
+
+- Pivoted the active research track from M32R firmware deep-RE to the installed
+  Yamaha Diagnostic System 1.33 Windows application. Firmware findings remain
+  valid and are retained.
+- Completed installed-software inventory, PE details, Frida 17.30.1 startup
+  tracing, and Ghidra headless analysis (10,750-function database). Raw traces,
+  decompiled code, and function indexes are kept local and untracked.
+- Traced the registry `DataPath`/`DBPath` chain, device `\\.\YDISDevice0`
+  (VID `06D3` / PID `2802` via `ISO_adap.sys`), and serial COM1/COM2 fallback.
+  `SESPEC.DLL` is a single-export formatting helper.
+- Established that YDS reads every shipped DB file in full and copies the tree
+  to `C:\Users\Public\Documents\YDIS\DB`.
+- Per-phase details are in `research/yds/PHASE_14_HANDOFF.md` …
+  `PHASE_24_HANDOFF.md`, `DYNAMIC_FILE_ACTIVITY.md`, and
+  `YDS_LOADER_REVERSE_ENGINEERING.md`.
+
+## 2026-12-05 — YDS database container recovered (Phase 26)
+
+- Discovered the real DB corpus: 40 `*.dbf` files (12 `Comm` + 28 `Sys`) under
+  `C:\Program Files\YDS\InstImage\DB`, duplicated byte-for-byte under
+  `C:\Users\Public\Documents\YDIS\DB`.
+- Established a common 80-byte header across all 40 files: filename[12],
+  tag1[10], tag2[10], code[7], flags[5], date[9], version[8], zero[4],
+  description[15]. The filename field matched the on-disk name in 40/40 files.
+- Recovered the fixed-record container from offset `0x50`:
+  `record_count`, `record_size`, `field_count`, `descriptor_size=6`; then
+  `field_count × 6` descriptors `(u16 id, u16 offset, u16 length)`; then
+  `record_count × record_size` records; optional 2-byte `0xFFFF` terminator.
+- The exact size equation holds for 37/40 files. All 28 `Sys` files use
+  `record_size=64`, `field_count=37`, and the same descriptors.
+- Decoded text records as `u16 id` + fixed-width text encoded as 7-bit ASCII
+  with bit 7 set (`0xA0` space, `0xAA` = `*`). Verified `Engine speed`,
+  `Fuel pressure (5.010.8)`, `r/min`, `MPa`, `%5.1f`, `ON/OFF`, message strings.
+- Found three non-conforming files: `SEByte.dbf`, `SEMap.dbf`, `SEPat.dbf`.
+  `SEMap.dbf` contains little-endian float32 tables (descending 99, 95, 91, …
+  with a 20-byte stride), a `CANDIDATE` calibration/breakpoint map.
+- `REJECTED` the earlier "82-byte primary + 8-byte secondary + N×12 entries"
+  model as a file-container description; it does not fit the shipped file
+  sizes. Corrected the stale local `DATABASE_FORMAT.md` / `DATABASE_PARSER.md`
+  notes and recorded the correction in the canonical report.
+- Added `tools/yds_db.py` (read-only, stdlib-only parser and CLI) and
+  `tests/test_yds_db.py` (14 tests: 11 synthetic-fixture, 3 real-corpus
+  assertions skipped when YDS is absent). Full suite: 219 tests, OK.
+- Added `research/yds/YDS_DB_CONTAINER_FORMAT.md` with evidence, worked size
+  equations, confidence labels, and open questions.
+- Added the 81,984-byte exclusion rule to `AGENTS.md` and `.gitignore` rules to
+  keep raw YDS artifacts local.
+
+## 2026-12-05 — YDS DB record-id conventions
+
+- Corrected the text encoding model: `0xAA` is **not** padding; it decodes to
+  `*` and forms placeholder rows with id `0`. At least one digit is stored as
+  plain ASCII (`0x31`), so masking bit 7 is the robust decode rule. `0xA0` is
+  space. See `research/yds/YDS_DB_CONTAINER_FORMAT.md` §4.
+- Identified a consistent `id = 0xFFFF` **terminator record** inside text
+  tables, distinct from the optional 2-byte `0xFF 0xFF` file trailer.
+- Mapped the deterministic id ranges: `SEUnit` `0..22`, `SEForm` `0..16`,
+  `SEConv` `0..69` with ids `26..32` absent, `SEItem` `0..369` plus terminator.
+- `SEConv` bodies are formula strings over `X` (`X*25`, `X-30`, `X/10`,
+  `X/100*2.237`, …), `VERIFIED` as file contents and `CANDIDATE` as evaluation
+  or display expressions.
+- `SESwitch` uses a high-byte namespace (`0x1001..0x1006`) for labelled states
+  in addition to ids `1..3`; the namespace meaning is `UNKNOWN`.
+- Updated the parser (`is_terminator`, `is_placeholder`), tests (now 14 in
+  `tests/test_yds_db.py`; full suite 219, OK), and the canonical report.

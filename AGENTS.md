@@ -9,6 +9,13 @@ These rules apply to every human or automated agent working in this repository.
 - Reading, hashing, and stat-ing originals is permitted.
 - Importing firmware means registering a reference path and SHA-256 in SQLite, not copying the dump into the project.
 
+## Excluded files (do not analyze)
+
+- Any file of exactly **81,984 bytes** is a firmware backup image.
+- These files are explicitly out of scope. Do not analyze their entropy, compression, encryption, container format, or structure; do not build parsers for them; do not attempt to reconstruct them.
+- This rule overrides older research queue entries that listed these images as open questions.
+- If a corpus record is needed, register only the path and SHA-256, then stop.
+
 ## Hardware and safety
 
 - No physical ECU access, flashing, programming, or hardware-dependent workflow is authorized.
