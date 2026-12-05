@@ -31,10 +31,14 @@ overrides older queue entries.
 
 ## YDS reverse-engineering limitations
 
-29. **YDS DB field semantics are `UNKNOWN`.** The 80-byte header and the
-    fixed-record container are `VERIFIED` for 37/40 shipped files, and text
-    records decode cleanly, but the meaning of each field, the mapping to ECU
-    signals, UI scaling, and conversions are not established.
+29. **YDS DB field semantics are partly `IDENTIFIED`, partly `UNKNOWN`.** The
+    80-byte header and the fixed-record container are `VERIFIED` for 37/40
+    shipped files, and text records decode cleanly. The `Sys` cross-references
+    `f4`→`SEItem`, `f8`→`SEForm`, `f9`→`SEUnit`, `f24..f31`→`SEBit`, and the
+    polymorphic `f7` (`SEConv`/`SEAct`/`SEBit`) are `IDENTIFIED` by whole-corpus
+    referential integrity. Still `CANDIDATE`/`UNKNOWN`: `f5` selector,
+    `f36`/`f37` raw range, the `f2`/`f3`/`f6`/`f35` flags, `SEAct` link
+    meaning, UI scaling, and the physical ECU channel mapping.
 30. **Three DB files do not follow the fixed-record container.** `SEByte.dbf`,
     `SEMap.dbf`, and `SEPat.dbf` are reported as non-conforming. `SEMap.dbf`
     contains little-endian float32 tables; their semantics are `UNKNOWN`.

@@ -34,7 +34,11 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | YDS 1.33 ships 40 `.dbf` files (12 Comm + 28 Sys) | VERIFIED | Recursive file inventory; `C:\Program Files\YDS\InstImage\DB` and `C:\Users\Public\Documents\YDIS\DB` are byte-identical |
 | All 40 YDS DB files share an 80-byte header | VERIFIED | Byte inspection; filename field matched the on-disk name in 40/40 files |
 | YDS DB fixed-record container | VERIFIED | `record_count`/`record_size`/`field_count`/`descriptor_size=6`, 6-byte descriptors, then records; exact size equation holds for 37/40 files |
-| YDS `Sys` records are 64 bytes with 37 shared fields | VERIFIED | All 28 `Sys` files; field meanings `UNKNOWN` |
+| YDS `Sys` records are 64 bytes with 37 shared fields | VERIFIED | All 28 `Sys` files; schema is byte-identical across the corpus |
+| YDS `Sys` field cross-references | IDENTIFIED | `f4`→`SEItem` 2,106/2,106, `f8`→`SEForm` 1,346/1,346, `f9`→`SEUnit` 1,504/1,504, `f24..f31`→`SEBit` 898/922 |
+| YDS `Sys` `f7` polymorphic target | IDENTIFIED | numeric→`SEConv` 99.11%, status→`SEBit` 100%, action→`SEAct` 100%; 12 misses are the skipped `SEConv` id 32 |
+| YDS `SEConv` evaluation meaning | IDENTIFIED (data level) | formulas match paired item/unit rows: speed `X`, battery `X/10`, TPS `X*5/1024`, water temp `X-40` |
+| YDS `Sys` `f5` "linear ECU frame offset" | REJECTED | value varies per model and is often `0xFF`; a source/selector byte remains `CANDIDATE` |
 | YDS text encoding is ASCII with bit 7 set | CANDIDATE | `0xA0` = space, `0xAA` = `*`; id `0` is a placeholder row and id `0xFFFF` a terminator; decodes `Engine speed`, `r/min`, `MPa`, `%5.1f`, messages |
 | YDS `SEByte`/`SEMap`/`SEPat` grammars | UNKNOWN | Non-conforming to the fixed-record container; `SEMap` contains little-endian float32 tables |
 | Earlier "82-byte + 8-byte + N×12" YDS DB model | REJECTED (as file container) | Does not fit shipped file sizes; see `research/yds/YDS_DB_CONTAINER_FORMAT.md` §7 |
@@ -88,7 +92,8 @@ Public research only. No firmware bytes, firmware strings, or full dumps were up
 | Firmware signal chains | `research/FIRMWARE_SIGNAL_CHAINS.md` | Candidate chains S1-S4 with evidence and unknowns | CANDIDATE/UNKNOWN |
 | Firmware subsystem analysis | `research/FIRMWARE_SUBSYSTEM_ANALYSIS.md` | Sensor/control/actuator/diagnostic/init sections | CANDIDATE/UNKNOWN |
 | Firmware variant comparison | `research/FIRMWARE_VARIANT_COMPARISON.md` | 6D3 vs 6BU call graph and data flow comparison | CANDIDATE/UNKNOWN |
-| YDS database container | `research/yds/YDS_DB_CONTAINER_FORMAT.md` | 80-byte header, fixed-record container, text encoding, corrections | Container `VERIFIED`; text `CANDIDATE`; semantics `UNKNOWN` |
+| YDS database container | `research/yds/YDS_DB_CONTAINER_FORMAT.md` | 80-byte header, fixed-record container, text encoding, corrections | Container `VERIFIED`; text `CANDIDATE`; semantics in the semantics report |
+| YDS DB record semantics | `research/yds/YDS_DB_RECORD_SEMANTICS.md` | Field map, referential integrity, `f7` row taxonomy, `SEBit`/`SEAct` grammar | Cross-references `IDENTIFIED`; residual fields `CANDIDATE`/`UNKNOWN` |
 | YDS DB parser | `tools/yds_db.py` + `tests/test_yds_db.py` | Read-only structural parser and regression tests | Deterministic; stdlib only |
 | YDS phase handoffs | `research/yds/PHASE_14_HANDOFF.md` … `PHASE_24_HANDOFF.md` | Installed components, tracing, device chain, loader routines | Mixed `IDENTIFIED`/`CANDIDATE`; raw artifacts local-only |
 | Session state reconciliation | `research/SESSION_STATE_RECONCILIATION.md` | Actual HEAD/tests, stale-document classification, corpus observation, DB corrections | Deterministic audit of documents vs evidence |

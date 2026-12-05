@@ -3,21 +3,23 @@
 **Last updated:** 2026-12-05
 **Project root:** `C:\Users\NFogmann\Documents\YEFL`
 **Protected corpus:** `C:\Users\NFogmann\Documents\DUMPS` (read-only, unchanged)
-**Git HEAD:** `80d4425` on `main` (plus this session's working-tree changes)
-**Test suite:** 219 tests, OK (2026-12-05)
+**Git HEAD:** `89b9fa1` on `main` (Phase 27 working-tree changes on top)
+**Test suite:** 226 tests, OK (2026-12-05)
 
 ## Current milestone
 
-Phase 26: YDS 1.33 database container recovery. The YDS Windows application is
-the current active research target, not the M32R firmware. The shipped
-`*.dbf` database format is now structurally recovered and implemented in
-`tools/yds_db.py`, with tests in `tests/test_yds_db.py`.
+Phase 27: YDS 1.33 `Sys` record semantics. The container (Phase 26) is
+`VERIFIED`; the 64-byte `Sys` records now have field-level cross-references to
+the `Comm` tables, validated by referential-integrity tests over all 2,334
+shipped records. Implemented in `tools/yds_db.py` and `tests/test_yds_db.py`;
+reported in `research/yds/YDS_DB_RECORD_SEMANTICS.md`.
 
 ## Current task
 
-Decode per-file record semantics of the YDS database corpus (Comm and System
-databases) on top of the verified container. The container and common header
-are `VERIFIED`; field meanings, signal mappings, and scaling are `UNKNOWN`.
+Close the remaining semantic gaps: `f5` selector, `f36`/`f37` raw range,
+`f2`/`f3`/`f6`/`f35` flags, `SEAct` link meaning, and the three non-conforming
+files (`SEByte.dbf`, `SEMap.dbf`, `SEPat.dbf`). The loader cross-check against
+YDS routines `0x411CD0`/`0x4A7B90` is still open.
 
 ## Task status
 
@@ -33,20 +35,23 @@ are `VERIFIED`; field meanings, signal mappings, and scaling are `UNKNOWN`.
 | Common 80-byte DB header | `VERIFIED` (40/40 files) |
 | Fixed-record container model | `VERIFIED` (37/40 files) |
 | Text encoding (`ASCII \| 0x80`) | `CANDIDATE` |
-| Per-file field/record semantics | `UNKNOWN` |
+| `Sys` field cross-references (`f4`/`f8`/`f9`/`f24..31`) | `IDENTIFIED` (2,106/2,106 etc.) |
+| `f7` polymorphic target (`SEConv`/`SEAct`/`SEBit`) | `IDENTIFIED` (2,320/2,334; 12 are `SEConv` id 32 gap) |
+| `f5` selector / `f36`/`f37` raw range / flags | `CANDIDATE`/`UNKNOWN` |
 | DB parser + tests | `VERIFIED` (`tools/yds_db.py`, `tests/test_yds_db.py`) |
 
 ## Last verified build/test result
 
-`python -m unittest discover -s tests` → **219 tests, OK** (2026-12-05).
+`python -m unittest discover -s tests` → **226 tests, OK** (2026-12-05).
 `ResourceWarning: unclosed database` messages appear during tests but the suite
 passes; tracked as a known cosmetic issue.
 
 ## Repository state
 
-- Actual HEAD is `80d4425` ("Phase 24: YDS DB init function analysis").
-- Older documents referencing `6cd3707`/`7412509`, "Phase 4", or "50 tests" are
-  stale; this file supersedes them.
+- Actual HEAD is `89b9fa1` ("Phase 26: recover YDS DB container format and
+  reconcile project state"); Phase 27 adds the record-semantics work.
+- Older documents referencing `80d4425`, `6cd3707`/`7412509`, "Phase 4", or
+  "50 tests" are stale; this file supersedes them.
 - Raw YDS traces, Ghidra decompilation, `FUNCTION_DATABASE.sqlite`, and
   reconstructed DB bytes live under
   `research/yds/full_reverse_engineering/` and are deliberately **Git-ignored**
@@ -76,6 +81,27 @@ passes; tracked as a known cosmetic issue.
 - The earlier "82-byte + 8-byte + N×12" DB claim is `REJECTED` as a
   file-container model; see the canonical report §7.
 
+## YDS record semantics (Phase 27)
+
+- All 28 `Sys` files: 2,334 records, 64 bytes, identical 37-field schema.
+- `f4` → `SEItem` (2,106/2,106), `f8` → `SEForm` (1,346/1,346),
+  `f9` → `SEUnit` (1,504/1,504), `f24..f31` → `SEBit` eight diagnostic slots
+  (898/922; the 24 misses are only `33` and `12311`).
+- `f7` is polymorphic and resolved by row kind: numeric rows (`f8` present) →
+  `SEConv`, status/header rows (`f7 >= 0x1000`) → `SEBit`, action rows →
+  `SEAct`. Rates: 99.11% / 100% / 100%; the 12 numeric misses are all the
+  skipped `SEConv` id `32`.
+- `SEConv` semantics confirmed by paired items/units: engine speed `0 = X`,
+  battery `8 = X/10`, TPS `10 = X*5/1024`, water temp `24 = X-40`,
+  vehicle speed `68/69 = X/100*3.6` / `X/100*2.237`. Conversions are
+  **per-model**: Engine speed is `X` in `SE0002` but `X*50` in `SE0000`.
+- `SEBit` grammar: `2818` item, `2819` `SESwitch`, `2821..2823` `SEMess`
+  steps; 63/63, 45/45, 20/20, 24/24 distinct values resolve.
+- `f5` is **not** a clean ECU frame offset (rejected); it is a small
+  source/selector byte, varies per model and may be `0xFF`.
+- `max`/`min`/`step` (float32) and `f36`/`f37` (raw display range) are
+  display-level, `CANDIDATE` where the rule is not uniform.
+
 ## Firmware analysis state (unchanged, secondary)
 
 | Firmware | Size | Identifier | Architecture |
@@ -88,19 +114,19 @@ passes; tracked as a known cosmetic issue.
 
 - Exact MCU part number, complete memory map, peripheral semantics, and
   hardware-traced reset behaviour remain unproven.
-- YDS DB field/record semantics, UI scaling, ECU protocol, and IOCTL codes for
-  `\\.\YDISDevice0` remain `UNKNOWN` (hardware-dependent).
+- YDS DB residual semantics (`f5`, `f36`/`f37`, flag bits, `SEAct` links), UI
+  scaling, ECU protocol, and IOCTL codes for `\\.\YDISDevice0` remain
+  `UNKNOWN`/`CANDIDATE` (hardware-dependent).
 - `SEByte.dbf`, `SEMap.dbf`, `SEPat.dbf` do not follow the fixed-record model.
 
 ## Next action
 
-1. Decode per-file record layouts and cross-reference `SEItem`/`SEUnit`/
-   `SEForm`/`SEConv`/`SEAct`/`SEMess` identifiers.
-2. Determine whether the `Sys` 37-field schema is model-year-independent.
-3. Cross-check the on-disk container against YDS loader routines
+1. Resolve `f5`, `f36`/`f37`, `f2`/`f3`/`f6`/`f35`, and `SEAct` link semantics
+   with co-occurrence tests; keep the loader cross-check separate.
+2. Characterise `SEByte.dbf`, `SEMap.dbf`, `SEPat.dbf` grammars individually.
+3. Cross-check the on-disk container and field map against YDS loader routines
    (`0x411CD0`, `0x4A7B90`) to confirm the in-memory layout.
-4. Continue down the ranked unresolved-question list; keep hardware claims
-   `UNKNOWN`.
+4. Keep hardware claims `UNKNOWN`; do not touch the excluded 81,984-byte files.
 
 ## Recovery instructions
 

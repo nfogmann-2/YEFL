@@ -295,3 +295,26 @@
   in addition to ids `1..3`; the namespace meaning is `UNKNOWN`.
 - Updated the parser (`is_terminator`, `is_placeholder`), tests (now 14 in
   `tests/test_yds_db.py`; full suite 219, OK), and the canonical report.
+
+## 2026-12-05 — YDS `Sys` record semantics (Phase 27)
+
+- Cross-referenced every one of the 2,334 shipped `Sys` records against the
+  `Comm` id sets. `f4` → `SEItem` 2,106/2,106; `f8` → `SEForm` 1,346/1,346;
+  `f9` → `SEUnit` 1,504/1,504; `f24..f31` → `SEBit` 898/922.
+- Resolved the polymorphic `f7`: numeric rows (`f8` present) point at
+  `SEConv`, status/header rows (`f7 >= 0x1000`) at `SEBit`, action rows at
+  `SEAct`. Rates are 99.11% / 100% / 100%; the 12 numeric misses are all the
+  skipped `SEConv` id `32`.
+- Confirmed `SEConv` formulas against paired name/unit rows: engine speed
+  `X`, battery `X/10`, TPS `X*5/1024`, water temp `X-40`, road speed
+  `X/100*3.6` and `X/100*2.237`.
+- Confirmed `SEBit` grammar: `2818` → `SEItem` (63/63 distinct), `2821..2823`
+  → `SEMess` (45/45, 20/20, 24/24), `2819` → `SESwitch`.
+- Rejected the earlier "`f5` is a linear ECU frame offset" idea: values are
+  a small source/selector byte that varies by model and is often `0xFF`.
+  `f36`/`f37` read as a raw display range for some rows (`CANDIDATE`).
+- Added `load_comm_tables`, `decode_sys_record`, `field_value` and a
+  `--decode-sys` CLI to `tools/yds_db.py`; added 7 tests (now 21 in
+  `tests/test_yds_db.py`; full suite 226, OK).
+- Added `research/yds/YDS_DB_RECORD_SEMANTICS.md` with the field map,
+  referential-integrity table, row taxonomy and remaining unknowns.

@@ -3,19 +3,19 @@
 **As of:** 2026-12-05
 **Workspace:** `C:\Users\NFogmann\Documents\YEFL`
 **Protected corpus:** `C:\Users\NFogmann\Documents\DUMPS` (read-only)
-**HEAD:** `80d4425` (+ working-tree changes)
-**Tests:** 219, OK
+**HEAD:** `89b9fa1` (+ Phase 27 working-tree changes)
+**Tests:** 226, OK
 
 ## Overall phase
 
-YEFL is in Phase 26. The M32R-family instruction set is `IDENTIFIED` for both
+YEFL is in Phase 27. The M32R-family instruction set is `IDENTIFIED` for both
 512 KiB images (6D3 `VX1100.MPC`, 6BU `Sport.MPC`), but the exact MCU, memory
 map, peripheral semantics, and reset behaviour remain unverified, so native
 emulation is blocked. The active track is reverse engineering of the Yamaha
 Diagnostic System (YDS) 1.33 Windows application: its installed components,
 device chain, startup behaviour, and shipped database corpus.
 
-## YDS reverse engineering (Phases 14–26)
+## YDS reverse engineering (Phases 14–27)
 
 - Installed-software inventory, PE details, and runtime component inventory.
 - Frida 17.30.1 startup tracing established that YDS reads all shipped DB files
@@ -39,6 +39,17 @@ device chain, startup behaviour, and shipped database corpus.
   `REJECTED` as a file-container description.
 - Parser: `tools/yds_db.py`; tests: `tests/test_yds_db.py`;
   report: `research/yds/YDS_DB_CONTAINER_FORMAT.md`.
+- **`Sys` record semantics `IDENTIFIED`:** all 2,334 records share 37 fields;
+  `f4`→`SEItem` 2,106/2,106, `f8`→`SEForm` 1,346/1,346, `f9`→`SEUnit`
+  1,504/1,504, `f24..f31`→`SEBit` 898/922, and the polymorphic `f7` resolves
+  to `SEConv` (numeric), `SEBit` (status) or `SEAct` (action) at 99.11%/100%/100%.
+  Report: `research/yds/YDS_DB_RECORD_SEMANTICS.md`; decoder CLI:
+  `python tools/yds_db.py --decode-sys`.
+- **`SEConv` formulas confirmed** against paired item/unit rows (engine speed
+  `X`, battery `X/10`, TPS `X*5/1024`, water temp `X-40`, road speed
+  `X/100*3.6`/`X/100*2.237`).
+- `f5`, `f36`/`f37`, flag bytes, `SEAct` link meaning and the three
+  non-conforming files remain `CANDIDATE`/`UNKNOWN`.
 
 ## Completed
 
